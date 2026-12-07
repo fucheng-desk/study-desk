@@ -828,7 +828,7 @@ if(inApp&&/^[A-Z0-9]{6}$/.test(last)&&!viaLink&&!noPop()&&!document.getElementBy
 var K='fc_hzhelp',box=document.getElementById('hzhelp'),ok=document.getElementById('hzhelpok'),t=0;
 function seen(){try{return sessionStorage.getItem(K)==='1'}catch(e){return false}}
 function close(){box.classList.remove('on');try{sessionStorage.setItem(K,'1')}catch(e){}}
-ok.addEventListener('click',close);
+ok.addEventListener('click',close);window.HZHELP=function(){try{document.body.appendChild(box)}catch(e){}box.classList.add('on');try{ok.focus()}catch(e){}};
 box.addEventListener('click',function(e){if(e.target===box)close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
 t=setInterval(function(){
@@ -876,6 +876,41 @@ try{new MutationObserver(function(ms){ms.forEach(function(m){
   if(t.hasAttribute('hidden'))pop(document.getElementById('app'),'translateY(14px)');
   else pop(t,'translateY(18px)');
 })}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['hidden']})}catch(e){}
+})();
+</script>
+<script id="fchdr">
+(function(){
+var cssDone=false,tm=0;
+function cloneCss(){
+  if(cssDone)return;var out='';
+  try{[].forEach.call(document.styleSheets,function(ss){var rs;try{rs=ss.cssRules}catch(e){return}
+    (function walk(list,wrapS,wrapE){[].forEach.call(list,function(r){
+      if(r.cssRules&&r.type===4){walk(r.cssRules,wrapS+'@media '+r.conditionText+'{',wrapE+'}');return}
+      if(r.selectorText&&r.selectorText.indexOf('#hzlink')>=0&&r.style){out+=wrapS+r.cssText.replace(/#hzlink/g,'#hzkp')+wrapE}
+    })})(rs,'','')
+  })}catch(e){}
+  if(out){var s=document.createElement('style');s.id='fchdrcss';s.textContent=out+'#hznotes{display:none!important}';document.head.appendChild(s);cssDone=true}
+}
+function run(){try{
+  var hr=document.querySelector('#app .hr');
+  if(hr&&!document.getElementById('hzkp')&&document.getElementById('hkp')){
+    cloneCss();
+    var b=document.createElement('button');b.type='button';b.id='hzkp';b.className='hb';b.textContent='🎯 前往會考專區重點整理';
+    b.addEventListener('click',function(){if(window.HKOPEN)window.HKOPEN()});
+    hr.appendChild(b)
+  }
+  var hd=document.querySelector('#hkp .hkhd');
+  if(hd&&!document.getElementById('hkhelp')){
+    var h=document.createElement('a');h.href='#';h.setAttribute('role','button');h.id='hkhelp';h.className='hkx';h.textContent='📖 使用說明';
+    h.style.cssText='text-decoration:none;display:inline-flex;align-items:center;margin-right:8px;color:#fff';
+    h.addEventListener('click',function(e){e.preventDefault();if(window.HZHELP)window.HZHELP()});
+    var x=hd.querySelector('button.hkx');
+    if(x)hd.insertBefore(h,x);else hd.appendChild(h)
+  }
+}catch(e){}}
+function sch(){clearTimeout(tm);tm=setTimeout(run,200)}
+try{new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+sch();
 })();
 </script>
 </body></html>
