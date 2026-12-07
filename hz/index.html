@@ -800,4 +800,42 @@ if(inApp&&/^[A-Z0-9]{6}$/.test(last)&&!viaLink&&!noPop()&&!document.getElementBy
 <style>#main .q img,#main .q div[role=img]{cursor:zoom-in}#fczoom{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.96);overflow:auto;-webkit-overflow-scrolling:touch;padding:max(56px,calc(env(safe-area-inset-top,0px) + 48px)) 12px 40px}#fczoom .zc{display:block;margin:0 auto;background:#fff;border-radius:6px}#fczoom .zx{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:2;border:0;border-radius:999px;background:#fff;color:#111;font:inherit;font-weight:700;font-size:.95rem;padding:9px 16px;cursor:pointer}#fczoom .zh{position:fixed;top:max(14px,calc(env(safe-area-inset-top,0px) + 4px));left:max(12px,env(safe-area-inset-left,0px));color:#fff;font-size:.85rem;opacity:.85}</style><script type="text/x-fc">g.3bw7fiOKZDruPNUB.BSe6N9B9dk0PZmHN+017kFiShjwfT0tCizXBy/6AQd+1kd5Wjk+lJ+BMKN+5NleWlb8y7Ode8DHDnhNACwLhEAU3YlnwT5FJs0Pv5QHoP8sNNkv4gJ+7EuZuOGPMiDC87Du+B7T6FlEle28kwIId+1Jgx6tyqBPSwz5JPJG6tm9ETPX1xegwDA8aFzu4D/IkLHKmn7aryoOIpK7EbEV5U/6dksKN69Q1z88P/1OMlIFz0m+tunB0P2DWCcijT7VKEHAHnMGGngCu1Cu5c/oArXa19Dj7LP48jroYOu19O765TwBw6NAYYDBLdta+drtBaINOwhZeOOxsJltAlfJFZLS96yX0X00az9ZjDblh1IHeEUP0k34c6ZkHg8Sd1y90N2lZWKcA/KXfzdklY42+ggLnQSC6J0ZEiA9SVmAZwjXNcoLT75GebTEqrDvkf98tD4mLM1IYGeQyTA7sLbTnJsUJ3EKERuyJRgogYMbryZvunv0hj7LotkxcZsgMC3ADi5Bq89kTBZ7Pi2I3m+e9dFTiTjGF8zxltwA0YJ/Zl+BMT4EuC9tlx1SCF4KPhxP9B8ELQLI1wSXc5oLYo1CiZqjY1NgMhPgLIuQhrHlz0bwk+ydT48qyydA5tkdY+y5EAg4KbA7Dsf03wupznzUg6qFxy103ilIbHEtr3HjQu5ZSS0WmT8Gu97xDWQQvnGbsQdX70U06rkRzysNqHd5vN2Ct6DEEEc5BF0vHlSq6IA7TfjtScVQtTcEuJV6vEvECyQ5zSBI9QQdM/SsVjJSOFwqIbFSevhkKDF8cWZs8sTxIb0LenSB52TFaTVJF+1pcaEiVEOVeGuo28kESAwfIP2eyyeL8MM7WI4h4gmze8DubAfUuEUIDsxXssmuDnuvizfUayA78Dj8VxPe77NSprJ+oSg==</script></body>
 </html>
 
+<style id="hzhelpcss">
+#hzhelp{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,10,25,.72);font-family:"Noto Sans TC",system-ui,sans-serif}
+#hzhelp.on{display:flex}
+#hzhelp .bx{max-width:560px;width:100%;max-height:88vh;overflow:auto;background:#12234a;color:#eaf1ff;border:2px solid #5d86d6;border-radius:18px;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.5);line-height:1.75}
+#hzhelp h2{margin:0 0 10px;font-size:1.3rem;color:#ffd35c}
+#hzhelp p{margin:0 0 10px;font-size:1rem}
+#hzhelp ol{margin:0 0 12px;padding-left:1.3em}
+#hzhelp li{margin:0 0 6px}
+#hzhelp button{display:block;margin:14px 0 0 auto;padding:10px 26px;border:0;border-radius:999px;background:#ffc42e;color:#10264a;font-size:1rem;font-weight:700;cursor:pointer}
+#hzhelp button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+<div id="hzhelp" role="dialog" aria-modal="true" aria-labelledby="hzhh"><div class="bx">
+<h2 id="hzhh">會考專區使用說明</h2>
+<p>這裡不分課本版本，九年級同學都能直接用，國、英、數、自、社五科都有歷屆會考題。</p>
+<ol>
+<li>一進來先看到<b>重點整理</b>（會考總覽、答題技巧、準備建議），上方可以切換科目，順序是國文、英文、數學、自然、社會。</li>
+<li>按右上角的<b>「線上測驗」</b>，可以練歷屆會考題，交卷後看解析。測驗頁上方的「重點整理」可以再切回來。</li>
+<li>重點整理目前有國文、英文、自然、社會；數學先有會考總覽和歷屆命題率，其餘還在整理。</li>
+</ol>
+<p>內容有疑問或 PIN 碼有問題，請加入官方 LINE，或直接跟老師反應。</p>
+<button type="button" id="hzhelpok">知道了，開始使用</button>
+</div></div>
+<script>
+(function(){
+var K='fc_hzhelp',box=document.getElementById('hzhelp'),ok=document.getElementById('hzhelpok'),t=0;
+function seen(){try{return sessionStorage.getItem(K)==='1'}catch(e){return false}}
+function close(){box.classList.remove('on');try{sessionStorage.setItem(K,'1')}catch(e){}}
+ok.addEventListener('click',close);
+box.addEventListener('click',function(e){if(e.target===box)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
+if(seen())return;
+t=setInterval(function(){
+  var a=document.getElementById('app');
+  if(a&&a.style.display!=='none'&&window.__FCOK){clearInterval(t);box.classList.add('on');try{ok.focus()}catch(e){}}
+},400);
+setTimeout(function(){clearInterval(t)},60000);
+})();
+</script>
 </body></html>
