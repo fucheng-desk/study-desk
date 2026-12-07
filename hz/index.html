@@ -801,7 +801,7 @@ if(inApp&&/^[A-Z0-9]{6}$/.test(last)&&!viaLink&&!noPop()&&!document.getElementBy
 </html>
 
 <style id="hzhelpcss">
-#hzhelp{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,10,25,.72);font-family:"Noto Sans TC",system-ui,sans-serif}
+#hzhelp{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,10,25,.72);font-family:"Noto Sans TC",system-ui,sans-serif}
 #hzhelp.on{display:flex}
 #hzhelp .bx{max-width:560px;width:100%;max-height:88vh;overflow:auto;background:#12234a;color:#eaf1ff;border:2px solid #5d86d6;border-radius:18px;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.5);line-height:1.75}
 #hzhelp h2{margin:0 0 10px;font-size:1.3rem;color:#ffd35c}
@@ -832,7 +832,7 @@ box.addEventListener('click',function(e){if(e.target===box)close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
 t=setInterval(function(){
   var a=document.getElementById('app');
-  if(a&&a.style.display!=='none'&&window.__FCOK){clearInterval(t);box.classList.add('on');try{ok.focus()}catch(e){}}
+  if(a&&a.style.display!=='none'&&window.__FCOK){clearInterval(t);try{document.body.appendChild(box)}catch(e){}box.classList.add('on');try{ok.focus()}catch(e){}}
 },400);
 setTimeout(function(){clearInterval(t)},60000);
 })();
@@ -847,6 +847,20 @@ function scan(r){try{(r.querySelectorAll?r.querySelectorAll('a[href]'):[]).forEa
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a)fix(a)},true);
 try{new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fix(m.target);else m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('a[href]'))fix(n);scan(n)}})})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['href','target']})}catch(e){}
 scan(document);
+})();
+</script>
+<script id="fctail">
+(function(){
+var tm=0;
+function run(){try{
+var app=document.body;if(!app)return;
+var w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT,null),list=[],n;
+while(n=w.nextNode()){if(/^\s*題[）)]/.test(n.data)){var p=n.previousSibling;if(p&&p.nodeType===1&&(p.tagName==='A'||p.tagName==='BUTTON')&&!(p.parentNode.className||'').includes('fcnw'))list.push([p,n])}}
+list.forEach(function(x){var p=x[0],t=x[1],s=document.createElement('span');s.className='fcnw';s.style.whiteSpace='nowrap';p.parentNode.insertBefore(s,p);s.appendChild(p);s.appendChild(t)})
+}catch(e){}}
+function sch(){clearTimeout(tm);tm=setTimeout(run,250)}
+try{new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+sch();
 })();
 </script>
 </body></html>
