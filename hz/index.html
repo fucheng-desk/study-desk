@@ -864,4 +864,18 @@ try{new MutationObserver(sch).observe(document.documentElement,{childList:true,s
 sch();
 })();
 </script>
+<script id="fcanim">
+(function(){
+if(!window.Element||!Element.prototype.animate)return;
+var red=false;try{red=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+if(red)return;
+var ease='cubic-bezier(.32,.72,0,1)';
+function pop(el,from){try{if(el)el.animate([{opacity:0,transform:from},{opacity:1,transform:'none'}],{duration:380,easing:ease})}catch(e){}}
+try{new MutationObserver(function(ms){ms.forEach(function(m){
+  var t=m.target;if(!t||t.id!=='hkp')return;
+  if(t.hasAttribute('hidden'))pop(document.getElementById('app'),'translateY(14px)');
+  else pop(t,'translateY(18px)');
+})}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['hidden']})}catch(e){}
+})();
+</script>
 </body></html>
