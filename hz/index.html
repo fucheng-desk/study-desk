@@ -738,7 +738,7 @@ if(ft)NOORPH(ft);{const gt=document.getElementById('gate');if(gt)NOORPH(gt)}
 const gs=document.createElement('style');gs.textContent='#gate .gcard,#gate .gnote,#gate #tbtn{display:none!important}#gate #gmsg{font-size:1.1rem;line-height:1.75;text-align:center;margin:18px auto 14px;max-width:26em}#gate .gx{display:flex;justify-content:center;margin:0 0 24px}#gate .gx a{display:inline-block;padding:12px 28px;border-radius:999px;font-weight:700;font-size:1.05rem;text-decoration:none;background:var(--ac);color:var(--acT);border:1px solid var(--ac)}';document.head.appendChild(gs);
 const gateNote=()=>{try{const g=document.getElementById('gate'),m=document.getElementById('gmsg');if(!g||!m||g.dataset.gx)return;g.dataset.gx='1';
 const via=/#p-[A-Za-z0-9]{6}$/.test(document.URL||'')||/^#p-[A-Za-z0-9]{6}/.test(location.hash)||(()=>{try{return !!localStorage.getItem('fc_cred')}catch(e){return false}})();if(via){g.style.visibility='hidden';const rv=()=>{g.style.visibility='';ob.disconnect()};const ob=new MutationObserver(()=>{if(m.textContent!=='登入中…'&&m.textContent!=='確認中…')rv()});ob.observe(m,{childList:true,characterData:true,subtree:true});setTimeout(rv,20000)}m.textContent=via?'登入中…':'請先到「府城讀書桌」首頁登入，再從首頁進入。';
-const d=document.createElement('div');d.className='gx';d.innerHTML='<a href="'+HOMEU+'#login" target="_blank" rel="noopener">回首頁登入</a>';m.insertAdjacentElement('afterend',d)}catch(e){}};
+const d=document.createElement('div');d.className='gx';d.innerHTML='<a href="'+HOMEU+'#login">回首頁登入</a>';m.insertAdjacentElement('afterend',d)}catch(e){}};
 const NT='請先到「府城讀書桌」首頁登入，再從首頁進入。';
 const fix=()=>{try{const g=document.getElementById('gate'),m=document.getElementById('gmsg');if(!g||!m||g.style.display==='none'||g.offsetParent===null)return;const t=(m.textContent||'').trim();if(t===NT||t==='登入中…')return;if(t===''||/^請輸入老師給你的 PIN|^載入中/.test(t))m.textContent=NT}catch(e){}};
 const wire=()=>{try{const g=document.getElementById('gate');if(!g||g.dataset.gw)return;g.dataset.gw='1';new MutationObserver(fix).observe(g,{attributes:true,childList:true,characterData:true,subtree:true})}catch(e){}};
@@ -843,10 +843,10 @@ setTimeout(function(){clearInterval(t)},60000);
 var P='../',M={Gvcm4Q8gvH42GAn9M4DaWt:'notes.html',HZkgrAqz4SoFnFTvJKvc8g:'quiz.html',M1UNpvfJuJxKmmgxVD3Kz8:'hz/index.html',WM8SJEdAYonVhiHmK2vyKm:'index.html'};
 var RE=/^https:\/\/claude\.ai\/artifact\/([A-Za-z0-9]+)(.*)$/;
 function loc(h){var m=RE.exec(h||'');if(!m||!M[m[1]])return null;return P+M[m[1]]+m[2]}
-function fix(a){try{var h=a.getAttribute('href'),n=loc(h);if(n){a.setAttribute('href',n);a.removeAttribute('target');a.removeAttribute('rel')}}catch(e){}}
-function scan(r){try{(r.querySelectorAll?r.querySelectorAll('a[href*="claude.ai/artifact/"]'):[]).forEach(fix)}catch(e){}}
+function fix(a){try{var h=a.getAttribute('href'),n=loc(h);if(n){a.setAttribute('href',n);h=n}if(h&&!/^[a-z][a-z0-9+.-]*:/i.test(h)&&h.charAt(0)!=='#'&&a.getAttribute('target')==='_blank'){a.removeAttribute('target');a.removeAttribute('rel')}}catch(e){}}
+function scan(r){try{(r.querySelectorAll?r.querySelectorAll('a[href]'):[]).forEach(fix)}catch(e){}}
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a)fix(a)},true);
-try{new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fix(m.target);else m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('a[href]'))fix(n);scan(n)}})})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})}catch(e){}
+try{new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fix(m.target);else m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('a[href]'))fix(n);scan(n)}})})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['href','target']})}catch(e){}
 scan(document);
 })();
 </script>
