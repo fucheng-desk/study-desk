@@ -372,9 +372,9 @@ async function lookup(p){
     return X&&typeof X.n=='string'?X:null;
   }catch(e){return null}
 }
-function href(site){return BASE+SITES[site]+(pin?'#p-'+pin.toLowerCase():'')}
+var LOC={nj:'notes.html',qj:'quiz.html',hz:'hz/index.html'};function href(site){return LOC[site]+(pin?'#p-'+pin.toLowerCase():'')}
 function paint(){
-  document.querySelectorAll('a[data-site]').forEach(function(a){a.href=href(a.dataset.site);a.target='_top'});
+  document.querySelectorAll('a[data-site]').forEach(function(a){a.href=href(a.dataset.site);});
     var who=$('who'),lo=$('logout'),lb=$('loginbtn'),h=$('hello');
   window.__FCIN=!!user;
   if(user){
