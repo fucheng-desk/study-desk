@@ -374,7 +374,7 @@ async function lookup(p){
 }
 function href(site){return BASE+SITES[site]+(pin?'#p-'+pin.toLowerCase():'')}
 function paint(){
-  document.querySelectorAll('a[data-site]').forEach(function(a){a.href=href(a.dataset.site)});
+  document.querySelectorAll('a[data-site]').forEach(function(a){a.href=href(a.dataset.site);a.target='_top'});
     var who=$('who'),lo=$('logout'),lb=$('loginbtn'),h=$('hello');
   window.__FCIN=!!user;
   if(user){
