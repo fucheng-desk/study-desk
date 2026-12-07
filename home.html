@@ -1,0 +1,434 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>府城讀書桌</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* 版面：藍晒圖底色。粗外框＋硬陰影只留給「入口卡片」和按鈕（它們是會被按的東西），
+   其餘內容用細線分隔，不再每一塊都是同一種卡片。五本書脊依序是國英數自社 */
+:root{
+  --bg:#e6f0fa;--paper:#ffffff;--ink:#10264a;--sub:#3f5679;--edge:#10264a;--shadow:#10264a;--rule:rgba(16,38,74,.22);
+  --blue:#2a64d8;--red:#e8442b;--yellow:#ffc531;--green:#17a06c;--violet:#7b5cf0;--orange:#f08a24;
+  --red-d:#c2321b;--green-d:#0f7d52;
+  --blue-t:#d9e6ff;--red-t:#ffe1db;--yellow-t:#fff0c2;--green-t:#d3f3e4;--violet-t:#e7e0ff;
+  --on-fill:#ffffff;--on-yellow:#10264a;--grid:rgba(16,38,74,.06);--ok:#0f7d52;--bad:#b3261e;--focus:#2a64d8;
+  --disp:"Huninn","Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --body:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --fs-s:.875rem;--fs-b:1rem;--fs-l:1.125rem;--fs-h3:1.375rem;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c182d;--paper:#14274a;--ink:#eaf1fb;--sub:#a8bbd9;--edge:#7fa2dc;--shadow:#050b16;--rule:rgba(160,190,240,.22);
+  --blue:#5b8cf0;--red:#ff6a52;--yellow:#ffc531;--green:#35c791;--violet:#9d86ff;--orange:#ffa04a;
+  --red-d:#ff6a52;--green-d:#35c791;
+  --blue-t:#1d3a72;--red-t:#4a2530;--yellow-t:#4a4020;--green-t:#18443b;--violet-t:#35306b;
+  --on-fill:#0c182d;--on-yellow:#10264a;--grid:rgba(160,190,240,.07);--ok:#5be0a8;--bad:#ff8f86;--focus:#ffc531;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c182d;--paper:#14274a;--ink:#eaf1fb;--sub:#a8bbd9;--edge:#7fa2dc;--shadow:#050b16;--rule:rgba(160,190,240,.22);
+  --blue:#5b8cf0;--red:#ff6a52;--yellow:#ffc531;--green:#35c791;--violet:#9d86ff;--orange:#ffa04a;
+  --red-d:#ff6a52;--green-d:#35c791;
+  --blue-t:#1d3a72;--red-t:#4a2530;--yellow-t:#4a4020;--green-t:#18443b;--violet-t:#35306b;
+  --on-fill:#0c182d;--on-yellow:#10264a;--grid:rgba(160,190,240,.07);--ok:#5be0a8;--bad:#ff8f86;--focus:#ffc531;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:var(--fs-b);font-weight:400;line-height:1.75;
+  -webkit-tap-highlight-color:transparent;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+button{font-family:inherit}
+/* 焦點框：淺色用藍、深色用黃，和底色的對比都在 3:1 以上（原本淺色底用黃色，看不見） */
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.25;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+
+/* 頂列 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:1.5rem;letter-spacing:.04em;text-decoration:none}
+.logo{flex:none;width:60px;height:56px}
+.me{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.who{font-weight:700;font-size:var(--fs-s);line-height:1.4;text-align:right}
+.who small{display:block;font-weight:400;color:var(--sub);font-size:.8125rem;line-height:1.3}
+
+/* 按鈕：硬陰影不動，按鈕本身位移——懸停時浮起，按下時壓進陰影。只動 transform */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 20px;border:2.5px solid var(--edge);border-radius:999px;background:var(--paper);color:var(--ink);font-weight:700;font-size:var(--fs-b);line-height:1.3;cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 var(--shadow);touch-action:manipulation;transition:transform 160ms var(--ease)}
+@media (hover:hover){.btn:hover{transform:translate(-1px,-1px)}}
+.btn:active{transform:translate(3px,3px) scale(.97);transition-duration:70ms}
+.btn.y{background:var(--yellow);color:var(--on-yellow)}
+.btn.s{min-height:40px;padding:4px 16px;font-size:var(--fs-s);box-shadow:2px 2px 0 var(--shadow)}
+.btn:disabled{opacity:.6;cursor:default}
+
+/* 首屏 */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,56px);align-items:center;padding-block:clamp(16px,4vw,40px) clamp(32px,6vw,64px)}
+.hero h1{font-size:clamp(2rem,7.2vw,3.5rem);letter-spacing:.02em}
+.hero .lead{margin-top:18px;font-size:var(--fs-l);max-width:29em;color:var(--sub)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.shelf{width:100%;max-width:420px;justify-self:center}
+.hello{margin-top:18px;padding:10px 14px;border:2px dashed var(--edge);border-radius:12px;background:var(--yellow-t);font-size:var(--fs-s);font-weight:700}
+
+/* 區塊 */
+.sec{padding-block:clamp(32px,6vw,60px)}
+.sec>h2{font-size:clamp(1.5rem,5vw,2.125rem);margin-bottom:8px}
+.sec>.sub{color:var(--sub);margin-bottom:clamp(22px,4vw,32px);max-width:36em}
+
+/* 入口：三張主卡（有陰影）＋兩個輔助入口（細線、無陰影） */
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.door{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;padding:24px 20px 20px;border:2.5px solid var(--edge);border-radius:16px;background:var(--paper);box-shadow:6px 6px 0 var(--shadow)}
+.door .tag{position:absolute;top:-15px;left:18px;padding:2px 12px;border:2.5px solid var(--edge);border-radius:999px;font-weight:700;font-size:var(--fs-s);line-height:1.5;color:var(--on-fill)}
+.door h3{font-size:var(--fs-h3);display:flex;align-items:center;gap:12px}
+.door h3 .ic{display:grid;place-items:center;width:44px;height:44px;border:2.5px solid var(--edge);border-radius:12px;font-family:var(--disp);font-size:1.375rem;line-height:1;color:var(--on-fill);flex:none}
+.door p{color:var(--sub)}
+.door .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.door.d1{background:var(--blue-t)}.door.d1 .tag,.door.d1 .ic{background:var(--blue)}
+.door.d2{background:var(--green-t)}.door.d2 .tag,.door.d2 .ic{background:var(--green-d)}
+.door.d3{grid-column:1/-1;background:var(--red-t)}.door.d3 .tag,.door.d3 .ic{background:var(--red-d)}
+.door.d3 .subs{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.door.d3 .subs li{padding:2px 14px;border:1.5px solid var(--edge);border-radius:8px;background:var(--paper);font-weight:700;color:var(--ink);font-size:var(--fs-s)}
+.door.d4,.door.d5{gap:6px;padding:16px 18px;border-width:1.5px;border-radius:14px;background:transparent;box-shadow:none}
+.door.d4 .tag,.door.d5 .tag{position:static;align-self:flex-start;padding:0 10px;border-width:1.5px;background:transparent;color:var(--ink);font-size:.8125rem}
+.door.d4 h3,.door.d5 h3{font-size:var(--fs-l)}
+.door.d4 .ic,.door.d5 .ic{display:none}
+.door.d4 p,.door.d5 p{font-size:var(--fs-s)}
+.door[hidden]{display:none}
+.note{font-size:var(--fs-s);color:var(--sub)}
+
+/* 好處：不用卡片，左標題右說明，細線分隔 */
+.why{border-top:2.5px solid var(--edge)}
+.why>div{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:4px 24px;padding:18px 0;border-bottom:1.5px solid var(--rule)}
+.why b{font-family:var(--disp);font-weight:400;font-size:var(--fs-l);line-height:1.4}
+.why p{color:var(--sub);max-width:none}
+
+/* 一週用法：真的有先後順序，所以保留編號；用一條線串起來，不再包成方塊 */
+.week{counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;list-style:none;padding:0;margin:0}
+.week li{counter-increment:s;position:relative;min-width:0;padding:30px 0 0;border-top:2.5px solid var(--edge);color:var(--sub);font-size:var(--fs-b)}
+.week li::before{content:counter(s);position:absolute;top:-17px;left:0;display:grid;place-items:center;width:32px;height:32px;border:2.5px solid var(--edge);border-radius:50%;background:var(--yellow);color:var(--on-yellow);font-family:var(--disp);font-size:1.0625rem;line-height:1}
+.week b{display:block;margin-bottom:2px;color:var(--ink);font-size:var(--fs-l)}
+
+/* 使用說明 */
+.help details{border:1.5px solid var(--edge);border-radius:14px;background:var(--paper);margin-bottom:10px}
+.help summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 16px;font-weight:700;cursor:pointer;list-style:none;touch-action:manipulation}
+.help summary::-webkit-details-marker{display:none}
+.help summary::after{content:"＋";flex:none;display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--edge);border-radius:50%;background:var(--yellow);color:var(--on-yellow);font-size:1.0625rem;line-height:1;transition:transform 200ms var(--ease)}
+.help details[open] summary::after{content:"－";transform:rotate(180deg)}
+.help .body{padding:0 16px 16px;color:var(--sub)}
+.help .body p+p,.help .body ol,.help .body ul{margin-top:8px}
+.help .body ol,.help .body ul{padding-left:1.3em}
+.help .body li{margin-bottom:4px}
+.help mark{background:var(--yellow);color:var(--on-yellow);padding:0 4px;border-radius:4px}
+
+/* 頁尾 */
+.foot{margin-top:clamp(24px,5vw,48px);padding-block:28px calc(36px + env(safe-area-inset-bottom,0px));border-top:2.5px solid var(--edge)}
+.foot .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.foot p{max-width:34em;color:var(--sub);font-size:var(--fs-s)}
+.line{background:#06c755;color:#10264a;border-color:var(--edge)}
+
+/* 登入視窗 */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));background:rgba(8,16,32,.62)}
+.modal.on{display:flex;animation:fadein 180ms var(--ease)}
+.modal.on .box{animation:popin 220ms var(--ease)}
+@keyframes fadein{from{opacity:0}}
+@keyframes popin{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.box{width:100%;max-width:420px;padding:24px 22px 22px;border:2.5px solid var(--edge);border-radius:16px;background:var(--paper);box-shadow:6px 6px 0 var(--shadow)}
+.box h2{font-size:1.5rem}
+.box p{color:var(--sub);font-size:var(--fs-s);margin-top:6px}
+.box label{display:block;margin-top:16px;font-weight:700}
+.box input{width:100%;min-height:50px;margin-top:6px;padding:8px 14px;border:2px solid var(--edge);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:1.3rem;letter-spacing:.3em;text-transform:uppercase;text-align:center}
+.uhid{position:absolute;opacity:0;width:0;height:0;min-height:0;border:0;padding:0;margin:0;pointer-events:none}
+.pw{position:relative}.box .pw input#pin{padding-right:64px}
+.pshow{position:absolute;right:8px;top:calc(50% + 3px);transform:translateY(-50%);min-height:40px;padding:0 10px;border:0;background:none;color:var(--blue);font:inherit;font-size:var(--fs-s);font-weight:700;cursor:pointer}
+.box .note.one{margin-top:12px;white-space:nowrap;font-size:clamp(.72rem,3.4vw,.8125rem)}
+.msg{min-height:1.6em;margin-top:8px;font-size:var(--fs-s);font-weight:700}
+.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}.msg.info{color:var(--ink)}
+.box .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:20px}
+  .shelf{max-width:300px;order:-1}
+  .doors{grid-template-columns:minmax(0,1fr);gap:28px}
+  .door.d3{grid-column:auto}
+  .door.d4,.door.d5{margin-top:-6px}
+  .why>div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .week{grid-template-columns:minmax(0,1fr);gap:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn,.help summary::after{transition:none}
+  .btn:active{transform:none}
+  .modal.on,.modal.on .box{animation:none}
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="府城讀書桌 首頁"><svg class="logo" viewBox="0 0 64 60" aria-hidden="true"><g stroke="var(--edge)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="28" width="32" height="15" fill="var(--paper)"/><path d="M26 43V36a6 6 0 0 1 12 0v7z" fill="var(--blue)"/><path d="M5 30Q18 28 22 19H42Q46 28 59 30Z" fill="var(--red)"/><rect x="25" y="11" width="14" height="8" fill="var(--red)"/><circle cx="32" cy="7" r="3.2" fill="var(--yellow)"/><path d="M4 45Q18 40 32 46Q46 40 60 45V54Q46 49 32 55Q18 49 4 54Z" fill="var(--yellow)"/><path d="M32 46V55" fill="none"/></g></svg><span>府城讀書桌</span></a>
+    <div class="me">
+      <div class="who" id="who" hidden></div>
+      <button type="button" class="btn s" id="logout" hidden>登出</button>
+      <button type="button" class="btn y" id="loginbtn">登入</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <h1>段考、會考，<br>手機打開就能練</h1>
+        <p class="lead">台南國中的課本重點和線上測驗，照你學校用的版本整理好。看重點、做題目、收錯題，都在同一個地方。</p>
+        <div class="cta">
+          <a class="btn y" href="#doors" id="startbtn">選一個入口開始</a>
+          <a class="btn" href="#help" id="helpbtn">使用說明</a>
+        </div>
+        <p class="hello" id="hello" hidden></p>
+      </div>
+      <svg class="shelf" viewBox="0 0 420 330" role="img" aria-label="五本書靠在桌上，書脊分別是國、英、數、自、社">
+        <rect x="14" y="276" width="392" height="16" rx="6" fill="var(--paper)" stroke="var(--edge)" stroke-width="3"/>
+        <rect x="30" y="292" width="14" height="30" fill="var(--edge)"/><rect x="376" y="292" width="14" height="30" fill="var(--edge)"/>
+        <g stroke="var(--edge)" stroke-width="3" stroke-linejoin="round">
+          <g transform="rotate(-4 70 276)"><rect x="40" y="86" width="64" height="190" rx="8" fill="var(--red)"/><rect x="40" y="110" width="64" height="10" fill="var(--paper)"/><rect x="40" y="236" width="64" height="10" fill="var(--paper)"/></g>
+          <g><rect x="112" y="64" width="64" height="212" rx="8" fill="var(--violet)"/><rect x="112" y="88" width="64" height="10" fill="var(--paper)"/><rect x="112" y="244" width="64" height="10" fill="var(--paper)"/></g>
+          <g><rect x="184" y="104" width="64" height="172" rx="8" fill="var(--blue)"/><rect x="184" y="128" width="64" height="10" fill="var(--paper)"/><rect x="184" y="236" width="64" height="10" fill="var(--paper)"/></g>
+          <g><rect x="256" y="76" width="64" height="200" rx="8" fill="var(--green)"/><rect x="256" y="100" width="64" height="10" fill="var(--paper)"/><rect x="256" y="240" width="64" height="10" fill="var(--paper)"/></g>
+          <g transform="rotate(5 350 276)"><rect x="328" y="98" width="64" height="178" rx="8" fill="var(--orange)"/><rect x="328" y="122" width="64" height="10" fill="var(--paper)"/><rect x="328" y="236" width="64" height="10" fill="var(--paper)"/></g>
+        </g>
+        <g font-family="Huninn,'Noto Sans TC',sans-serif" font-size="34" text-anchor="middle" fill="var(--on-fill)">
+          <text x="72" y="190" transform="rotate(-4 70 276)">國</text>
+          <text x="144" y="178">英</text>
+          <text x="216" y="196">數</text>
+          <text x="288" y="184">自</text>
+          <text x="360" y="194" transform="rotate(5 350 276)">社</text>
+        </g>
+        <g stroke="var(--edge)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M338 40 l46 -26 l10 18 l-46 26 z" fill="var(--yellow)"/><path d="M338 40 l-12 22 l24 -4 z" fill="var(--paper)"/>
+        </g>
+      </svg>
+    </section>
+
+    <section class="sec" id="doors" aria-labelledby="h-doors">
+      <h2 id="h-doors">今天要做什麼？</h2>
+      <p class="sub">登入一次，從這裡進各個網站就不用再輸入 PIN 碼。</p>
+      <div class="doors">
+        <article class="door d1" data-lv="all">
+          <span class="tag">看重點</span>
+          <h3><span class="ic" aria-hidden="true">重</span>重點整理</h3>
+          <p>依課本章節整理好重點，搭配圖解、公式推導和「容易錯的地方」，考前還能建立自己的複習清單。</p>
+          <div class="go">
+            <a class="btn" data-site="nj" data-lv="jr" target="_blank" rel="noopener">進入重點整理</a>
+          </div>
+        </article>
+        <article class="door d2" data-lv="all">
+          <span class="tag">做題目</span>
+          <h3><span class="ic" aria-hidden="true">測</span>線上測驗</h3>
+          <p>選學校、科目和範圍就能出題，交卷馬上看詳解。答錯的題目自動收進錯題本，成績也會留下紀錄。</p>
+          <div class="go">
+            <a class="btn" data-site="qj" data-lv="jr" target="_blank" rel="noopener">進入線上測驗</a>
+          </div>
+        </article>
+        <article class="door d3" data-lv="jr">
+          <span class="tag">九年級</span>
+          <h3><span class="ic" aria-hidden="true">考</span>會考專區</h3>
+          <p>把會考要看的東西集中在一個網頁，不分課本版本。重點整理和測驗在同一頁切換，科目依序是國、英、數、自、社。</p>
+          <ul class="subs" aria-label="會考專區科目">
+            <li>國文</li><li>英文</li><li>數學</li><li>自然</li><li>社會</li>
+          </ul>
+          <p class="note">五科都有近幾年的歷屆會考題可以練習，交卷後看解析。重點整理目前有國文、英文、自然、社會，數學先有會考總覽和歷屆命題率，其餘還在整理。</p>
+          <div class="go"><a class="btn y" data-site="hz" data-lv="jr" target="_blank" rel="noopener">進入會考專區</a></div>
+        </article>
+        <article class="door d4" data-lv="all">
+          <span class="tag">第一次來</span>
+          <h3><span class="ic" aria-hidden="true">說</span>使用說明</h3>
+          <p>怎麼登入、怎麼選範圍、怎麼把網站放到手機主畫面，一頁看完。</p>
+          <div class="go"><a class="btn" href="#help" data-open="help">看使用說明</a></div>
+        </article>
+        <article class="door d5" data-lv="all">
+          <span class="tag">有問題</span>
+          <h3><span class="ic" aria-hidden="true">問</span>問老師團隊</h3>
+          <p>內容有疑問，或 PIN 碼登入後顯示的不是自己的名字，加入官方 LINE，由專人一對一線上服務。</p>
+          <div class="go"><a class="btn line" href="https://lin.ee/NcNpXKp" target="_blank" rel="noopener">加入官方 LINE</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-why">
+      <h2 id="h-why">用了會有什麼不一樣</h2>
+      <p class="sub">不用自己翻資料、找題目，把時間留給真正要讀的地方。</p>
+      <div class="why">
+        <div><b>不用自己找版本</b><p>登入後直接帶出你學校使用的課本版本、科目和年級。</p></div>
+        <div><b>看得懂</b><p>重點搭配時間軸、流程圖、概念圖和公式推導，容易寫錯的地方特別標出來，手機上也好讀。</p></div>
+        <div><b>練得到</b><p>依段考範圍選單元出題，交卷馬上看到每一題的解說，知道為什麼對、為什麼錯。</p></div>
+        <div><b>錯過不再錯</b><p>錯題自動進錯題本，可以反覆重練。成績紀錄讓你看得到自己的進步。</p></div>
+        <div><b>會考也顧得到</b><p>會考專區把五科會考內容集中在一處，不分版本。九年級想總複習，從這裡開始就好。</p></div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-week">
+      <h2 id="h-week">段考前一週，可以這樣用</h2>
+      <p class="sub">順序照著走，每一步都在這個網站裡完成。</p>
+      <ol class="week">
+        <li><b>先看重點</b>在重點整理看完這次的範圍，看不懂的地方點開圖解。</li>
+        <li><b>再做題目</b>到線上測驗選同樣的範圍，先做一回，看看哪裡不熟。</li>
+        <li><b>重練錯題</b>打開錯題本，把答錯的題目再做一次，直到答對。</li>
+        <li><b>考前掃一遍</b>用考前複習清單和易錯整理，把容易錯的地方最後看一遍。</li>
+      </ol>
+    </section>
+
+    <section class="sec help" id="help" aria-labelledby="h-help">
+      <h2 id="h-help">使用說明</h2>
+      <p class="sub">點開看。</p>
+      <details>
+        <summary>怎麼登入？</summary>
+        <div class="body">
+          <p>老師會給每位同學一組 6 碼的 <mark>PIN 碼</mark>（英文加數字）。在這個首頁按右上角黃色的「登入」（不是最上面灰色列的那個「登入」），輸入 PIN 碼，登入成功會顯示你的名字和學校。</p>
+          <p>登入後，從首頁點進重點整理、線上測驗或會考專區，就不用再輸入一次。如果沒有登入就直接打開各個網站，畫面會請你先回首頁登入。PIN 碼只存在你這支手機的瀏覽器裡，每人一組，請不要借給別人。</p>
+        </div>
+      </details>
+      <details>
+        <summary>怎麼選範圍、開始練習？</summary>
+        <div class="body">
+          <ol>
+            <li>登入後會自動帶出你的學校，重點整理與線上測驗都是依序選擇：科目 → 年級 → 學期。</li>
+            <li>社會、自然選好後，還要再選細分科目，例如歷史、地理、公民。</li>
+            <li>重點整理：點開單元就能看課本重點、易錯觀念和圖解。</li>
+            <li>線上測驗：勾選範圍後按開始作答，交卷看分數和詳解。答錯的題目會自動收進錯題本。</li>
+          </ol>
+        </div>
+      </details>
+      <details>
+        <summary>會考專區怎麼用？</summary>
+        <div class="body">
+          <p>進入會考專區會先看到重點整理（會考總覽、答題技巧、準備建議等），上方可以切換科目，順序是國文、英文、數學、自然、社會。按右上角的「線上測驗」就能練歷屆會考題；測驗頁上方的「重點整理」可以再切回來。</p>
+          <p>內容不分課本版本，九年級的同學都能直接使用。五科都有歷屆會考題；重點整理目前有國文、英文、自然、社會，數學先有會考總覽和歷屆命題率，其餘還在整理。</p>
+        </div>
+      </details>
+      <details>
+        <summary>怎麼放到手機主畫面？</summary>
+        <div class="body">
+          <ul>
+            <li><b>iPhone：</b>用 Safari 開啟這個首頁，點下方的分享按鈕（方框加向上箭頭），往下滑找到「加入主畫面」。</li>
+            <li><b>Android：</b>用 Chrome 開啟這個首頁，點右上角「⋮」，選「加到主畫面」。</li>
+          </ul>
+          <p>之後點主畫面的圖示，就能直接回到這個首頁。</p>
+        </div>
+      </details>
+      <details>
+        <summary>登入不了，或名字、學校顯示不對？</summary>
+        <div class="body">
+          <p>請先確認 PIN 碼是 6 碼，英文字母大小寫都可以。連續輸入錯誤太多次，需要等一下才能再試。</p>
+          <p>如果登入後顯示的不是自己的名字，或不是自己就讀的學校，請加入官方 LINE，或直接跟老師反應。</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="row">
+      <p>內容有疑問或使用上有問題，歡迎加入官方 LINE，由專人一對一線上服務。如果 PIN 碼有問題，請加入官方 LINE，或直接跟老師反應。</p>
+      <a class="btn line" href="https://lin.ee/NcNpXKp" target="_blank" rel="noopener">加入官方 LINE</a>
+    </div>
+  </footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mh">
+  <form class="box" id="lform" autocomplete="on">
+    <h2 id="mh">登入</h2>
+    <p>輸入老師給你的 6 碼 PIN 碼。登入後，從這個首頁進各個網站不用再輸入。</p>
+    <label for="pin">PIN 碼</label>
+    <input type="text" name="username" value="府城讀書桌" autocomplete="username" tabindex="-1" aria-hidden="true" class="uhid">
+    <div class="pw"><input id="pin" name="password" type="password" inputmode="text" maxlength="6" autocapitalize="characters" autocomplete="current-password" spellcheck="false" aria-describedby="msg"><button type="button" class="pshow" id="pshow" aria-label="顯示 PIN 碼">顯示</button></div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <div class="acts">
+      <button type="submit" class="btn y" id="go">登入</button>
+      <button type="button" class="btn" id="cancel">取消</button>
+    </div>
+    <p class="note one">PIN 碼只存在這支手機的瀏覽器，不會外傳。</p>
+  </form>
+</div>
+
+<script>
+(function(){
+'use strict';
+var BASE='https://claude.ai/artifact/';
+var SITES={nj:'Gvcm4Q8gvH42GAn9M4DaWt',qj:'HZkgrAqz4SoFnFTvJKvc8g',hz:'M1UNpvfJuJxKmmgxVD3Kz8'};
+var SCH={hj:'後甲國中',md:'民德國中',zx:'忠孝國中',dg:'德光中學'};
+var ROS={"f6cce603b1a8eb585c23":"7zjvag5st/ARWfS8ghqi6xH5Ctdd5d7yY5ghuETFxwHxCQ==","aaa1b1bf29b054742ebf":"34dPvM4k1v4XcjIZcubHwfPZHELLhz5x/JHWyiZHhUqMy899XGLNHP6liw==","7ebacc666abb5b733107":"NmCUcQki7TTvZohApFELYW3tQuYiYKQ7Zcp8EAB5AG8RdZyn7kIcpTzK6Q==","5e57c6824e597975f705":"Kuyz5YcH3gN4g6OOOhrJGUrMWXm0yBqqiEPseLu/V6J5TnXUhtGyIE0uYg==","111952a3d76ad3aa34ea":"+oXXpkCYFXorAZJ4uYaSTddF5iCqBCW4IRlfGHFG+Uu+iHDSnr/CeOff8A==","3d764a6f7690a23b76de":"MgQRcjcaUbJmDKTTTX/XqLkd1YCkH937LQ43wg+uCFRGn1HPorKkPIV1bQ==","9d509c7045a7ed9b745b":"J89TjIq23oGy8RGraX7oKLkmM6PGeSZWfF+92JMztKFyo3T+xFkZiBg62g==","6df2e181ebaa589cdfd5":"MyA18iNC3JAK6Z21tB1Vm9x2OUrj63s1xmuptVekQiwaqpt5R97fVtDKhQ==","44924ae378fc495d81f8":"BZ7lwe+qGaNU2FCxtMFL03htQm/kx7uoAlo6Kr8IvjxSpNihSS2NuVj37Q==","0fbd13387f0dda65b10e":"VjqzFvywXtZly7Vl22BKRle9AIGMcPbqgvJDC9EnIOwr+pgjfexhEZPVBQ==","787395639e7007098598":"MF7SFjlcSag0FZh9atJ6TOl4EkWZU1xQATcK9Z3F4nUS+KmLF1+tesyraQ==","5770d8ab20a1f4758881":"Xrz0z4QXNuRO72MXyzEB8lDdrlvdW8+8eotucWsN+4ThWDKO84+steAIAw==","05fc3d9d02a45d2f9123":"/u5RvA2nWyZRTVfLZ97gOZcSRQa1ODskHMsF65bL8vkdc1AfLbLlr0ldyA==","f62038b4bff781541f3f":"m7mfAFrr7qCbPn54ZaZ2yFHQnJkPZ/l6kUkLMSyENsEY2q6hT3Xsv9kx5w==","63253a924e1fc4db9e0d":"jrxaDx5/ZAm915xy+l+Yzlkw2XYvnv7aCKSBtu/jRRvDc4mT+ZQNtbr4wQ==","472ba10ee8097050e42b":"bPwt9MHODPzRP2KjrQ6Z6J02GVKGgyKZYG3lXQWfKLzUbgsbs0J+BthULA==","7efa8578175b33c18cdf":"rEjOpxHu8YyaZGmPZ6jk3rzp52Wkgw+d5WstB3/KrBbbvZgOqQgZiClEXA==","0585357da1614979d868":"6TIMcpSxl/JvXvU+1p8VJVlUNEi+j4fHwkZse4Yqi6p1U8OwtGg5ziW/Ow==","7498955a42cd40440258":"sTI99yRzZH9qtZcwJQsM77BvWzTuKpFWSGTlJgZjwKh7HCIEdEvtsj+FvQ==","a3896eea5a9188f6239b":"XTkaS0c25Jx3l6feunSgitItfPbnh4g1t1cqRnX9g2MrF6Vtaru3YDsvbw==","2be44cd94487ac58e392":"KObfPrHPVNQ8BDRseMFwfZfUuekUEgtuwuUuEBd5ogSYfDEpIe5CGAS3WQ==","c4ced517ff4df7e6a7f9":"6YX/YCmhX2JsQf/fUhQ/SdmxaBqTm/skhcB3eYT34yhrY1ckrTOGdK8H/Q==","8ccd7152a1f7e34b1457":"Q7762zZxvOFmDa/NTWBtEGaOnmf7KeetzcKRbna8zYyh8Apg2Vee/uLy1g==","3775a9b957e654631cd9":"JcN3LeATRK8LmwX0tA8wN7fywRM61upLj1wdgF7CFsigferX2p150C7C5w==","9a9453131cfc7b4b3783":"UJoV9qMHiO8lRiMktIzM3iXByedEhYqz1BL6qKm0xGFiocelFWgYVOIwww==","4f41d6ff6fc4e22f6b4f":"9mpsDxcKF2i+wi/2tbCtjcJm1dLi6bhJm4MfrnFp0pLgQj79yJT+r44s2A==","33bb36bfe32d7ce4f5f9":"yTbR/aqMkOwMppncJQ4WX72xt9PDqfuJvvWXd020IfrZyAXiMOyPxIgAVw==","3cf39ee277a9807e6dba":"JjZNDQGWhtTqTKzVqbQDNRGWMzjcK1qmjQPph0BoS2RFdG/03vtp1V1B0Q==","47129a6ae7d48f0497c3":"Bv2IJOpdUqd4jSiTqeuQdzmpgmLZYai3gOK1HrxAMXW27Ko9KR5KyJuU/A==","5ccf87f7843da541c3ec":"2BiGpdnhluZNS0n9IP1ZoILgEh15mHo8bGySitZ4LjuYEwVF4S668CbJLg==","20af34a7f287e87d4d2b":"cSHhZ332E8/pysEFe/5BZIEM12UM9PCxpQUvE8wcTM3ar9YPrP+fJ70eZA==","7a7f90ebfcd57dc53887":"anuTuDXgSgjrzHOP9GJ6vpWRR4Zq6bWbh2PPMsNnp4YDbXwtLrJzvnjP5A==","26fc3601a899fa0c0eed":"j6h1HX78ztfC7JigAap5AMvhfoCXwTVhJIn4eimazka9LA8/+Go9EUAiqw==","56bd8e6350d4dd5f6a80":"PL5zszWlYoKgEV6rBLXPPonN4w56u9SvkFvPL0yOTpWSvIaCP3/yRzvB9Q==","9e093d470f5ce9fe5104":"EOE4T2ku/zVybaMkUi1gCHk8zASAcQS9rv8MaAOsT15Bxm2z694XebCpgA==","64162410362120fd8061":"fnGVatYqw69nZ1j59ERgVY8jKW1V9ULMqHsLbfXc9zsFluQRT7zMErQ1Og==","f95a310aaf7cbcb29ec3":"mgmrbe3mqgnoSARBGxnHQrBbelfgU081Gx59Gu/n/31vjHU7MFMbAx68YA==","0123d9153305e484b2fd":"HnUd5UxOD1HnLxXkWyTRvihHZAwLeowX6x4S1s+RZh04x9/YP0WkY8t6LQ==","94e259cc59acaae7f399":"oTTajIpuLT6JJW7oHlkpjCxqEjVPKdA/H5Ytf+Pdc8bpS6PAbXtUhzhAdw==","ee78a60a9bf35040ed4b":"2AYG8uWeya2OxGKy955fQjcHlkbUM8cDSvXSWs50oHFphnliFfuwk+2jFA==","527e12ce70657f60bfc8":"ktgZe1XiDe1JQOiM2H8SnI4YoSGmcDydfxwq2VIqGa+vPd40SIOMkJ3Qhw==","a7778b542c94461df09d":"AJAAaZw59I08bJvYu4n+m1yTHRGOTtJC3gGvwUYrwvLfLGBAERvqu/ZPGw==","755228c228aa628e97dd":"GNLyY988Qk3QWJ5puBGMmCjxDUGAVfIKzttc/zFa/wBhhyx7brwh0MkX/g==","84a6124b65048b17a8da":"ll5NbFiNcQUifQDG5xorjoceMQd9dV/iuKcdmR1a+fBpgpfMG/E/4NLywg==","cfbe4c38cb355f2f2d86":"oT9eXFXxolT9NwGQAMMGo4Fnen/jLbJn43pwO9xRTQoyWbxPiw5FY7gZFw==","233eda7544d680fc958a":"TKZsmjzPNC0FWZi5Xw9sPEnBU5pfMetnzirkJjUCRD123TRdkPMcN/2pDQ==","7c3df8e3d5fa59ffeb2c":"CXhorKi/hPK56MllPEiwLO2MEm4z8xqyr75oXTWs7k1gEziUIdHoitryPg==","bcc1bfd86df18f2fe117":"VWwloAw4GyPpHaNX6PLFm99hZJ22+gJml8peJQXScjRSOxSkA2xxzcP7SQ==","642f6caa6bd9e7ff8a20":"tx8zYEUqNSSrg1FKFdLPrEZDZrpO0aQlaGEblrUyhP37NJyErq0JQvTnDg==","3a58c22009a38a5a662b":"KOIybLIV03sB0nJ/KrIa1OnBRaWtSEJBLFUnw4s4g0fb7yJxye5Nepckjw==","48cd5bfd2b9fc9b38a87":"cI/yP8y/Eq5ETcYA36ja0NrQ/Zd2hInuoDkc++y27TadYoTuWDIvzgs25A==","cfd214f3852bf13a92db":"1hBwTDfMMtMqc/KDqj66Mzkh9eM7AnB6LorkZXwNsJoy1VEKBoYyp8hPhw==","58dd049d630286f2fa20":"oat+AUMlKyBFykJBSgekhUzEL5OwN69qTv8ngQBSbmhQvwwYmhlt1tsRHw==","38ea05c1a2b00bfec0f6":"PqATc/R2N/YnelFExRftnsX+DpcfWcMXZCK12AaJYdqldLNv5VPoXJsylg==","13cc2aeb8089e016609b":"tAkAPKgtsi7pnhR1fxvU44mihtEeRudFP1g8U5W9UCLvlpLAfXP992qHwg==","cf18b7ee2fca0de6f36a":"8UI+cJLHcorEij/q/Bmjf04uXJeF3VOLitgdSAQt6RE3pUEhzqDa4ULitw==","9cc40b137a3362d4eab1":"S4gHWvSby1rHNQWcg7lVmSisSvZCiCER7G8fD+Httc8dbn7NOaZV6opXFg==","7a52e56ddfac03d4caf5":"/FIrRotnLv3n2DLsn21V8XYRV2VLD4eFdJih3Q/4O+BPicynO3/dfGfqgQ==","75d0ddf1239771178805":"91FKUf8c2SokyAsbn/wAS0c8hr3pTj4jjUM4OSreCtj/tohn8s0LM9KKDQ==","4fb798597773d7f63c80":"wnVbN9sxZ8fSdpB0Jc75vxRc7fstVV0QfAlTLgMe4FXqT9yfDZJtSdpYOA==","c97988fb8df99f371225":"1V8v5rQSaXEBoj3bqR6owzi8suEVLc5+VvblcdO8yKWHw0l9QN4gM5Pz6A==","8b51b0d392583fc03462":"4L3EOzogG6RlquTZjl/txi/+rI2wqsZhmfqj5dR9JzzR9yuaKPYnbjrXNQ==","1963f3d09d9681e34fab":"cVIyYDhVE9+Ydf3+DE/reNDT1VXufmlzSH8TQjHFJkPZnB4XmLHZlJBAYw==","30580427b10d4e2033c2":"OcvDHxJHZCw2/p90WEvZi00IHQuddfdDLEmNbQUtKZU9oX+Q+lYNbTRb7w==","2138355f1aaa89ae1ed2":"/3QWVAjier8ZQnQ27imayHW4cC6U59OxC1IMc7hxXLtBypBJUayzaVX9EQ==","387598ce5d05dbfee700":"o36pE6zbPB+KWNJDp1i1HS7yLgr/7k+vgJFsTj+CMp/qcrf6qHghpU1ooA==","4dc7bb6bd5018a59df7e":"hArdJbCOCFdrKzsgOl4iVehL6dNdRm0auIJXt34bmzUsGMrqCcwb9FeNGA==","784bb9ceecda5d5d9343":"z25J+V4XWD7LTnjpK9xqlaH8+Qk35RFEikjLGSLcggbeR0ZKs9HwLh67cw==","40efc1efad4b574756a9":"HILGTwS9W5oeLRVuZbwSOnq5zUIx9BJ3Dg90HG98+xBti0i+uY0A1gNvqA==","59cc56321ecf50589374":"qtqXDIToJUrZ/1GJ3xUIUa3TZLet4n/vlAO/MiIkHtbWr7n735gqKzIToQ==","3c471292f7ebf7cb4e91":"hc0RqEbFEomZGTIM0wKQq4hQ5fC43DzAtN9kz9ZkxpTgrFX98zwnParerw==","66e7d1a95b6ca5d0da7a":"VqKGfcywe1i65gi34zztUh/zUnxEX5YCFqiQIZi4bvphA1RD5+5pA2Db6A==","402ef6cb29546e42e3d3":"zdv8dAyUioHPkabPQLa+zaxxODg9n9mLd+Adf0l0odTL0HULjDoflmy/dQ==","5da05312f2d3b89a94ed":"vDeGU0z9Jljp0XkYVOtxwTxBG9OVQQWwkwufWS2wUB0DLZ86IcpIyiiZOw==","a0c3c0735c55d7f8c488":"f0K7gfF7SuGTtye9/UtWr1X2WoYF9dmatnIggxRGfoW6eJU+nOEymysRpg==","36d16486587a4cb50b6e":"BON4+IqsnNbbqyMh00hVrBqE1fVE/YEebzjPW3fvLfZ14ZyO+NB1/OSP5g==","507758514245e61ab9ec":"YzzY7h8qIlaJZr108e+nZQ+BNPOzWx9wOIcJyWMHodE8Jfx4oEuOipHaIQ==","517f9194145bf6e171e1":"G4yNMrUk9AYjbRam2QMo6ebpjBEIMesTz1nZpxkpz8zWIPBRTFY1DSwNcA==","644b0e17d5d37b955874":"bPS6ZTVKLiylbNedRoxtLQAVD2D1Vr9Mj1CyzF4NYtFD2z8EOpqikbAtUQ==","057d306373eee369bfe4":"ONowiP9TF8h1Mwtg4Y/dPLK+FWwvRjeRjm3hf+JJGcu7smUJPH9sw3akmA==","f947a1def9c2b9b8a43a":"3CBKiffGhe4wRCFnp3IBD33EAEDixcwM6IX1ov39jO/+eZ5Bqs7/SLtxIg==","541d05f1834c16997467":"mIaowtdch15CIFOeZsBUCNeavHNY9TgGFZUk1l7FbrV+/kcx+YioWT3Pfw==","5da32dd27a4b46443a61":"HCsJnX/hhwiEk7udn6VqSmJFjjA0PgaTslJh+KrWYd1oel7i4NZNhVWlUQ==","41899ce659f0b538edd0":"LNzWHGdVxbn+LHZMM0myaKSJAhSuzziiZCn4lTZgCR/PQFMEvV6aH4eRIw==","4f3074806ff1f4799d37":"cVGMnCnJngUNG4QqZO9NAcuBy7FbfbBRL3IKvQkeK6EpUn6WQkgI9BIi0A==","320846d7f0d0773dfbc0":"xfGl/pSzSb5U7HJZjpHjIyxJhR/sKASbDICcMgk2wJgrnIYz8L3oFrQXKg==","1681c6546c7a14209933":"KDuWu2Gbp0R1Hh4aw66YHNc4c7XI2sr9WLLf0twrsPTIns18X1WxG1pdLw==","a743766dc749615d8d8d":"kVeyyMA+x9Weboh9FXmwQ2paFhalS5fc4eokTgHBLW8zbe/phtKdf18bDQ==","48fff5add434d4e85bf4":"tJBaOgFVwOrYr7SUajadbGNeRbRxQLJbxHQAYXcrBUOR9+qyZdiRA4m2Bw==","7f1055c608fc78d39b76":"Eaz1TZgYiLwQs1f99+w2EJ0Iw0EyOPiYrE9AXGE30PJkGWNwkBuj1EMvag==","2ba177a99d3bd6f22796":"1zYEisDED9ng3dQ1TIub0cz0UHFGVRs1e3k4htZvfjY7a8PflgTzAxNjng==","b07df4a2a150fa30c70f":"TR4wn9DRKx1NrdV/2YdJx34AuwgyR/szf9LjFRWdNmOAGSi90GBXaW/gcw==","1448160daef15f3fa599":"hqAH/wa4Ufu+4FLXSxwIh+RwqadZ6y5HEbV49VE6GcPu0Puo0jmL3DrRhA==","681ef80236fddd7cae9a":"jUrdPfB/VZKv3566SWBZRbf3s22+Ov3NUaombEwIVXRAodSg8mYpLdtAlg==","5f2b39a4c1cccda9e3cc":"5cMEt0mGNfjBdAqsl/J5ZBnaAv79KL10XHz/iny+9Qm39xWABUBgVMzDhg==","b9817abb98a19f88d907":"L0OGnhRgSiMpYUet5Qcr6bHcfP0YcIICP34T3+hUaDnf0GMgc3bbDiB4jA==","fead0aab9a6a83c44cdd":"PC+RR6qk9xaIihWm4Cao8FVtYEIKdYbSvEhWxiPuHxHSH+rQsM7JSNEXLQ==","ec710ccbd0461975fd36":"PQebt6S7UhJqcbLucazQ4mXVq0hyOl33X3EP5R9znjY8yE5R3CpmDJxRhA==","e46951da1b8ae5c19261":"0yv/Ii93uMZ17GYR23e6zP+Cnf7HhHYTJ+lbvbdpz5P3Dej+x8Ba73JrUg==","9d98b11051e8ecc4eac3":"IcVRtSY3gCTNSoUIMq2rwjCeQao126vqjqMX6UsnJcCWb5zbQAMQ+OL4zA==","ba80107d67edca6fd45f":"XOssN/lcJtgN0WulzqpcThqBkbFir3GHzDe2OZwblz5UUlhaHZ8YMyiCeA==","17e27c778d6fc94cb0d0":"nzm1xR30Y3j63tBGaqt82x7VXVEhVGEs2vvcyiH6I32SrhAjKWuCqxH45w==","688f37a9dc34e0c1c7df":"Aojm/nHDLSOP0AgNBcxSg1VrIDpNdSrnmJkiM2tRLej7oAW7WEaLrKGXEA==","b83e9792ce877efa3c9a":"xuulxmlqR9fIkCX3j5G/VCQ0ZUBh/cWvp9d5hpch8ARCuw9cw5p9NYhJ/Q==","40a70e841d3bcc002915":"hB03dSmyDzCcJkHmdUa+d7F/oPfEwkvRtTNE1/mCJ8PPrAHY0OwJYtScmQ==","cf8d909b05a5c74d8912":"arZcxzQSGWpqp+oEnVm1/hJ6eMyQsbQZ4dAwJlnuvmrl+baxKQrlYs0qqg==","da64890dbc33f9be1a14":"8OBKwhJw53wSYe2zd5mtee63Kqwsy7siMun9Zhxwolzfz6sG0ysD0esIuA==","634b0099f4fc2b3ef4ab":"4cGZ3UnQxPB5CP/qV6RO04h7+T6JS7kxNSyWIeGZUO/cOpvQHIZQV+LWmQ==","7ff76252e57b9dc851bf":"t4hXTBw8vwpG0rznF6AhTsjbIcXl87iPoSeTossvTl96wqMbfa6Qv5jTmA==","b8f59324be5db7182322":"dAFxV0N4fOg07wlaYGHB3l7saj4Y8ClXLkHqd04zmn4VYwaq582t/twmqQ==","b6f454d3f22d1e70e246":"yqOisBmeZ7sA4ZLfr3Onlc19av17qvBUF/rfcB0+4R7ntrkWUNe8ZWthkw==","39fdca69da5b99d7be0a":"r5daYQDMkmhnGuzEv8ny80mTS5tnflDat2emAZJz4aF9IMQgtnSl8Lquig==","7d935b6d6adaf6db462d":"StNkdffsRMtpdooGnn+ymrbKTikShyWWjZTYrLrunNIH3PtQ+ezBLqzlKQ==","43b9d4f81fe07566e1b8":"OQnPwSM6+R6OKbALFixp8+jDgBK3TVIEBba+YnccD/ATnKd3wITXKBrdEw==","6b604a1b35d982a1528a":"SBsFVconsNwbhEIt/8Nbvqd2calb1XmJGpzUXRnk+ixx3R0oUglkixN5Tg==","c5f85ff99cb5452c42ba":"JOC5JeUj9hPcxFLvQcg9ev64yQrleVEA6Y0zxNWjqvffrLPLrA7AuHS3jA==","5b75a9789419cc903957":"ZYQDpE5zpO/waz4ARhU4M55wZ1QLPShdvjVxatmOo9WfiSnoZzXxyueiFA==","fb4e2d277b8c2f18e2e5":"dke128qEgXDNFH1imBJSkSPoYZGc+p4Jm2/qZBPWwE0abLEYtkWsSiHQjA==","efaa2451c8d1f8940d7f":"SnppiZAky3i/lpnahtWaScvtvmvdcnC2sTRXNOkiM8QKvQ/sBlLF3yBhlA==","1f29ba34ce95c10c9897":"7QFMZ4xi63IyhIKPepbU2T5UDyPTn+8clQP9xUX8xcWMGQTrlXzZKvPQiA==","1edf1d87b0759df78a57":"Lh5lcjmyKZ8D7DeXh+GJKleR6mE25MsRdMJBHj9+1RORFMf9sH3lBaHy/Q==","4de0c3577908a94eff0b":"NlOjhFc77TSTgYmbi5eOuWZfsrshyRzPWY4ff4aGXg2/vxhT+xuElX3bEg==","edfaba5f7571d26f796f":"dhkfd+M5Phz9NtDi2SeIK5Fp6hdKekm5ArmMeKsYQ+O9aoRrKeBxVY9pqA==","545c120bb8d588c00b99":"lltrdKfhk2NUR51vZqefahEOmh1PEI69HkmH2ZI2Zhp79fYfDORmymHxpw==","90f4da2136f7bc18fd29":"KEHpcllv7Z3j+LBUKbbV0JAby2oULpgxvv6tbTtuIwENTH5jDqF0sq0SzA==","fec9831ec24e994ace5b":"P/jaHly/CDYDnV/fy0DoyTDQumUxv3zI2pSBCLWfsJNsynDn7Fz6TGPn1w==","1d45ac53ddf1a445ffa4":"JMh/Twj8ILo9Jt00S+JWXDL2w5/vODsVbCxoxXel1BOQknlVVrrSRGHA4A==","72ce151ad88ed5db0c45":"uXg74RTVle7qr103PMbZxBVw0wmauGOeTMwLrOSZmqhHt8Iipa1Qe9brBw==","3c1379e513165f2f47db":"xXoLVWw1TCy2huDpjVrL2DA/ViqreNf2p0bwCbBwS3LScBfiepLf2UBDMw==","805af8cc26117426c2c0":"6IWtoa296lInUzfhWCVJlvQvn+R0Hyul55abfYCWnqpGHgIJJuF/6yyfSA==","e756a4243c4b916cfddc":"//8v4GYSjXPpTV4sWqCi94H3lZnDPnQK2QvEKA28IsVeQK5YC2UAiPjd0Q==","1e0aea8f30eeb4a17478":"p1q1po5kWnxFbie9gAhS1t5Re/IRmBKRDH5ePjrmUfb3qOi8d0q78n7l5w==","e9c3376f91112085d52a":"LvwOxBxgQxSsUQrlVoPxELd0GQzvr1e9VBMNUI4og9t0XVIIub7DkbKOZQ==","8ff4845385fca15ef452":"Kwjr60G4u/WBtuTSaXfwqNo9RIxrvy2Xk/g3HYlbKd9hdDvrsZhsvSaB4w==","d201f50315088d240f16":"s0lKg73PQqq6DzmciBDk3c6Hg/xOTsWNmPwpbF80Ldupdi4ndhwmKtOKZQ==","3ebe09ff37eb8db09914":"boAkUGfxL7W21WoV7xRO+lhheqnKywfWn29veLvVP2WH81pq334zH0u1LQ==","015a1c7395f5bb0f2e73":"yD7KvGOqNFtA2uQxirB8WyTAI1mIzK4trl8g5int7tzL/WUz2HpSwbNSpQ==","7b6d63c356c6d4226797":"91kwR2lz/cnZ++bWMfySjmopxV281XUg4Cx+ADJu6MXz3HTd+3Fyw2y2zg==","748106274ea584942ba0":"fbfrpsPlXsDNZRJ3Ymi2EP8a54GxXarIouef2BoOcr+YRpHZcJbtgtLoBw==","a2489f151452b8443b25":"VuPNvNgYprpiOFNT2p11heIFRXcv5xSNk/vuKpdPY2UR7PHbKqHqzgZ7Pw==","95ef341274a02e5a50f5":"MJvMp5BWuXHUZvprqKOQ3cCyiHTmgamNil6dfLaTIXCu1fSyZyFSS1yplQ==","fa0a8915bf948d5d972d":"oa7qUqKl7d3q8ZP1W+7KGKp+2c6g+Hw+GmK4nmit270spnHnkgHtFlD07w==","65f30c740b2e80d5028b":"tLSDoiI2IHTFvYa9Ct6GInPty7YvfNYK9pQyEO3wOpGaLeQFVBwIW+SmXQ==","18f2cdadaeb344b4ce0f":"qnPaLoKjJ9s5MtpL60WQx2mJwRz6gIkGXiVuIrATgfjrPfbnBrbvQeg00Q==","703f013c4ca9341833a6":"CdphEzf1Xz5P2IHqqARbj/YyicZxQ8os18QoVA0wucV8jLM49oCcXOTWWA==","9ba6308d066ade08f89a":"GZI+Tb5xw4O7snaxt6jY3wBaLVyOWboCW7QShZz+IPGgHtef7wUS+jEidw==","f596021ec38d55520178":"tcvm9ZweYUX4NBVn7X2nydov4IcUIPoFCv+Cr5YdsWyMJ1tHJ4+o5Vl+Kw==","c45568be4115cd6f1567":"e2Op7RkbG4mYShLbI5dH2Kj7kzyVMJPVks+fwFY+RqZ55xyh/2ETSYlKXA==","58aba173b17dea37af93":"RDJYcrg8EzqUYqq1FGhyEcZK/fUW1ylUYBbQeKCZVup5slB0EfYpa2ZSTQ==","9d13713a2d749abdd113":"9ozTBvMKyh3qwcoohoyzHBnezSaps7N40JEMER8vBdu6CY/v3E9y8wvMMw==","5bac6298cbf3837bcc05":"gSFc2q9mHaiTuKX8YPfrDtgm9BPKlAM4H9YlaCn/bfyZURPi2KRJOPOwlw==","cebaa40dcf0c797c1742":"fAAWNSyTQEAIkaNXIN6GtIEWC/EMz/H34kAsvoCRucj8moStxTJIQjTr3g==","801de5d0222c47f7ec6c":"jVr9iDf68ZcX5r5zxvjAlH0RjGtkvtvaVuNkcj3KlJRyLW+a20Tq0yfBoA==","f6974ed7b3898f99c308":"deeYDGN4whhhdkJv67b0ZCdTux9j1dD3QlVLI/QaUT0cMr0CvdODnhziQA==","f9dc7f0de4da41a06477":"PNSvuTuBrDzbL5X18GuhaBHv3zEjREwCwm0k0QhjNZSD+lrE/c6M4jES8A==","e34a35c71cf0a9fd7a8c":"pR1n8HIibbRe04FS5WCdYpww9k5DJuCx2r8P7IMXK0T9PhpYDWuDAswMrQ==","1b51a2aca9b805929dec":"05otSXj0g33wGUSvS/847egP96evh0+4LfAaky4cN0Ln+bmWqBZ8gEJ7VQ==","3b8f7933697e8ab630bb":"+e6Y7et7a33myJs9JBYEdWg79ZYtEASNChgnjsgrM99roSLh1FAoPSNR5w==","c96833f5485ef3ceb3c4":"EbC36jpiac95j4WeU7t/IRRUvbRD+y9LGP+XyaT1/qdPLSzwrYcLJk/SZQ==","7f3aa0840fba6ce2f8d7":"A9sVRdLomvVFPpOvh6vzyuOBY+2HakTAGt4iWb6EI8XVDEWwoUikfUeA+g==","567089af044fcf68cfd3":"qNu6fibph/mXhj0ZlAHkuEwzEN3zhrOZeyR73D6EXT2IGEHrxWm5Zhnjbg==","e568c6bd0f912bdbfe67":"QlAoBPDMZCf+SQFvWdcJoby09pkgIYmgv3akUShMrICSVKMA36F9X6NiYw==","636aa5d3ea58fafa4653":"6DfdEhd/ltWFix1m38xSf1MhB6xT4pIR3GrLOJu5ytQHq2dedGopqLgQYw==","ef982805f4750532ea4a":"/iWqxryiibGYnQqxyTJOtb4fhgMem55F8+5y24s3ZVqhXcTnaRe3rGpXeA==","866b1b2e3d6a2c60a4b9":"QQTZBHywk3t8oiwWiwfng1fIi1HBUR4tGBCyw4aQk8eGtQZsT8qdTCr6Lg==","078e9d84dba1f6cbb98e":"cSgao/Y1Q05PYAqkKwJYGn/gRnKsw29CseBreQmlR/wrfBYDXUmMwPDTCw==","270bb861c4bb05900412":"iiE1jhlZuqG1rTTsBOkALPOCcMxCQki0JJ4hHIvQDoTyjFb6uto+Fg5HoQ==","62e75138aab18c20aa02":"J0pHWgsT83iFLLu4XIH3JEMT9/OYUrfRq17dP0Z7CWBXfjMRYMShx3oOkA==","eef7d1c9ba19e9bdb99f":"DRg38jnDKD1jnxcW/tb8GkiN5905I11BMzl6+RZgs9E5JpK2tgC7y+MmqQ==","ad1367d5844aa9336bf1":"TiwmFaIa3edx3G1RFc5sqdfdk7n5Wz1k3N/HAC6y/7F2V1yLUaX2fWQpBQ==","2706242a2d0c48f262c6":"P+vK5ipT98STK45Yn/iWxT6Qz6kwrQ7F9ypyQRHG/0kFRyrh1MRP7e0p7A==","7300ec9c9ed6d70ef086":"4hJTaEilwu9i4is2QIxmKV0NZll+oKGPycO5aqcNoGsjp4lhWFPLjzAPww==","a6197e67314d2e360b1f":"UUww/Ip/mAfrySovnARU8AnqHUQIwSA9/S0d3wicDLpAg7Vg0Nu94yDEug==","c62257b1ace28c5974ae":"lWj9kzkK8f2RNEcKkgCmJb9TXzJEFVDYmXW+TtMUZtKAckIxzey0H7LHSQ==","acd38483a58404b228b0":"ODRSWC4/mh7KvbBQw15qejINTV32g8dPy8WrlYz21V+Ng9KHhPkvvblkmA==","71ae7e026916114ab093":"tMOb8AeZcwXZxjVsh5DcU1tNutPU3ssVHi1ragCeKU9nHVFrQRD9XSoxew==","aa05ab26398895bf72ac":"wb3/yPUYkpV3lWIqWPbru91at+xd4FqYWkg2gSgGsh5INUNr7M2nNIMLBA==","0f102c7a66a2c9204534":"RQNFRUqgbVuQblou/6yHQRhOYN9owKA7bpnAaNwAUQdcvu7bzICAeNgb5A==","b2d3c89382b0e36cd48d":"hn+ecqQ1dCpQCsGs6UYP2LxPOBXndGkpDU/oLiFCgnPfuOmLhDQBRHpRKg==","6f5150a03588fecb258e":"3nZGUO25FoeaOfB5QMiQa3/6KX7fiPv/QRBVginZbS6DRkNDcczveY6GVg==","52ffecaf6c1ffaec66aa":"OE5LSgn/MWqSKquwiW1RtNA4zuPFxbxg6FRn3kV9GcBw885JrWBnFbU+Hg==","d4575ba080d06ff2f7ba":"48dS8Xn2gj/C/hcOYeaYokC4/HUNbRJ7WD4wvrKbxL5NPv7JKRJFl9KUrA==","26e18a956238c93b816c":"vhaA+YFIQleaMzcvrliGlZBzDI9Jv/VdIRH2euQTefMt4HkquIMbhhafVQ==","d1437e9249a5cbfdff70":"Aee1pD/WGC1kArj0PhZzhg7NMu3vOf1vr+dwPo+yhyfMOhVRtgjDbFaJrA==","e6a03d21693121f11198":"mpuX1YYOXL1/33hZCsqNLeEOP+br8Cn+nrRiFKdyeFrHvoiDHQi6I1fiVg==","6d56e43508008a936910":"dHbqZyqgyyOsTnCPES3nJDZ27XA3/YRrk9Ys2lAh+cTsTQKcEVkPHe1IJw==","d424c96053c63eab5722":"icz6FOIT3/gwGGQDh+WXdZD18vRud7TwU8EUx8uhxNKVyRVNBLJ3Ikf0qg==","72eef21604e02a0462b8":"hf7VWvAvqA6l2ZBLxnHcouKK++R3SM9NYlLLqNYOguF0u03YkjWCw0AJUw==","ee4892abb7d42e762902":"i02UFYc6MvO98ubSx16VH5pzKqgSNnr2go6UXcYO4PGqY0VC/10ttLrE1Q==","222e75c705009393aa86":"+ZB7DyKaLnhjnUn2lpgU2E4mD6fAL10HyDdcwAm8a0LxeVuyU5pT4S4cEQ==","4ecfeb4c3c1e1a35971f":"+wUdRJkLwcz7MmFy3G63ixirvOcOPhkRtC7PEQ54EP/TsZJ0cqP1kiHfbw==","f3aafd9d661615f9ca8a":"IKwIwhxlR7zg+IEV8DrEbM5DuMrivKvCU+sQilmjuPjRoqY0dDO+oRvf1w==","06b412acddbd4cc2f177":"zOd0cLou7PHzCdFyhhXpa4D9150NIcYJ+PDHxZ36Cl+v0nXkGvQmeEniMg==","a1728e84e3cc0a6f1c58":"T4g9W7jjeueEdcI4L5YPj5wHSxzcofgXUIDXcA1AbcVjHUeFRNGv6M7cQw==","41bfba8d7965402bf1f7":"+uAv1NWN89htF1KzX44jUqPdqoRScKr9MJnjcpVa0O55H6Ct659GKG9VGg==","1dd371002258785b21ec":"a7VH6Ea5dhbSRRf2hebQIA5F3IGihRzAS0zjMi6Zc2oMweLDS3xCR4LLTA==","9ed6658627dadfb90bd6":"q8x1vwNjLv2m7qrIfdPR/WJdNjhfEA/aTAeL11+eglDzkNA9t11PIGnbew==","72a3da32e827ea37d6d6":"rp2f0oXrC3icraZkzFdoIUQYI1AiGEFoKp8/B6YpRgTg/4AS2X1dX6ejXg==","38518995d9f4e55af582":"Bsr6G6oR33IoLDuYaWtqrc3WpKaeHOfb7xeWUy3wla5WE8gs//9NDEYqJA==","3ef2bd1558a8762dc792":"gnQp40Jcet5gaBYIKvnKQAa+DJns9sFcWPj9XuCPZR5NthYPcINkAO5EpA==","e41a4024af401c9e89eb":"YLmPpPd1e1KJHwFj+sD72hrtmdNeAbQ7CJEhZA5PVUDsCw==","a77a2708a01e35e79688":"IlyQv2zWLh6CuqPpCmJ9tYvHO46jrFRv9JYIKp8Uq9pGv/f+g7k6/2HcSw==","d455c0ea7332d8ace64f":"GQ7vJ0AizN0IqzzzufJkYsbt4hWPN83GZX/HXAA9qmud/cxTgTXsk3LqJA==","67f7444be2a418ae1033":"PGBDaf46EgBtYsxWx78ZXhMgeCkrDgBOIBoCafs4fgJZkO6Ao4UHlRdX+g==","00f5a52cb90cc84036ec":"nUBJoJNZSVxjnIH8ik1j8m4mOTWCW4nPZp2tmEnOB1ogi6EqtHR5XBjGzA==","87d2f0409d792829aed5":"/iZojqJyri4mnM5K40H4ksLbe4AWbY8GzFe2aDoZP7bqcMhgfrlTwkph/A==","8d0df8440df2635e15ab":"KSCx+4wO/BKnFyz8mGou1KxrLQCJdsdgwkN6zQzMhqcAjzqFTgYdMRYCmg==","7d7aa03f10cfd8af94b7":"06xSwSA1ilY8BOirfvu3wbvK4LySoYMKDX1R+cA6Q+XrFWzfLjPyxTzUYA==","79d393029de07b652236":"oLh/07DVvJlC7UiVWxzUPbVAjWqm9xIPNmrAUSyEB1oMnsP90wrp9mz3fA==","1ad47c744bae82aff5a7":"eDmULd7/Lnegp2L2J3pTuC5dRkZnMm+vnd2igF5Tels6LrdWwGD4TSOIrw==","303698f09d4fe29f528c":"lfN5ebj0f29H+GeVY8yVqUiY84FsuFVrfNWf3u1oK0IsfyvUgePzXIZAVQ==","de14d9439fefd01100c2":"bfcs4CWv3rxSPW6UJUqg8yIUVxaKT4t+F1Rhajgsj6o/wq15+SYqmLL/Iw==","0bb84d43ae5fa60949cc":"Jo8AkwwU9SwCyb5LEv6wKIw6DSXvKuy/bUTL1eAF8g09fYOlNaj0EUmCqA==","1869da5b3841aabcbd6a":"ErYOV9yPMUgrqcW12omEoQnE3UJqPsvyBxcZ5X/is/79qSNhr62lASH38g==","7b4c546f168f69e05ebe":"MSu8AlTvjdBqavAfH1lEZOkQEU92ZnmrnAgPUTNxioVO1cI78O+DIuy9Tw==","5b719231f1672bd91212":"Pcdv+9EjwCxphWZ3AmOHHiwSwKXrpwTkD70vMJQa1/yOSCzj8cl14c/BQQ==","32760dc7eeaa3592eb70":"O9TKxMPfSk+l0UPD7bQb3nEluvNWHDhSgXmY/ZXNRfTQ/WL68QFeLfi+7w==","a4c274fb37c3892dbf1c":"NDBL3JuYjy2rzitcb4tN08d3Oh20JGjT7MDdPG2cQ+XB+m0ESk7Tm5h7yw==","1ec43356f3d919075fab":"EwHkQzpFaCNplU7Ki+86YUGzwlL+SFDGnWZ2DG98IXL+5UWu3joFzM5gdg==","e80285753a387934e873":"Q/A0vDXa8jFBxng0QgA2pJKV+YTq1lv4FYTdOzltjqhPOVBlDLiUQCn2AA==","9f3e8760d22c3fb1d117":"xsMEIjrSmOxkyDJaljJym6Gs5KaoLmEScbB2vyVA4rXDIQ2Scjh0cQrNAA==","1960d51dbbd1750e5631":"8hH0OBMsmsSUdE/N9bVKrwHrDxNV5bWcW5jHBKcj76bma07wpiw25W/hSg==","1f6a6fd4e7ea3ffef8d2":"9NS/dWJSAXUDHzb2nC5ltt/wcH8a6nIknqKEhq9qKdDFHESTeSNIE7qjrQ==","43e0c4b50dbed51f816a":"cqky6ErT8zNtyj+/YyGcKv2u73h9LOuPNRWlzesJ4FwDCSxYMqLxJ4tWCQ==","3d5d37b68805f886f204":"wmkR79zZmjQnMEtHfQWqZBmCfXYeHXUFZPuNzNOWFQlxFCGTbmIC0P4WKQ==","56ccf95f529ea5035cb3":"kveYqaxKqcmh/y4oxBbk8sr/I0k8nTlxefOetw+ykSYWCgZMaGaxnKT16Q==","c5430efe25e5ff1906f5":"X8fKha9JCLzcaeFs5nq90VsSx/7BM+ekWop+zOFXP6tIDDXfnt9ya0M32Q==","674087e06388a0cc1470":"jYUHHYyoHB8iMrALu9/PzdfGdIi+KsnIU7KyEwXuSUXprCuguDDVY8/qHQ==","c939ece7fce27357d21c":"zYn5hTDRJcTHlWQw7oYx2XwgOKddjngC+N9M7bQxYohYqaKbTT6sikfozA==","c58f7e1006345fda5992":"BoxY7L47xyCk4/Zj3BAnB3n2YzytYKA2qUsgGRtLG8W6vaQGn1mt5uMOQA==","bf8d9bd501c6cc930700":"5ZTOy0fkrQIt+5hnrS6VqZ7Q3RPQR8j2J+hZv6BHairx31aTdxULXBg36g==","781f8cdc2cc3036b6ecd":"CKhqWJvBMqX96Ol1xb1Z1QCB8qQ79PZ+JmdtKwGm5GkcKE9KO56zpFgffw==","a69c4eff721bd591f7a8":"wiOR12oU6MCB0/3rAYVHsCd+vEXUn3vsKcbXfaCOtvn7SZY2n6p43VG1dg==","2788926d39a7f138c9e6":"1tziGcxJ/65ATXJeAQcDfcijyCB+LbrTDAVZDKr/z0YuEgEHpDFDD5Cvdg==","0565105b5bea5c311f67":"2TctrVP6/qermxLg0vZKtXR0HLeFsamtR9fV6PlGQS+YqpFl9ABeFC9UPA==","836f76c207d2778ad912":"v8Uuhk7TM/7VqnS22JZSnEJa3LRL6itIp+MjjdQ/Kb5tyCChkQwk6dFefA==","56095a377855144c1398":"Jf9scijHQpKSYjfBfBxLxAthQQ1ePsuiL3BCbagD5GfNPOIH2ASeAu1yQQ==","0fa097cf7580b41b7994":"dYq6OtzNWD5yx28iFdoTnGoEmjY6FEfQmWXix8gS91ndtzctPdOubcz4wQ==","490ca954bec515d407ef":"RvHHKIyHZxopRN9MSFD0zUshazIJRdosKTqtaRxev1J2bK8Z1rxBGC98jQ==","2e400c81f1a1d0f895ad":"62xPxaXYkiG9SSJ0WnACQNj9bMNAjb6JdxtVk3MzF1HrtQX4sE2ehaQP1g==","8f364c62d58f3320b6e5":"g61B1McQL1hzm4t51Npabd6l7s43MVz3MaegDbARAnAQ7VLGwTWab4J9sg==","cd04b0c1f13992580a8f":"9SWDJcsf//SHsXAJbMgmA+9d9DRJQr8r114aV863lsyNQ+Q6TKsD39mq/g==","d1134681d9e279fcd804":"bwhv9lGZPQWggMwz6NaXIcO7syGIUjaErm4U+3WSohSPCuF61sHkeI//Qw==","5f0d04c11ee5e0ea6901":"gW7+tUdIsVBmsEYbBwrHe4UMFJxahD2rCD6zwnFGShC/HTJTCUBHdWIj8Q==","a09d38489bd699cf2261":"cWnw4oItcHy/mSnMEXOKeQhesoTJkxUsAn8ebUtGbXEm648k35jpvKUZmw==","2405b02be62a6a7cf292":"4HBO+uqDQYoNB/334W1G+UIdkmyT9+QmxbqotHHI6cJ0STic2Ps0ww6ifw==","a610d040b69e7e17c4f3":"QoJa+/34Obee592+ZdwbVK+pfKCaAdClV11VJLkFpspuy2tYBqHMd+7yhg==","0b393cb1ad8e78b67455":"x1utm1aAS8Qn/6p8q4wTchxCRiFyl4xs9u+wQZjwIqNtiaQNh2yC7kD7Vw==","a8cfdf9ff46525642561":"tkJxkSxv87T5JL5hLEtJz6DQ3Rmi0EhEoWWqPInYG2uVHKVuT+8/fIhMsw==","cd7fbcb080202bf83e94":"1ox7i23/105TrtGAoMlja5hV5PowOAxgTKAazYJaWkJxgcLv/MqSWl8yFw==","0db54046eefc086016e6":"prxI/wSB+gvlhvw/uHn94CVLLisrIGt6gxuVamqpjDPL8eCuNSTpPqzuSQ==","e3e3f2ed45f03b67bff4":"BfcPOvWapi4hJ9rPp0iX5q1neuaMMzR7KaBAsjgLjt9clzyx5zSgmXLEsw==","0a827568e974b9465555":"dVu/gM1UaUg5OKExeT/3k9d1D+yvBqoKnktfPm46Rw9aIJ9CB4UxeOXrjg==","b04684b40bdac21a6bff":"COsMc4GZ3fFow+78TTS38UJpeXpKibuzbVl04kvAJ0Xzaxx37PS01q4Jgg==","7aba5328e105178f0cd2":"t0JFjO0j5zJ21SApQlzzhlCVygthMu5GOQ5e0O4bNiyC/3l956oMTbEU9g==","f7850835752c6592e708":"wchFSMt+sv3CJ+HZxgzG+Bv+vHWzWVvVa22/UfnKBgBRjP2QmpezeYtpgA==","7145f97084f26297106a":"Tp1s7a0iomW8JUewfCrJfb2iXgXbjfilGTB9yfaqkX3557UB3ESickh0sQ==","e986b13c79b8d3e6861d":"CGIzd2z5bsC+0JJv5Qy3v6VzaO1P2WYt0X3WQl6ceUNyciQAQFjNBaVnVw==","645029d559408de7df62":"IM+uRnTydhvW0AGVHFSOsI9tc6Ns2aeZGxwzegnXLOxqqvc2NBlMsHha4g==","3e7176d964eee89b0498":"3nn53rTPCeq0tsA5GBbYIBw6HuWkK9UMa32cKH3Kr6rBBK8/WxMPeBVj1A==","7de7cfb97ebb4c4d052b":"TAiZEjKA7L0nMI82WpMuOdov727XdVZmgjJSFIAJp2ftcMzB1DXb63vvwg==","1674aabbc87b5da534e1":"ZVwBTniLSreCUCm/H4T2DpoTVLe8azHn5lWgrC/SCwdM4LNs7iqAAhQjnw==","23b8abc9cbeff0ad51f1":"hM3IW+uTFJC1ysX1s2fQCOPGJnrp0fG3fZflZ+ook/3hxxhJ+S03efiw0g==","2c625aeac32b038b059c":"YNGhCo5D8/kBnQTAjpaGT4H2guT52UzmRqS1bCLlntoUQW9KL28CTi9QqQ==","189b63d31589d58a6c97":"fOCsS/dXawS5dRRAFshM7hl3AYo5mYnfxPQzzed+4T4ApI0QRXq/YxKddg==","3c0dc46cfb46b4db2b1e":"Umm+Rgovu7U5/QvGRG+Jb/eHcwp1mv7gfkWH+4kSVrQx70DuN5eEWVGAKA==","5962bc831e3eea4ad348":"Vur9Pu+7B+FvYPyhjqExeXuDyF2LAUp8TzvycERbhSte8uAcGzzaCyURyQ==","eb30e1ac0cc2cc04352d":"hZ+pX7bErglChonKePjXtvJpoHIuiMCIy/Z/kxIwIFg5iT4YXgWBmwev5Q==","6808cdaed207c4030512":"y6U5aaZZKICroXF6/m7sUcS20YaZi67qHuAJuATFSYVQBJIVjcmma6l55w==","a599daf5b4c515e74ee1":"AinJjKZRrFfKYdeOIMCEpamhKI4+KWKekT2a9FHZmSzAHZIvzDmx5UkUew==","4850a85c6f2e5b2c31a0":"/TGMHv4P+bRKH36+P5ccJy9eFlELunbLjUxq2pKlEITycftf3tOY386NMQ==","45a4f24366017a4980e5":"CZ4Yf2mDuVE61NItY6jFjLPZyWN2wg9xQFKziJKhu+VKKevKcPL2eMXdyQ==","2b18414fb133e2276528":"fuDSzrssRJYS90Y4wBTrxoekT7fbPjMFcf7eqekbiZhnWH8vjJJO0Ov3aw==","bc25a21c2f44e4962ed7":"ueP5UkFZRGf24UF9vqJNWydwa6lDSqNfSk4kj7We/4WVN+Zd1H4lYabvCg==","56c98eb59a8e8f66a610":"jmJ+XI4GlQfzCY0DqPNLmEz4oRYTG7Fcnv/EP7UVmXRGrkf4Vk3hiGwFYQ==","9bc7e86c69037e8e6842":"gxyerAquF8en3F9w6V/01dw0o6jBaVXA53JS77dlsyiPqe+l2MiD+8IYZw==","9e75590f924284e74d15":"wYBakeFN3cbAbFg5bolnde5Omk6Of3Op+g5zWh+uYHRNj6BXQo+Gcldz1w==","c8ee601841d5bda4c72d":"qxpReeTu1Mfy+8VKQgk7MH7o/W7cuXGkxR9qEyMwNGincGmVz3wdqnt26g==","c4e98696067b5d459dcb":"p+5aSiD1WqzADgt7bRonjIRaupAyYTICQy6hhQmfYoGEQkLXLr1OCfZEHw==","ecea6f161197a4815ba2":"g/pjN4ehvCC1yRPfdGqz5Nqilu6yFQXbfrW69O19OHiHKao9ZU4b6qNQxg==","f26ce1e6d19626a1529a":"BmGcaqF0/eT4xhMklSaRSdxghS/551GdlcrqIllcZ62df9uq+WmvbDXKvw==","8cec429cef5b9064be20":"Z/0p/ezMzbf3s0rvfpEBD70dzjirAp9hzTRgRjZMuHa0LBYactoGgNO1vg==","900146fe8542e8d6adb6":"vE0wb5WoLNxo+YDpISfFBfaAxd+lRJhdQS4IWZtn7vwPnz1Nf7Aipi11Rg==","87ddcb0c70e312dfd8a9":"vZEqgS+nQFg4Td8aWBUL5xCHZ+Vp7QjpZXO+/vYCJlHDyKA7t1DQPholDg==","4d4e7a960a1f05c96dad":"gfdjuV2gjyctbbEVcamJhQdsoiqzQTydVf3EzhnEMe4UEiPK71mfnRvinQ==","4b8291993484a063b78c":"Y6q6VyJQ9yjCqB61RHtR1UHtEvGUdcIXxyA/qjr/jF1o2TC/F5cNB0qXaw==","11309e567c53265e0308":"c6e8kxAOnfciZB8gPsnVc5ZvfG2XdjBE+e9dmj3YEUA96pqIzSNIwgfBVA==","492bea170b32f1dfd58c":"YfEDpnTGfDJpszNoFgbuGsyF7AVxINgtsK7jbMAkKjsY/vFzPUPZCcdoQA==","0a8569aaf524aa8157ac":"SFRhF0Jh4XCwi+2mt1d9/yFEmkDsGP+D/dUs0HABpSkQiWan6LxWwgigJg==","74e5472def6567cb8b97":"HHj3UAZ34Js4aD0KcZWNPJ8NWH5MBC5gZBtbNezbjV7UQUt9VwiqAuj9Vw==","1b8449ca5819f00e2851":"7YlEVKvclDe8jLw7acTw4v7ZOSGEr9XGHsjl7KjITkGbU5KZFuVeqr/x/Q==","492993bffe4b351db1c4":"sfAgdzWyBuH64nMmHFd3fRoNPiO802jtlZzrWBjO+agMXTuDq+RR0glh5A==","bc6235ef978ccf30c8b3":"BylzbQT0cdvmVopBxJ6eBT5wWmtniFTDBJlequD5LCqhn1zrR0eUO2QXGw==","d6d452ceca9eae8efae1":"geEoiQQAk9KkbQIr+Scn5QpAMTA7c514Lla+KJkdHadA4iBF9D880YTAFg==","9d27fe706bbc08b049a3":"XXPfU9gPJ4BKQq1ypcYoOpabMNfMkUiJ/PdpKiyVaEhz6CBsbRL+RfeW+A==","6ec170eccc401476dde4":"7AWuLIpi3omyBNgSCn+v9nvXScZ99QES+s++imb58LcPyetnLVlnjtRYqw==","5a5af52b7a15306ae155":"rUqmOHVG4xM86U3uyb4DcKHmGyZq4EDFonp6F+63hdfOoCEUnXH/eX3jjA==","eb6cde82a14972ea3388":"fhOI0dnjGkHz/AG+NPWJ6mo5O/oLQjD5VbOhtnCAbVH+ljv869bSpLtiDg==","37f232183db196917f83":"TtIZpbl1awqg1LQzr7esVGkwz6q23FeiPDaUJtKt29SyW8XXv0sy+rxMxw==","cc421572502c5b31fbf7":"NiBYwaJ4GAk4M1wq225E+/LUWTos4Q0SXojf/RYstVlLD4ovWRpC5Tx9Fw==","a27e6224f1390cfaff38":"m2Uw+p6JiuWO5UvJr82KhcvZu0kMxSuWB5pgmr46s3Szmt4NZ3xzHbxaPg==","a155c886ba1f93f8991f":"m6AHH4KXTdM3tlpBiB3ElIrJMspGxKCvBQEMm8NGefxEykFmOvFViCGfoQ==","3f5e5ba0f5f31ef2d82f":"R0dR7A9HCOE/ponMjNZXXxjLsXsZ3UYYeAvgHfghz/l5fHFqk1r13gGrWQ==","284e5220e8f571cda6f8":"CpCQJ9FS6UuHuM/kdlASFEwv1U14/soX097ZPl/1cojHhpHf5sfy7HtilA==","6b9df4a811b97e9cb4e4":"oBh/uDfl+HAdHBOsFvLpMwMJyuQOdJCa3/dcY6WwildmLLRyANImPhU5vA==","40f904d5cd34b55c1921":"WKoMmMxYKl46QkBJ2K8Q9ewiES68NF9pKByHT7CVSrluYdaNEqwwpmtBBQ==","4dba84d4f539bb70473e":"qkxp4n5yBLF6S+gEfMWbgii2EefJchcvl5vYZ8E0OPGKjcIQLnCDYutDsQ==","98d331dc2662163cc619":"s3UHpUlU3lOAl0nf6YoFIiDGTdd8akShIzuUIj/xZpZo3dY++v6yqm5Azg==","ee2a98f748a89785c072":"7gnngw4vzz7ugqmJ1OyItNHQ1mCB1QZYT/DLhBppFhTxc6MgGXBgnwMiHA==","212282e66141396efa9e":"S/hBbNuIhth2KXr1DFN9SOj/kIhsX/2lia4C1EAosrYHFk8zR7F25wHj0A==","78ad655e972b314c5db7":"igeeM6B019cyZDhoNWmt72wZvn2+kBQMMKeSgjrHdLTO93OKvCYV51JnvQ==","ca131df2567e967625ad":"1hcjBT9utWFEz3z03xp5W8jNyVoyd7AwHhA0C4AtoCJZBU/tpvMcwNO1dQ==","4548f5c9ddf6a89416cf":"JS+B3ch53hmqWpGrZScG1bQ0EtF9/1E5uuTOcHfuj6U3qzuYPegOY7kzPQ==","f44bc36fc510b787a93f":"RbTG7cp/IDtiw9IbbRlvliC5bvNKu+yWNaA+7TWFdu9JqdFIfETInEbEUQ==","dd61e1e730241e077848":"D5b1kGKtE4sBMiH0ksuzbVEdJzKpQhwnWUP7pDMJl90HL3SQ2tGI1uNaWg==","1f70c1c80903385ef7e9":"hdrXUUiGt2hyHLKXVTpp9RqpqUX63aq3FtbCAGGsWrE2seT2S3fn0Lnzkg==","50072e834a5f1c48bcaf":"XWxQO0jE/Dq+afxY8C01U7KbVIOexQdvoLqPBpyL3bzY+G/sc3WIzeiCqQ==","99b358836c0b7a397ffb":"dzl8N/5wyNE+VxEt1x1osASXnzZpasrctwIvxc8F8ftH0ATWeiO6A0KMUw==","aae3b3e3e3d3ece9142c":"j+yVTwXPSueG+BQ/tftKMSL1vHmN6aK40YMG1qJ8CDSaEI5at4deoYasgw==","0afef2af8838443bde7d":"dGKDFiExQBXgL9YC22xHgKWathoaVLLEgHhnJWtYCOdQBN5rLTpa9ClA5w==","6f0758f40c95850050ee":"UNaXPoPv9Kd87+MdpfhJt9p063IDhnr77FbuQlbbjk0/VxssKCggshOA5g==","5b928db58d15c3137c23":"d6cupbM8dyZNubjcYV0AHMFaBjYkxK74aJ9MTwWwTnKeCloj1uQRyA7NRw==","670797c20a36ecc44bc0":"et1wYYB8T0QPNWrZ1ryWLCOuhyKG1F78tjQoYWdAsCixyWvjJ8Bs1tPTUQ==","064636a67e7bf5136a61":"M+X0tdfCkzRwfZzy0scf8faCM8O642b5rYMzrEY3QJA3ra4OSNmKbOuSwA==","71e8a768158f9d15efc6":"iWsRbAm+4N0m2zgQccPhjeX1R0Mo5nK5j1xQ0mDIEREsNskhIwzRAmRblQ==","203446d27ef2d8b7ff0d":"hHplknUX8z/j32wF2E0V7n3kZXeqoB9HekimYCJscUGMvXESH9NpA9zv8A==","9f9c33deb745f2ff0c99":"GpkJGm2rDJF5l4clE5vX6/0xrT03yvAbjaoo132qKWh6ji8JVHMV5hPSvQ==","69f40e2af9721808ecab":"wlX4Miy2bUEaiTVFx141KLsiJtTXTshlMIXhKT8VJ03uIEaO2esTnfsIPg==","a317c44e6d9987274cf5":"Cj8domrMIGQkifhFybxwHZlDcd5v0yb7UELMzxyhR4+zmNdIWBBk0vqBkg==","a541dcd3c7beec2c9fce":"ot2SxtmZXVwseyhUhEzVchwkazPIPLdygTd2VRtnetX3G8KWKyuvSoiZJQ==","b282e7fbd9d7ab9f9a15":"QLJWhAlrVA3KXU3FP79ip2s9sg2z95pdeyBkK5GipabNbOhsvN7DyWuQNw==","6dc23de45398aadc8a6b":"90AW/ZFQ4evr66qJ9TuOZrorjDTCUSRynzdvWNPCBuqpLBwwX/luRNpVUA==","3cc8d675a9269077a8f5":"xkHdRpqUn8pLyJVplBcbyOEMeDnftBrrIuuUu5LGoti4HAaxI7yB02NW2g==","0e4c985b6df38544d4d3":"s39R2DqzHFIoaHVx990y0FlmmmQO+fRhzcnWvCbKHglt7lWM4RWoYK+d/Q==","be678a134813aff9ec66":"AGhfADyxbemnlBbPdecx+MFiEVzTcehc7xWxMv1wjhsDewpSQDoHKmFrKg==","c8891521a29838066bfe":"n7SYRRish884xF/Z4vVEmEJxPli41gwTZgUey7MSTIOfbIwHYua2kGg3og==","0e6dddd0ac49eb7b0206":"R2cOVzG4ReFOSf7d60vhxbNp8xWAx4vV5JoZ7m3K4dVBZANJDFTaNEjyKw==","de498c40e4469ce2b564":"LVddhO0UA41kas5vVKwN9dTp9UBKwpZfOB2WHiRQX4GzX05u4EY9R9ME+A==","25ed8051e0826ba04a2a":"H9fKOWx/77VmoQwIHCZ7yMEfCNZ4nL22iKjQoM4gnx/a+fJjpq6iy+Xe7w==","cbb16504454bdab03c94":"Jb1yXMavavF/cpZUnHKIlubx5nHFckf/VkIBuvHOC6LN70NvG1xyPkLCHA==","7edf484c34a1225d10c2":"Xu1QETUtmr0VVywm4WhouFUrUuyiyG5eRfIq9XWLI32Phry6n8U1IMjsoA==","97cc7193fdde4844b5ca":"b82ekZGJncKrMblUW4mPfS+tbl6tSaGmuphOw2TfpXwAKc7CXlpukf3mDg==","03b1ee369b31f3a338a9":"jR7UZ9d8Q+rTD9xKZl0pXfhV07JWAdmsDDhqjuOcrM9rUfzhxHhvf6auvQ==","12ac70c31bbf81709788":"9ExgAURZaoRj5wkbquXMPZMHI0qnYh/y529BwhONAGgJ4QzTdcfdjaMaDA==","69c73bdef9924b64f048":"NhR6v0bkdEE8oHY2+8uLKcyTIuM0wLdLGbYcUGDvGJRa+3nu6kKhNehJFQ==","e281564b9a47cff97976":"MbrZUNGuNCIG10xP5sVaCUby4L3ziVjP6OVksf/+4KF4BTSApQvyqntl4g==","a09d0103b93d830cf4ff":"l8wi25rkeCgEMwT1IoIcZN10kL4cnUAgaahK6kgtiACLq9N5Ghi+hNN2Ag==","788711abc4a4ab19cde7":"kqDDEu41MzxiaBeemtmOYOKxLmyM3iSZhn1e4JEGmp7MNJKzR/1VUh9rkw==","83f1a8f9a0908f8a473d":"ugl68qoZ6GRZCHYMDc97+2AnDf4wOrEq0qSRnuZmX7SDV1hOcGtvWGi4+A==","78ac79710c76ba938758":"GV/v/GFLaM2viiMk1+4cBgtG7ZZPDQG3rGHp5eZziJNr6/3oHyyjXZ31LA==","9c3af23d6fb2469e12e5":"YiKnOfBVwBX9eSAyQJSPvCF+tBb+XJumidGJQZ8fiJFVg/YKuu1ousETxw==","3f8673efa4f416dfdee9":"s7rfcSfXArpzk1FH6TaOqow7aRemM6MKDpCuLkc0ajJelskvP5RCv18ajw==","1ddbd4f2e3bc5c01b4c5":"Ze/IfyK7p84i10drss6paCJj5o4GDIqjFHpzjjTDBbIl9h+567ZDIymniA==","359d82816177365b3c59":"6P04ED4m1loOyOKhPQTSUGY1rCJM+LzVyu37KBIVtYZLcCsvGbMD6DvHeA==","81062216e3e627aa071f":"aEFTJFo2lKx7if3bVMyLPx0Exf9Hdp/ukxH7JtFFa1rc84QcBPEQGIivug==","fd5c388535ed71efa6d1":"KT5mkB0RkYVzQKhGHYEwp+FLYMQv7LT47OD1axcioLhiC+foL9KymdWG2w==","f89e4e4478058443003a":"52xyrXpKWKGfyKLxKbw3TJb9XR4rou0f3rP2aVYpq2Yf4+oyo02oZZ6BqQ==","6f675603402867b43348":"vEL+W6N6WXMcWzlLsRntr3Z31bpQmLOx/F89h5fPfqyEPRKRWbbuZxuJHQ==","9466b4e23b216dbff0b1":"yxdGRBAp/q3wae2Ns2pmQlndB7ocTuzk+S3sYkUCR73vY7ge+3GFeh1dqg==","445429d47206000a85e7":"l8rZsDcUTOw2V+Ds0leOjCG5/uu48VAMvfILwHhEx97nl3o2IKVS/B3u3w==","45af51a786a4b5caa8ba":"jX7eEod0IhEv9omFmQwpm3zggDhsWbwe4gW6Ldb3ZSruXXZoKQ==","79c48f4690206aa5e7bd":"5wreC1QKtIytyeMeLNMbpVCsahC/vb8q6Q==","0f29e3c6b8f4a012eb8c":"eF6F0eyGKHfN62jYzo+NxnWbIQZdJw==","1cac7cc599c6257f1363":"sq3KG0aNJvRNkMoOgdV0Rhlolfwggg==","cee8daf91ce1401684b1":"Hg9iuVJgououRdzoMPF9P9flac13tA==","38d143c72c30c61f6072":"ipQ8USNt/eISP6hOXW6yTB2HZms=","d214316d9e772fdc75b1":"//JGVlCPKBpJhPBBAazEIHIrN/2pXAt7Hg==","fe83d869c686452c7c39":"NKolBKDJD5xB7NFV4kdNz/WZh+jaUlyPfg==","ecb9b97023157c3fc45b":"xfPxrONXmUkXrrJiVZxTMul9TbYRjIAgGw==","09caee0e20eea5441f5a":"tv/ftSCoEHdIx4RPyqtv/4NBFBm9seRxvw==","2f51280ceeae240996c6":"AVuWW5MB0KbEyMpY6JfsEkbjllu+FDMdJg==","377602238e00fb64ef4b":"CU2FFMsywUClGLNBDUUNxaURtd+8TCZqSw==","137d42e6c264def49b72":"LL7CxTAXeoHgCyHdnz7PLh7EEjdjhxoW0khEmg==","6b86225bcd009978b6c5":"2o9JaZexx5V2avrVdbF1Q2BuJGmtvrHjy8uwUg==","0f4b6d34c850dcf56fb4":"gYOB22pfjGfQQP/IoQiavtDRNINyVgCKZpr3LQ==","7c19fb246941db628a7c":"PngZ8ZiBr6Tel39zDTiZND8wqsNmdJbINrpexw==","841eca0b363f2d5cf06c":"qEHfG3R22Ebj4CK1jIV1sb2+8fzA9qdo6w==","30dab28f425823110eb8":"Ngj0l4/e1lNkJeEe/f3zI/jMx2J3otAfMg=="};
+var SALT='fcdesk-home-v1',ITER=200000,KEY='fc_home_pin';
+var $=function(i){return document.getElementById(i)};
+/* 重新整理一律回到最上面：站內錨點用捲動代替，不把 #doors／#help 寫進網址 */
+try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+/* 保持登入半天：#p-PIN-時間 留在網址上，重新整理不用再登入；超過 12 小時沒操作就登出 */
+window.__hold={pin:null,exp:0};try{var _m=(location.hash||'').match(/^#p-([A-Za-z0-9]{6})(?:-([a-z0-9]{4,10}))?$/);if(_m){var _ts=_m[2]?parseInt(_m[2],36):0;if(_ts&&Date.now()-_ts>43200000)window.__hold.exp=1;else window.__hold.pin=_m[1].toUpperCase()}}catch(e){}
+window.__wl=(location.hash==='#login');try{if(location.hash){history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
+window.scrollTo(0,0);
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);var t=id==='top'?document.body:document.getElementById(id);if(!t)return;ev.preventDefault();var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;if(id==='top')window.scrollTo({top:0,behavior:rm?'auto':'smooth'});else t.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})});
+var E=new TextEncoder();
+function lget(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lset(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+var user=null,pin='';
+function u8(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+async function bitsOf(p){var km=await crypto.subtle.importKey('raw',E.encode(p),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:E.encode(SALT),iterations:ITER,hash:'SHA-256'},km,256))}
+async function lookup(p){
+  try{
+    var bits=await bitsOf(p),hex=Array.prototype.map.call(bits.slice(0,10),function(b){return b.toString(16).padStart(2,'0')}).join('');
+    if(!Object.prototype.hasOwnProperty.call(ROS,hex))return null;
+    var ct=u8(ROS[hex]),out=new Uint8Array(ct.length);
+    for(var i=0;i<ct.length;i+=32){var bb=new Uint8Array(bits.length+4);bb.set(bits,0);bb.set(E.encode('enc'),bits.length);bb[bits.length+3]=i/32;
+      var ks=new Uint8Array(await crypto.subtle.digest('SHA-256',bb));for(var j=0;j<32&&i+j<ct.length;j++)out[i+j]=ct[i+j]^ks[j]}
+    var X=JSON.parse(new TextDecoder().decode(out));
+    return X&&typeof X.n=='string'?X:null;
+  }catch(e){return null}
+}
+function href(site){return BASE+SITES[site]+(pin?'#p-'+pin.toLowerCase():'')}
+function paint(){
+  document.querySelectorAll('a[data-site]').forEach(function(a){a.href=href(a.dataset.site)});
+    var who=$('who'),lo=$('logout'),lb=$('loginbtn'),h=$('hello');
+  window.__FCIN=!!user;
+  if(user){
+    var sc=user.s&&SCH[user.s]?SCH[user.s]:'',role=user.t=='t'?'老師':'';
+    who.hidden=false;who.innerHTML='';
+    var n=document.createElement('span');n.textContent=user.n+(role?' '+role:'');who.appendChild(n);
+    if(sc){var sm=document.createElement('small');sm.textContent=sc;who.appendChild(sm)}
+    lo.hidden=false;lb.hidden=true;
+    h.hidden=false;h.textContent=(user.n)+'，你好。已登入，從下面的入口進去就不用再輸入 PIN 碼。';
+  }else{who.hidden=true;lo.hidden=true;lb.hidden=false;h.hidden=true}
+}
+var FK='fc_home_fail',fails=0,until=0;try{var _f=JSON.parse(lget(FK)||'null');if(_f){fails=+_f.n||0;until=+_f.u||0}}catch(e){}
+function savef(){lset(FK,fails?JSON.stringify({n:fails,u:until}):null)}
+async function doLogin(p){
+  p=String(p||'').trim().toUpperCase();var m=$('msg');
+  if(!/^[A-Z0-9]{6}$/.test(p)){m.className='msg bad';m.textContent='PIN 碼是 6 碼，英文加數字。';return false}
+  var w=Math.ceil((until-Date.now())/1000);if(w>0){m.className='msg bad';m.textContent='輸入錯誤太多次，請 '+w+' 秒後再試。';return false}
+  m.className='msg';m.textContent='確認中…';$('go').disabled=true;
+  var X=await lookup(p);$('go').disabled=false;
+  if(!X){fails++;if(fails>=5){until=Date.now()+Math.min(300,30*Math.pow(2,fails-5))*1000}savef();m.className='msg bad';m.textContent='PIN 碼不對，請向老師確認。';return false}
+  fails=0;until=0;savef();user=X;pin=p;lset(KEY,p);paint();return true;
+}
+function open(note){$('modal').classList.add('on');$('msg').textContent=typeof note==='string'?note:'';$('msg').className=typeof note==='string'?'msg info':'msg';setTimeout(function(){$('pin').focus()},0)}
+function close(){$('modal').classList.remove('on')}
+$('loginbtn').onclick=function(){open()};
+$('cancel').onclick=close;
+$('modal').addEventListener('click',function(e){if(e.target===$('modal'))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+$('pshow').onclick=function(){var p=$('pin'),h=p.type==='password';p.type=h?'text':'password';this.textContent=h?'隱藏':'顯示';this.setAttribute('aria-label',(h?'隱藏':'顯示')+' PIN 碼')};
+$('pin').addEventListener('input',function(e){try{if(this.value.length===6&&(!e.inputType||e.inputType==='insertReplacementText')){if($('lform').requestSubmit)$('lform').requestSubmit();else $('go').click()}}catch(x){}});
+$('lform').addEventListener('submit',async function(e){e.preventDefault();if(await doLogin($('pin').value)){setTimeout(function(){$('pin').value='';$('pin').type='password';$('pshow').textContent='顯示'},400);close()}});
+$('logout').onclick=function(){user=null;pin='';lset(KEY,null);paint()};
+document.querySelectorAll('[data-open="help"]').forEach(function(a){a.addEventListener('click',function(){var d=document.querySelector('#help details');if(d)d.open=true})});
+/* 還沒登入就點入口：先提醒登入，不跳到別的網站 */
+document.querySelectorAll('a[data-site]').forEach(function(a){a.addEventListener('click',function(ev){if(user)return;ev.preventDefault();open('請先登入，才能進入「'+a.textContent.replace(/^進入/,'')+'」。')})});
+paint();
+var HK=window.__hold||{},LAK='fc_home_la';
+if(HK.exp){lset(KEY,null);lset(LAK,null)}else{var _la0=+lget(LAK)||0;if(_la0&&!HK.pin&&Date.now()-_la0>43200000)lset(KEY,null)}
+var saved=lget(KEY)||HK.pin||null;
+var wantLogin=!!window.__wl;
+
+if(saved&&/^[A-Za-z0-9]{6}$/.test(saved)){lookup(saved.toUpperCase()).then(function(X){if(X){user=X;pin=saved.toUpperCase();paint()}else{lset(KEY,null);if(wantLogin)open()}})}else if(wantLogin){open()}
+
+/* 記錄最後操作時間，並把「PIN＋時間」寫回網址（登入中才寫，登出就清掉） */
+(function(){var la=Date.now(),dirty=true,lw=0;
+ function act(){la=Date.now();dirty=true}
+ ['touchstart','pointerdown','click','keydown','scroll','wheel'].forEach(function(e){addEventListener(e,act,{passive:true,capture:true})});
+ function put(f){try{
+  if(!user||!pin){if(/^#p-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);return}
+  if(!f&&(!dirty||Date.now()-lw<30000))return;dirty=false;lw=Date.now();
+  lset(LAK,String(la));var h='#p-'+pin.toLowerCase()+'-'+la.toString(36);if(location.hash!==h)location.replace(h)}catch(e){}}
+ setInterval(function(){put(false)},15000);setTimeout(function(){put(true)},3000);
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')put(true)});addEventListener('pagehide',function(){put(true)});
+})();
+})();
+</script>
+</body></html>
