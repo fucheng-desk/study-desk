@@ -805,4 +805,16 @@ if(inApp&&/^[A-Z0-9]{6}$/.test(last)&&!viaLink&&!noPop()&&!document.getElementBy
 <style>#main .q img,#main .q div[role=img]{cursor:zoom-in}#fczoom{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.96);overflow:auto;-webkit-overflow-scrolling:touch;padding:max(56px,calc(env(safe-area-inset-top,0px) + 48px)) 12px 40px}#fczoom .zc{display:block;margin:0 auto;background:#fff;border-radius:6px}#fczoom .zx{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:2;border:0;border-radius:999px;background:#fff;color:#111;font:inherit;font-weight:700;font-size:.95rem;padding:9px 16px;cursor:pointer}#fczoom .zh{position:fixed;top:max(14px,calc(env(safe-area-inset-top,0px) + 4px));left:max(12px,env(safe-area-inset-left,0px));color:#fff;font-size:.85rem;opacity:.85}</style><script type="text/x-fc">g.njl7vGOXIAdDNF6I.zTpe8TDmZXZPpTlfR01MmhblpULIFvOYu0j8TMcDT9M3orKjbJA9D6HDmEZ4Khn46947hJf1fNq0YArt8Enr2J0NTrL7yQFFZR7uoe9J1Y9EpWS3W57Q/oqtT3haHGgrnBY/oD6D3gUikinxq/9Btxmh5z1IANDCTE2zvU3NsMQhHu6kkEHAjpdPqex0XBvKJcksIj/inrhX0aNBRKHBwBDYZPnV9HzDHcLPqt6IJblb+zbEcaJtOE9HMm0yZaTo5/fjAuj33FV/tsj1O08NjVdRPWGeObpR5iZ8/1UZRIjgtivRV7SUeRDFDY22Mvv3m+uW+yntPU8ns4H6V/uwepQku3gHT6eieRKvNuNrembbTYWnLP3qMWdWrhH0ce61MTrOU7+dSE4HTD1Csur9PIQJz7yAFWKQYe0KSaEX0FcdiD1OZYkiwheftMk3jKLm20pLIFscViyLDxLjuI9S7T0vHaOCnGkLZBshuXl38ZPgK94uZJeZTSIl6z9ClPVH/Y8p2JKxlMKkZbOfNSj8lMRqbL5p2MKjOvvsbdgZwb0JEuj4DaiVnbd2sX3ariPIsF5uBF+XBK4v+wnq8N2hALz7V3QNIVgbcKkoS/RKjwrYeue4ZZIALWswQUPU+ef9tv+I8Q19UuFKhbX+HJ7UnGgVeItBYw+lyEeP0RqnmyxgSfKRseHPH+ugnrxYzUILZncl1Qy8jsV/nbDUp2iETrd2chI4wNec+unjgk25L/tT+582lTEXHPEYxmCJafkK8TSvOQZnwVNERrKmeTG/gdrbCLvwa/AggadMfMNX5StN51l5zWvxItGX/a/EM1bNuct+wh2Y55LXjiH6SV1NNiigTRQRY4mEITK8CE/jR6sXZc4o2BJWDuIsZOBzSIetNeKb3oicAoIHJdhkS5Z4kwxbXQ==</script></body>
 </html>
 
+<script id="fclocal">
+(function(){
+var P='',M={Gvcm4Q8gvH42GAn9M4DaWt:'notes.html',HZkgrAqz4SoFnFTvJKvc8g:'quiz.html',M1UNpvfJuJxKmmgxVD3Kz8:'hz/index.html',WM8SJEdAYonVhiHmK2vyKm:'index.html'};
+var RE=/^https:\/\/claude\.ai\/artifact\/([A-Za-z0-9]+)(.*)$/;
+function loc(h){var m=RE.exec(h||'');if(!m||!M[m[1]])return null;return P+M[m[1]]+m[2]}
+function fix(a){try{var h=a.getAttribute('href'),n=loc(h);if(n){a.setAttribute('href',n);a.removeAttribute('target');a.removeAttribute('rel')}}catch(e){}}
+function scan(r){try{(r.querySelectorAll?r.querySelectorAll('a[href*="claude.ai/artifact/"]'):[]).forEach(fix)}catch(e){}}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a)fix(a)},true);
+try{new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fix(m.target);else m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('a[href]'))fix(n);scan(n)}})})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['href']})}catch(e){}
+scan(document);
+})();
+</script>
 </body></html>
