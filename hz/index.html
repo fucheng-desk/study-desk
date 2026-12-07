@@ -830,7 +830,6 @@ function close(){box.classList.remove('on');try{sessionStorage.setItem(K,'1')}ca
 ok.addEventListener('click',close);
 box.addEventListener('click',function(e){if(e.target===box)close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
-if(seen())return;
 t=setInterval(function(){
   var a=document.getElementById('app');
   if(a&&a.style.display!=='none'&&window.__FCOK){clearInterval(t);box.classList.add('on');try{ok.focus()}catch(e){}}

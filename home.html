@@ -208,7 +208,7 @@ p{margin:0;text-wrap:pretty}
           <h3><span class="ic" aria-hidden="true">重</span>重點整理</h3>
           <p>依課本章節整理好重點，搭配圖解、公式推導和「容易錯的地方」，考前還能建立自己的複習清單。</p>
           <div class="go">
-            <a class="btn" data-site="nj" data-lv="jr" target="_blank" rel="noopener">進入重點整理</a>
+            <a class="btn" data-site="nj" data-lv="jr">進入重點整理</a>
           </div>
         </article>
         <article class="door d2" data-lv="all">
@@ -216,7 +216,7 @@ p{margin:0;text-wrap:pretty}
           <h3><span class="ic" aria-hidden="true">測</span>線上測驗</h3>
           <p>選學校、科目和範圍就能出題，交卷馬上看詳解。答錯的題目自動收進錯題本，成績也會留下紀錄。</p>
           <div class="go">
-            <a class="btn" data-site="qj" data-lv="jr" target="_blank" rel="noopener">進入線上測驗</a>
+            <a class="btn" data-site="qj" data-lv="jr">進入線上測驗</a>
           </div>
         </article>
         <article class="door d3" data-lv="jr">
@@ -227,7 +227,7 @@ p{margin:0;text-wrap:pretty}
             <li>國文</li><li>英文</li><li>數學</li><li>自然</li><li>社會</li>
           </ul>
           <p class="note">五科都有近幾年的歷屆會考題可以練習，交卷後看解析。重點整理目前有國文、英文、自然、社會，數學先有會考總覽和歷屆命題率，其餘還在整理。</p>
-          <div class="go"><a class="btn y" data-site="hz" data-lv="jr" target="_blank" rel="noopener">進入會考專區</a></div>
+          <div class="go"><a class="btn y" data-site="hz" data-lv="jr">進入會考專區</a></div>
         </article>
         <article class="door d4" data-lv="all">
           <span class="tag">第一次來</span>
@@ -374,7 +374,7 @@ async function lookup(p){
 }
 var LOC={nj:'notes.html',qj:'quiz.html',hz:'hz/index.html'};function href(site){return LOC[site]+(pin?'#p-'+pin.toLowerCase():'')}
 function paint(){
-  document.querySelectorAll('a[data-site]').forEach(function(a){a.href=href(a.dataset.site);});
+  document.querySelectorAll('a[data-site]').forEach(function(a){a.href=href(a.dataset.site);a.removeAttribute('target');a.removeAttribute('rel')});
     var who=$('who'),lo=$('logout'),lb=$('loginbtn'),h=$('hello');
   window.__FCIN=!!user;
   if(user){
