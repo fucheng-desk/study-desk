@@ -605,6 +605,14 @@ function stGet(){try{var t=localStorage.getItem('fc_st');return /^[0-9a-f]{48}$/
 
 var SBSITE='notes';
 async function stBits(uid){return new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('stvr1:'+uid)))}
+
+function FCGUARD(){if(window.__FCG)return;window.__FCG=1;window.__fcLeave=0;var o=null;
+ function on(){if(o||!document.body)return;o=document.createElement('div');o.id='fcguard';o.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font:16px/1.6 sans-serif;text-align:center;padding:24px';o.textContent='為了保護題目，離開這個畫面時內容會暫時隱藏。回到本頁就會恢復。';document.body.appendChild(o);window.__fcLeave++}
+ function off(){if(o){o.remove();o=null}}
+ document.addEventListener('visibilitychange',function(){document.hidden?on():off()});
+ window.addEventListener('pagehide',on);window.addEventListener('pageshow',off);
+ document.addEventListener('contextmenu',function(e){e.preventDefault()});
+ var st=document.createElement('style');st.textContent='body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select{-webkit-user-select:text;user-select:text}@media print{body{display:none!important}}';document.head.appendChild(st)}
 async function STAUTO(){var t=stGet();if(!t)return false;window.__FCAUTO=1;
  try{var a=await stRpc('student_resume',{p_token:t});
   if(!a||a.__s>=500||a.__s===0){window.__FCAUTO=0;if(window.SHOWLAND)window.SHOWLAND();return false}
@@ -613,6 +621,7 @@ async function STAUTO(){var t=stGet();if(!t)return false;window.__FCAUTO=1;
   VRG()[hex]={t:'s',sc:String(a.sc||''),nm:String(a.nm||''),gr:String(a.gr||''),wm:String(a.wm||''),ck:a.keys[SBSITE]};
   try{sessionStorage.removeItem('fc_out')}catch(e){}
   var ok=await start(a.keys[SBSITE],bits,false);
+  if(ok)try{FCGUARD()}catch(e){}
   try{LSET('fc_cred',null);document.cookie='fc_cred=;max-age=0;path=/;SameSite=None;Secure'}catch(e){}
   if(ok&&typeof window.logout=='function'&&!window.__STW){window.__STW=1;var ol=window.logout;window.logout=function(){try{var tk=stGet();if(tk)stRpc('student_logout',{p_token:tk});localStorage.removeItem('fc_st')}catch(e){}return ol.apply(this,arguments)}}
   return ok}catch(e){window.__FCAUTO=0;if(window.SHOWLAND)window.SHOWLAND();return false}}
