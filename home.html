@@ -1,4 +1,23 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="hub-css">
+body.in .pub{display:none}
+body.in.showhelp .pub.help{display:block}
+body:not(.in) .hub{display:none}
+.hello{margin:0 0 18px}
+.hub{padding-top:clamp(8px,3vw,24px)}
+.door.d6{background:var(--violet-t)}.door.d6 .tag,.door.d6 .ic{background:var(--violet)}
+.pv{margin-top:2px;padding:12px 14px;border:1.5px dashed var(--edge);border-radius:14px;background:var(--paper);font-size:var(--fs-s);position:relative}
+.pvh{font-weight:700;margin-bottom:8px}
+.pvk,.pvm{padding:8px 10px;border-radius:10px;margin-bottom:8px;line-height:1.6}
+.pvk{background:var(--yellow-t)}.pvm{background:var(--red-t)}
+.pvk b,.pvm b{margin-right:6px}
+.pvf{color:var(--sub);font-size:.8125rem}
+.pvs{margin:0 0 8px;font-weight:700}
+.pvo{display:block;width:100%;min-height:44px;margin:6px 0;padding:8px 14px;border:1px solid var(--edge);border-radius:12px;background:var(--paper);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.pvo.right{background:var(--green-t);border-color:var(--green-d)}
+.pvo.wrong{background:var(--red-t);border-color:var(--red-d)}
+.pve{margin:8px 0 0;padding:8px 10px;border-left:1px solid var(--edge);background:var(--yellow-t);border-radius:0 10px 10px 0}
+</style>
+</head><body>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0c182d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="府城讀書桌"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>府城讀書桌</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
@@ -49,11 +68,11 @@ p{margin:0;text-wrap:pretty}
 .who small{display:block;font-weight:400;color:var(--sub);font-size:.8125rem;line-height:1.3}
 
 /* 按鈕：硬陰影不動，按鈕本身位移——懸停時浮起，按下時壓進陰影。只動 transform */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 20px;border:2.5px solid var(--edge);border-radius:999px;background:var(--paper);color:var(--ink);font-weight:700;font-size:var(--fs-b);line-height:1.3;cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 var(--shadow);touch-action:manipulation;transition:transform 160ms var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 20px;border:1px solid var(--edge);border-radius:999px;background:var(--paper);color:var(--ink);font-weight:700;font-size:var(--fs-b);line-height:1.3;cursor:pointer;text-decoration:none;box-shadow:0 1px 2px rgba(38,38,38,.06),0 8px 20px -12px rgba(38,38,38,.16);touch-action:manipulation;transition:transform 160ms var(--ease)}
 @media (hover:hover){.btn:hover{transform:translate(-1px,-1px)}}
 .btn:active{transform:translate(3px,3px) scale(.97);transition-duration:70ms}
 .btn.y{background:var(--yellow);color:var(--on-yellow)}
-.btn.s{min-height:40px;padding:4px 16px;font-size:var(--fs-s);box-shadow:2px 2px 0 var(--shadow)}
+.btn.s{min-height:40px;padding:4px 16px;font-size:var(--fs-s);box-shadow:0 1px 2px rgba(38,38,38,.06),0 8px 20px -12px rgba(38,38,38,.16)}
 .btn:disabled{opacity:.6;cursor:default}
 
 /* 首屏 */
@@ -71,17 +90,17 @@ p{margin:0;text-wrap:pretty}
 
 /* 入口：三張主卡（有陰影）＋兩個輔助入口（細線、無陰影） */
 .doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.door{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;padding:24px 20px 20px;border:2.5px solid var(--edge);border-radius:16px;background:var(--paper);box-shadow:6px 6px 0 var(--shadow)}
-.door .tag{position:absolute;top:-15px;left:18px;padding:2px 12px;border:2.5px solid var(--edge);border-radius:999px;font-weight:700;font-size:var(--fs-s);line-height:1.5;color:var(--on-fill)}
+.door{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;padding:24px 20px 20px;border:1px solid var(--edge);border-radius:16px;background:var(--paper);box-shadow:0 1px 2px rgba(38,38,38,.06),0 8px 20px -12px rgba(38,38,38,.16)}
+.door .tag{position:absolute;top:-15px;left:18px;padding:2px 12px;border:1px solid var(--edge);border-radius:999px;font-weight:700;font-size:var(--fs-s);line-height:1.5;color:var(--on-fill)}
 .door h3{font-size:var(--fs-h3);display:flex;align-items:center;gap:12px}
-.door h3 .ic{display:grid;place-items:center;width:44px;height:44px;border:2.5px solid var(--edge);border-radius:12px;font-family:var(--disp);font-size:1.375rem;line-height:1;color:var(--on-fill);flex:none}
+.door h3 .ic{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--edge);border-radius:12px;font-family:var(--disp);font-size:1.375rem;line-height:1;color:var(--on-fill);flex:none}
 .door p{color:var(--sub)}
 .door .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
 .door.d1{background:var(--blue-t)}.door.d1 .tag,.door.d1 .ic{background:var(--blue)}
 .door.d2{background:var(--green-t)}.door.d2 .tag,.door.d2 .ic{background:var(--green-d)}
 .door.d3{grid-column:1/-1;background:var(--red-t)}.door.d3 .tag,.door.d3 .ic{background:var(--red-d)}
 .door.d3 .subs{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
-.door.d3 .subs li{padding:2px 14px;border:1.5px solid var(--edge);border-radius:8px;background:var(--paper);font-weight:700;color:var(--ink);font-size:var(--fs-s)}
+.door.d3 .subs li{padding:2px 14px;border:1px solid var(--edge);border-radius:8px;background:var(--paper);font-weight:700;color:var(--ink);font-size:var(--fs-s)}
 .door.d4,.door.d5{gap:6px;padding:16px 18px;border-width:1.5px;border-radius:14px;background:transparent;box-shadow:none}
 .door.d4 .tag,.door.d5 .tag{position:static;align-self:flex-start;padding:0 10px;border-width:1.5px;background:transparent;color:var(--ink);font-size:.8125rem}
 .door.d4 h3,.door.d5 h3{font-size:var(--fs-l)}
@@ -91,22 +110,22 @@ p{margin:0;text-wrap:pretty}
 .note{font-size:var(--fs-s);color:var(--sub)}
 
 /* 好處：不用卡片，左標題右說明，細線分隔 */
-.why{border-top:2.5px solid var(--edge)}
+.why{border-top:1px solid var(--edge)}
 .why>div{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:4px 24px;padding:18px 0;border-bottom:1.5px solid var(--rule)}
 .why b{font-family:var(--disp);font-weight:400;font-size:var(--fs-l);line-height:1.4}
 .why p{color:var(--sub);max-width:none}
 
 /* 一週用法：真的有先後順序，所以保留編號；用一條線串起來，不再包成方塊 */
 .week{counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;list-style:none;padding:0;margin:0}
-.week li{counter-increment:s;position:relative;min-width:0;padding:30px 0 0;border-top:2.5px solid var(--edge);color:var(--sub);font-size:var(--fs-b)}
-.week li::before{content:counter(s);position:absolute;top:-17px;left:0;display:grid;place-items:center;width:32px;height:32px;border:2.5px solid var(--edge);border-radius:50%;background:var(--yellow);color:var(--on-yellow);font-family:var(--disp);font-size:1.0625rem;line-height:1}
+.week li{counter-increment:s;position:relative;min-width:0;padding:30px 0 0;border-top:1px solid var(--edge);color:var(--sub);font-size:var(--fs-b)}
+.week li::before{content:counter(s);position:absolute;top:-17px;left:0;display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--edge);border-radius:50%;background:var(--yellow);color:var(--on-yellow);font-family:var(--disp);font-size:1.0625rem;line-height:1}
 .week b{display:block;margin-bottom:2px;color:var(--ink);font-size:var(--fs-l)}
 
 /* 使用說明 */
-.help details{border:1.5px solid var(--edge);border-radius:14px;background:var(--paper);margin-bottom:10px}
+.help details{border:1px solid var(--edge);border-radius:14px;background:var(--paper);margin-bottom:10px}
 .help summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 16px;font-weight:700;cursor:pointer;list-style:none;touch-action:manipulation}
 .help summary::-webkit-details-marker{display:none}
-.help summary::after{content:"＋";flex:none;display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--edge);border-radius:50%;background:var(--yellow);color:var(--on-yellow);font-size:1.0625rem;line-height:1;transition:transform 200ms var(--ease)}
+.help summary::after{content:"＋";flex:none;display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--edge);border-radius:50%;background:var(--yellow);color:var(--on-yellow);font-size:1.0625rem;line-height:1;transition:transform 200ms var(--ease)}
 .help details[open] summary::after{content:"－";transform:rotate(180deg)}
 .help .body{padding:0 16px 16px;color:var(--sub)}
 .help .body p+p,.help .body ol,.help .body ul{margin-top:8px}
@@ -115,7 +134,7 @@ p{margin:0;text-wrap:pretty}
 .help mark{background:var(--yellow);color:var(--on-yellow);padding:0 4px;border-radius:4px}
 
 /* 頁尾 */
-.foot{margin-top:clamp(24px,5vw,48px);padding-block:28px calc(36px + env(safe-area-inset-bottom,0px));border-top:2.5px solid var(--edge)}
+.foot{margin-top:clamp(24px,5vw,48px);padding-block:28px calc(36px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--edge)}
 .foot .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .foot p{max-width:34em;color:var(--sub);font-size:var(--fs-s)}
 .line{background:#06c755;color:#10264a;border-color:var(--edge)}
@@ -126,11 +145,11 @@ p{margin:0;text-wrap:pretty}
 .modal.on .box{animation:popin 220ms var(--ease)}
 @keyframes fadein{from{opacity:0}}
 @keyframes popin{from{opacity:0;transform:translateY(8px) scale(.96)}}
-.box{width:100%;max-width:420px;padding:24px 22px 22px;border:2.5px solid var(--edge);border-radius:16px;background:var(--paper);box-shadow:6px 6px 0 var(--shadow)}
+.box{width:100%;max-width:420px;padding:24px 22px 22px;border:1px solid var(--edge);border-radius:16px;background:var(--paper);box-shadow:0 1px 2px rgba(38,38,38,.06),0 8px 20px -12px rgba(38,38,38,.16)}
 .box h2{font-size:1.5rem}
 .box p{color:var(--sub);font-size:var(--fs-s);margin-top:6px}
 .box label{display:block;margin-top:16px;font-weight:700}
-.box input{width:100%;min-height:50px;margin-top:6px;padding:8px 14px;border:2px solid var(--edge);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:1.3rem;letter-spacing:.3em;text-transform:uppercase;text-align:center}
+.box input{width:100%;min-height:50px;margin-top:6px;padding:8px 14px;border:1px solid var(--edge);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:1.3rem;letter-spacing:.3em;text-transform:uppercase;text-align:center}
 .uhid{position:absolute;opacity:0;width:0;height:0;min-height:0;border:0;padding:0;margin:0;pointer-events:none}
 .pw{position:relative}.box .pw input#pin{padding-right:64px}
 .pshow{position:absolute;right:8px;top:calc(50% + 3px);transform:translateY(-50%);min-height:40px;padding:0 10px;border:0;background:none;color:var(--blue);font:inherit;font-size:var(--fs-s);font-weight:700;cursor:pointer}
@@ -166,13 +185,13 @@ p{margin:0;text-wrap:pretty}
   </header>
 
   <main id="top">
-    <section class="hero">
+    <section class="hero pub">
       <div>
         <h1>段考、會考，<br>手機打開就能練</h1>
         <p class="lead">台南國中的課本重點和線上測驗，照你學校用的版本整理好。看重點、做題目、收錯題，都在同一個地方。</p>
         <div class="cta">
-          <a class="btn y" href="#doors" id="startbtn">選一個入口開始</a>
-          <a class="btn" href="#help" id="helpbtn">使用說明</a>
+          <button type="button" class="btn y" id="startbtn">用 PIN 碼登入</button>
+          <a class="btn" href="#doors" id="helpbtn">先看看裡面有什麼</a>
         </div>
         <p class="hello" id="hello" hidden></p>
       </div>
@@ -199,52 +218,102 @@ p{margin:0;text-wrap:pretty}
       </svg>
     </section>
 
-    <section class="sec" id="doors" aria-labelledby="h-doors">
-      <h2 id="h-doors">今天要做什麼？</h2>
-      <p class="sub">登入一次，從這裡進各個網站就不用再輸入 PIN 碼。</p>
+    <section class="sec pub" id="doors" aria-labelledby="h-doors">
+      <h2 id="h-doors">這個網站裡有什麼？</h2>
+      <p class="sub">下面是各個部分的小預覽。完整內容要用老師給的 PIN 碼登入後才能使用。</p>
       <div class="doors">
-        <article class="door d1" data-lv="all">
+        <article class="door d1">
           <span class="tag">看重點</span>
           <h3><span class="ic" aria-hidden="true">重</span>重點整理</h3>
-          <p>依課本章節整理好重點，搭配圖解、公式推導和「容易錯的地方」，考前還能建立自己的複習清單。</p>
-          <div class="go">
-            <a class="btn" data-site="nj" data-lv="jr">進入重點整理</a>
+          <p>依課本章節整理好重點，搭配圖解、公式推導和「容易錯的地方」。</p>
+          <div class="pv" aria-label="重點整理預覽（範例）">
+            <div class="pvh">範例｜一元一次方程式：移項</div>
+            <div class="pvk"><b>核心</b>等號兩邊同時加、減、乘、除同一個數（除數不為 0），等式仍然成立。</div>
+            <div class="pvm"><b>易錯</b>把項移到等號另一邊，記得變號；3x − 5 = 7 移項後是 3x = 7 + 5。</div>
+            <div class="pvf">完整單元登入後才看得到</div>
           </div>
         </article>
-        <article class="door d2" data-lv="all">
+        <article class="door d2">
           <span class="tag">做題目</span>
           <h3><span class="ic" aria-hidden="true">測</span>線上測驗</h3>
-          <p>選學校、科目和範圍就能出題，交卷馬上看詳解。答錯的題目自動收進錯題本，成績也會留下紀錄。</p>
-          <div class="go">
-            <a class="btn" data-site="qj" data-lv="jr">進入線上測驗</a>
+          <p>選學校、科目和範圍就能出題，交卷馬上看詳解，答錯的題目自動收進錯題本。</p>
+          <div class="pv" id="pvq" aria-label="線上測驗預覽（範例，可以點選看看）">
+            <div class="pvh">範例題，點一個選項試試看</div>
+            <p class="pvs">解方程式 2x + 3 = 11，x 等於多少？</p>
+            <button type="button" class="pvo" data-ok="0">(A) 4</button>
+            <button type="button" class="pvo" data-ok="1">(B) 7</button>
+            <button type="button" class="pvo" data-ok="1">(C) 14</button>
+            <p class="pve" hidden>2x = 11 − 3 = 8，所以 x = 4。答案是 (A)。登入後每一題都有這樣的詳解。</p>
           </div>
         </article>
-        <article class="door d3" data-lv="jr">
+        <article class="door d3">
           <span class="tag">九年級</span>
           <h3><span class="ic" aria-hidden="true">考</span>會考專區</h3>
-          <p>把會考要看的東西集中在一個網頁，不分課本版本。重點整理和測驗在同一頁切換，科目依序是國、英、數、自、社。</p>
+          <p>把會考要看的東西集中在一個網頁，不分課本版本。重點整理和測驗在同一頁切換，另外有歷屆會考題可以練習，交卷後看解析。</p>
           <ul class="subs" aria-label="會考專區科目">
             <li>國文</li><li>英文</li><li>數學</li><li>自然</li><li>社會</li>
           </ul>
-          <p class="note">五科都有近幾年的歷屆會考題可以練習，交卷後看解析。重點整理目前有國文、英文、自然、社會，數學先有會考總覽和歷屆命題率，其餘還在整理。</p>
-          <div class="go"><a class="btn y" data-site="hz" data-lv="jr">進入會考專區</a></div>
+          <div class="go"><button type="button" class="btn y" id="startbtn3">登入後使用</button></div>
         </article>
-        <article class="door d4" data-lv="all">
+        <article class="door d4">
           <span class="tag">第一次來</span>
           <h3><span class="ic" aria-hidden="true">說</span>使用說明</h3>
           <p>怎麼登入、怎麼選範圍、怎麼把網站放到手機主畫面，一頁看完。</p>
           <div class="go"><a class="btn" href="#help" data-open="help">看使用說明</a></div>
         </article>
-        <article class="door d5" data-lv="all">
+        <article class="door d5">
           <span class="tag">有問題</span>
           <h3><span class="ic" aria-hidden="true">問</span>問老師團隊</h3>
-          <p>內容有疑問，或 PIN 碼登入後顯示的不是自己的名字，加入官方 LINE，由專人一對一線上服務。</p>
+          <p>內容有疑問，或還沒有 PIN 碼，加入官方 LINE，由專人一對一線上服務。</p>
           <div class="go"><a class="btn line" href="https://lin.ee/NcNpXKp" target="_blank" rel="noopener">加入官方 LINE</a></div>
         </article>
       </div>
     </section>
 
-    <section class="sec" aria-labelledby="h-why">
+    <section class="sec hub" id="hub" hidden aria-labelledby="h-hub">
+      <h2 id="h-hub">要去哪裡？</h2>
+      <p class="sub" id="hubsub">選一個入口。登入一次就好，進去不用再輸入 PIN 碼。</p>
+      <div class="doors">
+        <article class="door d1">
+          <span class="tag">看重點</span>
+          <h3><span class="ic" aria-hidden="true">重</span>重點整理</h3>
+          <p>課本章節重點、圖解、公式推導和易錯的地方。</p>
+          <div class="go"><a class="btn y" data-site="nj" data-lv="jr">進入重點整理</a></div>
+        </article>
+        <article class="door d2">
+          <span class="tag">做題目</span>
+          <h3><span class="ic" aria-hidden="true">測</span>線上測驗</h3>
+          <p>選範圍出題，交卷看詳解，錯題自動收進錯題本。</p>
+          <div class="go"><a class="btn y" data-site="qj" data-lv="jr">進入線上測驗</a></div>
+        </article>
+        <article class="door d3" data-lv="jr">
+          <span class="tag">九年級</span>
+          <h3><span class="ic" aria-hidden="true">考</span>會考專區</h3>
+          <p>五科會考重點整理、答題技巧和備考建議，不分課本版本。</p>
+          <div class="go"><a class="btn y" data-site="hz" data-lv="jr">進入會考專區</a></div>
+        </article>
+        <article class="door d6" data-lv="jr">
+          <span class="tag">九年級</span>
+          <h3><span class="ic" aria-hidden="true">題</span>會考線上測驗</h3>
+          <p>直接練歷屆會考題，交卷後看解析。</p>
+          <div class="go"><a class="btn y" data-site="hz" data-go="quiz" data-lv="jr">進入會考線上測驗</a></div>
+        </article>
+        <article class="door d4">
+          <span class="tag">第一次來</span>
+          <h3><span class="ic" aria-hidden="true">說</span>使用說明</h3>
+          <p>怎麼選範圍、怎麼放到手機主畫面。</p>
+          <div class="go"><a class="btn" href="#help" data-open="help" id="hubhelp">看使用說明</a></div>
+        </article>
+        <article class="door d5">
+          <span class="tag">有問題</span>
+          <h3><span class="ic" aria-hidden="true">問</span>問老師團隊</h3>
+          <p>名字或學校顯示不對、內容有疑問，加入官方 LINE。</p>
+          <div class="go"><a class="btn line" href="https://lin.ee/NcNpXKp" target="_blank" rel="noopener">加入官方 LINE</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec pub" aria-labelledby="h-why">
       <h2 id="h-why">用了會有什麼不一樣</h2>
       <p class="sub">不用自己翻資料、找題目，把時間留給真正要讀的地方。</p>
       <div class="why">
@@ -256,7 +325,7 @@ p{margin:0;text-wrap:pretty}
       </div>
     </section>
 
-    <section class="sec" aria-labelledby="h-week">
+    <section class="sec pub" aria-labelledby="h-week">
       <h2 id="h-week">段考前一週，可以這樣用</h2>
       <p class="sub">順序照著走，每一步都在這個網站裡完成。</p>
       <ol class="week">
@@ -267,13 +336,13 @@ p{margin:0;text-wrap:pretty}
       </ol>
     </section>
 
-    <section class="sec help" id="help" aria-labelledby="h-help">
+    <section class="sec help pub" id="help" aria-labelledby="h-help">
       <h2 id="h-help">使用說明</h2>
       <p class="sub">點開看。</p>
       <details>
         <summary>怎麼登入？</summary>
         <div class="body">
-          <p>老師會給每位同學一組 6 碼的 <mark>PIN 碼</mark>（英文加數字）。在這個首頁按右上角黃色的「登入」（不是最上面灰色列的那個「登入」），輸入 PIN 碼，登入成功會顯示你的名字和學校。</p>
+          <p>老師會給每位同學一組 7 碼的 <mark>PIN 碼</mark>（英文加數字）。在這個首頁按右上角的「登入」，輸入 PIN 碼，登入成功會顯示你的名字和學校。</p>
           <p>登入後，從首頁點進重點整理、線上測驗或會考專區，就不用再輸入一次。如果沒有登入就直接打開各個網站，畫面會請你先回首頁登入。PIN 碼只存在你這支手機的瀏覽器裡，每人一組，請不要借給別人。</p>
         </div>
       </details>
@@ -308,7 +377,7 @@ p{margin:0;text-wrap:pretty}
       <details>
         <summary>登入不了，或名字、學校顯示不對？</summary>
         <div class="body">
-          <p>請先確認 PIN 碼是 6 碼，英文字母大小寫都可以。連續輸入錯誤太多次，需要等一下才能再試。</p>
+          <p>請先確認 PIN 碼是 7 碼，英文字母大小寫都可以。連續輸入錯誤太多次，需要等一下才能再試。</p>
           <p>如果登入後顯示的不是自己的名字，或不是自己就讀的學校，請加入官方 LINE，或直接跟老師反應。</p>
         </div>
       </details>
@@ -326,10 +395,10 @@ p{margin:0;text-wrap:pretty}
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mh">
   <form class="box" id="lform" autocomplete="on">
     <h2 id="mh">登入</h2>
-    <p>輸入老師給你的 6 碼 PIN 碼。登入後，從這個首頁進各個網站不用再輸入。</p>
+    <p>輸入老師給你的 PIN 碼（7 碼，英文加數字）。登入後，從這個首頁進各個網站不用再輸入。</p>
     <label for="pin">PIN 碼</label>
     <input type="text" name="username" value="府城讀書桌" autocomplete="username" tabindex="-1" aria-hidden="true" class="uhid">
-    <div class="pw"><input id="pin" name="password" type="password" inputmode="text" maxlength="6" autocapitalize="characters" autocomplete="current-password" spellcheck="false" aria-describedby="msg"><button type="button" class="pshow" id="pshow" aria-label="顯示 PIN 碼">顯示</button></div>
+    <div class="pw"><input id="pin" name="password" type="password" inputmode="text" maxlength="7" autocapitalize="characters" autocomplete="current-password" spellcheck="false" aria-describedby="msg"><button type="button" class="pshow" id="pshow" aria-label="顯示 PIN 碼">顯示</button></div>
     <div class="msg" id="msg" role="status" aria-live="polite"></div>
     <div class="acts">
       <button type="submit" class="btn y" id="go">登入</button>
@@ -345,7 +414,7 @@ p{margin:0;text-wrap:pretty}
 var BASE='https://claude.ai/artifact/';
 var SITES={nj:'Gvcm4Q8gvH42GAn9M4DaWt',qj:'HZkgrAqz4SoFnFTvJKvc8g',hz:'M1UNpvfJuJxKmmgxVD3Kz8'};
 var SCH={hj:'後甲國中',md:'民德國中',zx:'忠孝國中',dg:'德光中學'};
-var ROS={"f6cce603b1a8eb585c23":"7zjvag5st/ARWfS8ghqi6xH5Ctdd5d7yY5ghuETFxwHxCQ==","aaa1b1bf29b054742ebf":"34dPvM4k1v4XcjIZcubHwfPZHELLhz5x/JHWyiZHhUqMy899XGLNHP6liw==","7ebacc666abb5b733107":"NmCUcQki7TTvZohApFELYW3tQuYiYKQ7Zcp8EAB5AG8RdZyn7kIcpTzK6Q==","5e57c6824e597975f705":"Kuyz5YcH3gN4g6OOOhrJGUrMWXm0yBqqiEPseLu/V6J5TnXUhtGyIE0uYg==","111952a3d76ad3aa34ea":"+oXXpkCYFXorAZJ4uYaSTddF5iCqBCW4IRlfGHFG+Uu+iHDSnr/CeOff8A==","3d764a6f7690a23b76de":"MgQRcjcaUbJmDKTTTX/XqLkd1YCkH937LQ43wg+uCFRGn1HPorKkPIV1bQ==","9d509c7045a7ed9b745b":"J89TjIq23oGy8RGraX7oKLkmM6PGeSZWfF+92JMztKFyo3T+xFkZiBg62g==","6df2e181ebaa589cdfd5":"MyA18iNC3JAK6Z21tB1Vm9x2OUrj63s1xmuptVekQiwaqpt5R97fVtDKhQ==","44924ae378fc495d81f8":"BZ7lwe+qGaNU2FCxtMFL03htQm/kx7uoAlo6Kr8IvjxSpNihSS2NuVj37Q==","0fbd13387f0dda65b10e":"VjqzFvywXtZly7Vl22BKRle9AIGMcPbqgvJDC9EnIOwr+pgjfexhEZPVBQ==","787395639e7007098598":"MF7SFjlcSag0FZh9atJ6TOl4EkWZU1xQATcK9Z3F4nUS+KmLF1+tesyraQ==","5770d8ab20a1f4758881":"Xrz0z4QXNuRO72MXyzEB8lDdrlvdW8+8eotucWsN+4ThWDKO84+steAIAw==","05fc3d9d02a45d2f9123":"/u5RvA2nWyZRTVfLZ97gOZcSRQa1ODskHMsF65bL8vkdc1AfLbLlr0ldyA==","f62038b4bff781541f3f":"m7mfAFrr7qCbPn54ZaZ2yFHQnJkPZ/l6kUkLMSyENsEY2q6hT3Xsv9kx5w==","63253a924e1fc4db9e0d":"jrxaDx5/ZAm915xy+l+Yzlkw2XYvnv7aCKSBtu/jRRvDc4mT+ZQNtbr4wQ==","472ba10ee8097050e42b":"bPwt9MHODPzRP2KjrQ6Z6J02GVKGgyKZYG3lXQWfKLzUbgsbs0J+BthULA==","7efa8578175b33c18cdf":"rEjOpxHu8YyaZGmPZ6jk3rzp52Wkgw+d5WstB3/KrBbbvZgOqQgZiClEXA==","0585357da1614979d868":"6TIMcpSxl/JvXvU+1p8VJVlUNEi+j4fHwkZse4Yqi6p1U8OwtGg5ziW/Ow==","7498955a42cd40440258":"sTI99yRzZH9qtZcwJQsM77BvWzTuKpFWSGTlJgZjwKh7HCIEdEvtsj+FvQ==","a3896eea5a9188f6239b":"XTkaS0c25Jx3l6feunSgitItfPbnh4g1t1cqRnX9g2MrF6Vtaru3YDsvbw==","2be44cd94487ac58e392":"KObfPrHPVNQ8BDRseMFwfZfUuekUEgtuwuUuEBd5ogSYfDEpIe5CGAS3WQ==","c4ced517ff4df7e6a7f9":"6YX/YCmhX2JsQf/fUhQ/SdmxaBqTm/skhcB3eYT34yhrY1ckrTOGdK8H/Q==","8ccd7152a1f7e34b1457":"Q7762zZxvOFmDa/NTWBtEGaOnmf7KeetzcKRbna8zYyh8Apg2Vee/uLy1g==","3775a9b957e654631cd9":"JcN3LeATRK8LmwX0tA8wN7fywRM61upLj1wdgF7CFsigferX2p150C7C5w==","9a9453131cfc7b4b3783":"UJoV9qMHiO8lRiMktIzM3iXByedEhYqz1BL6qKm0xGFiocelFWgYVOIwww==","4f41d6ff6fc4e22f6b4f":"9mpsDxcKF2i+wi/2tbCtjcJm1dLi6bhJm4MfrnFp0pLgQj79yJT+r44s2A==","33bb36bfe32d7ce4f5f9":"yTbR/aqMkOwMppncJQ4WX72xt9PDqfuJvvWXd020IfrZyAXiMOyPxIgAVw==","3cf39ee277a9807e6dba":"JjZNDQGWhtTqTKzVqbQDNRGWMzjcK1qmjQPph0BoS2RFdG/03vtp1V1B0Q==","47129a6ae7d48f0497c3":"Bv2IJOpdUqd4jSiTqeuQdzmpgmLZYai3gOK1HrxAMXW27Ko9KR5KyJuU/A==","5ccf87f7843da541c3ec":"2BiGpdnhluZNS0n9IP1ZoILgEh15mHo8bGySitZ4LjuYEwVF4S668CbJLg==","20af34a7f287e87d4d2b":"cSHhZ332E8/pysEFe/5BZIEM12UM9PCxpQUvE8wcTM3ar9YPrP+fJ70eZA==","7a7f90ebfcd57dc53887":"anuTuDXgSgjrzHOP9GJ6vpWRR4Zq6bWbh2PPMsNnp4YDbXwtLrJzvnjP5A==","26fc3601a899fa0c0eed":"j6h1HX78ztfC7JigAap5AMvhfoCXwTVhJIn4eimazka9LA8/+Go9EUAiqw==","56bd8e6350d4dd5f6a80":"PL5zszWlYoKgEV6rBLXPPonN4w56u9SvkFvPL0yOTpWSvIaCP3/yRzvB9Q==","9e093d470f5ce9fe5104":"EOE4T2ku/zVybaMkUi1gCHk8zASAcQS9rv8MaAOsT15Bxm2z694XebCpgA==","64162410362120fd8061":"fnGVatYqw69nZ1j59ERgVY8jKW1V9ULMqHsLbfXc9zsFluQRT7zMErQ1Og==","f95a310aaf7cbcb29ec3":"mgmrbe3mqgnoSARBGxnHQrBbelfgU081Gx59Gu/n/31vjHU7MFMbAx68YA==","0123d9153305e484b2fd":"HnUd5UxOD1HnLxXkWyTRvihHZAwLeowX6x4S1s+RZh04x9/YP0WkY8t6LQ==","94e259cc59acaae7f399":"oTTajIpuLT6JJW7oHlkpjCxqEjVPKdA/H5Ytf+Pdc8bpS6PAbXtUhzhAdw==","ee78a60a9bf35040ed4b":"2AYG8uWeya2OxGKy955fQjcHlkbUM8cDSvXSWs50oHFphnliFfuwk+2jFA==","527e12ce70657f60bfc8":"ktgZe1XiDe1JQOiM2H8SnI4YoSGmcDydfxwq2VIqGa+vPd40SIOMkJ3Qhw==","a7778b542c94461df09d":"AJAAaZw59I08bJvYu4n+m1yTHRGOTtJC3gGvwUYrwvLfLGBAERvqu/ZPGw==","755228c228aa628e97dd":"GNLyY988Qk3QWJ5puBGMmCjxDUGAVfIKzttc/zFa/wBhhyx7brwh0MkX/g==","84a6124b65048b17a8da":"ll5NbFiNcQUifQDG5xorjoceMQd9dV/iuKcdmR1a+fBpgpfMG/E/4NLywg==","cfbe4c38cb355f2f2d86":"oT9eXFXxolT9NwGQAMMGo4Fnen/jLbJn43pwO9xRTQoyWbxPiw5FY7gZFw==","233eda7544d680fc958a":"TKZsmjzPNC0FWZi5Xw9sPEnBU5pfMetnzirkJjUCRD123TRdkPMcN/2pDQ==","7c3df8e3d5fa59ffeb2c":"CXhorKi/hPK56MllPEiwLO2MEm4z8xqyr75oXTWs7k1gEziUIdHoitryPg==","bcc1bfd86df18f2fe117":"VWwloAw4GyPpHaNX6PLFm99hZJ22+gJml8peJQXScjRSOxSkA2xxzcP7SQ==","642f6caa6bd9e7ff8a20":"tx8zYEUqNSSrg1FKFdLPrEZDZrpO0aQlaGEblrUyhP37NJyErq0JQvTnDg==","3a58c22009a38a5a662b":"KOIybLIV03sB0nJ/KrIa1OnBRaWtSEJBLFUnw4s4g0fb7yJxye5Nepckjw==","48cd5bfd2b9fc9b38a87":"cI/yP8y/Eq5ETcYA36ja0NrQ/Zd2hInuoDkc++y27TadYoTuWDIvzgs25A==","cfd214f3852bf13a92db":"1hBwTDfMMtMqc/KDqj66Mzkh9eM7AnB6LorkZXwNsJoy1VEKBoYyp8hPhw==","58dd049d630286f2fa20":"oat+AUMlKyBFykJBSgekhUzEL5OwN69qTv8ngQBSbmhQvwwYmhlt1tsRHw==","38ea05c1a2b00bfec0f6":"PqATc/R2N/YnelFExRftnsX+DpcfWcMXZCK12AaJYdqldLNv5VPoXJsylg==","13cc2aeb8089e016609b":"tAkAPKgtsi7pnhR1fxvU44mihtEeRudFP1g8U5W9UCLvlpLAfXP992qHwg==","cf18b7ee2fca0de6f36a":"8UI+cJLHcorEij/q/Bmjf04uXJeF3VOLitgdSAQt6RE3pUEhzqDa4ULitw==","9cc40b137a3362d4eab1":"S4gHWvSby1rHNQWcg7lVmSisSvZCiCER7G8fD+Httc8dbn7NOaZV6opXFg==","7a52e56ddfac03d4caf5":"/FIrRotnLv3n2DLsn21V8XYRV2VLD4eFdJih3Q/4O+BPicynO3/dfGfqgQ==","75d0ddf1239771178805":"91FKUf8c2SokyAsbn/wAS0c8hr3pTj4jjUM4OSreCtj/tohn8s0LM9KKDQ==","4fb798597773d7f63c80":"wnVbN9sxZ8fSdpB0Jc75vxRc7fstVV0QfAlTLgMe4FXqT9yfDZJtSdpYOA==","c97988fb8df99f371225":"1V8v5rQSaXEBoj3bqR6owzi8suEVLc5+VvblcdO8yKWHw0l9QN4gM5Pz6A==","8b51b0d392583fc03462":"4L3EOzogG6RlquTZjl/txi/+rI2wqsZhmfqj5dR9JzzR9yuaKPYnbjrXNQ==","1963f3d09d9681e34fab":"cVIyYDhVE9+Ydf3+DE/reNDT1VXufmlzSH8TQjHFJkPZnB4XmLHZlJBAYw==","30580427b10d4e2033c2":"OcvDHxJHZCw2/p90WEvZi00IHQuddfdDLEmNbQUtKZU9oX+Q+lYNbTRb7w==","2138355f1aaa89ae1ed2":"/3QWVAjier8ZQnQ27imayHW4cC6U59OxC1IMc7hxXLtBypBJUayzaVX9EQ==","387598ce5d05dbfee700":"o36pE6zbPB+KWNJDp1i1HS7yLgr/7k+vgJFsTj+CMp/qcrf6qHghpU1ooA==","4dc7bb6bd5018a59df7e":"hArdJbCOCFdrKzsgOl4iVehL6dNdRm0auIJXt34bmzUsGMrqCcwb9FeNGA==","784bb9ceecda5d5d9343":"z25J+V4XWD7LTnjpK9xqlaH8+Qk35RFEikjLGSLcggbeR0ZKs9HwLh67cw==","40efc1efad4b574756a9":"HILGTwS9W5oeLRVuZbwSOnq5zUIx9BJ3Dg90HG98+xBti0i+uY0A1gNvqA==","59cc56321ecf50589374":"qtqXDIToJUrZ/1GJ3xUIUa3TZLet4n/vlAO/MiIkHtbWr7n735gqKzIToQ==","3c471292f7ebf7cb4e91":"hc0RqEbFEomZGTIM0wKQq4hQ5fC43DzAtN9kz9ZkxpTgrFX98zwnParerw==","66e7d1a95b6ca5d0da7a":"VqKGfcywe1i65gi34zztUh/zUnxEX5YCFqiQIZi4bvphA1RD5+5pA2Db6A==","402ef6cb29546e42e3d3":"zdv8dAyUioHPkabPQLa+zaxxODg9n9mLd+Adf0l0odTL0HULjDoflmy/dQ==","5da05312f2d3b89a94ed":"vDeGU0z9Jljp0XkYVOtxwTxBG9OVQQWwkwufWS2wUB0DLZ86IcpIyiiZOw==","a0c3c0735c55d7f8c488":"f0K7gfF7SuGTtye9/UtWr1X2WoYF9dmatnIggxRGfoW6eJU+nOEymysRpg==","36d16486587a4cb50b6e":"BON4+IqsnNbbqyMh00hVrBqE1fVE/YEebzjPW3fvLfZ14ZyO+NB1/OSP5g==","507758514245e61ab9ec":"YzzY7h8qIlaJZr108e+nZQ+BNPOzWx9wOIcJyWMHodE8Jfx4oEuOipHaIQ==","517f9194145bf6e171e1":"G4yNMrUk9AYjbRam2QMo6ebpjBEIMesTz1nZpxkpz8zWIPBRTFY1DSwNcA==","644b0e17d5d37b955874":"bPS6ZTVKLiylbNedRoxtLQAVD2D1Vr9Mj1CyzF4NYtFD2z8EOpqikbAtUQ==","057d306373eee369bfe4":"ONowiP9TF8h1Mwtg4Y/dPLK+FWwvRjeRjm3hf+JJGcu7smUJPH9sw3akmA==","f947a1def9c2b9b8a43a":"3CBKiffGhe4wRCFnp3IBD33EAEDixcwM6IX1ov39jO/+eZ5Bqs7/SLtxIg==","541d05f1834c16997467":"mIaowtdch15CIFOeZsBUCNeavHNY9TgGFZUk1l7FbrV+/kcx+YioWT3Pfw==","5da32dd27a4b46443a61":"HCsJnX/hhwiEk7udn6VqSmJFjjA0PgaTslJh+KrWYd1oel7i4NZNhVWlUQ==","41899ce659f0b538edd0":"LNzWHGdVxbn+LHZMM0myaKSJAhSuzziiZCn4lTZgCR/PQFMEvV6aH4eRIw==","4f3074806ff1f4799d37":"cVGMnCnJngUNG4QqZO9NAcuBy7FbfbBRL3IKvQkeK6EpUn6WQkgI9BIi0A==","320846d7f0d0773dfbc0":"xfGl/pSzSb5U7HJZjpHjIyxJhR/sKASbDICcMgk2wJgrnIYz8L3oFrQXKg==","1681c6546c7a14209933":"KDuWu2Gbp0R1Hh4aw66YHNc4c7XI2sr9WLLf0twrsPTIns18X1WxG1pdLw==","a743766dc749615d8d8d":"kVeyyMA+x9Weboh9FXmwQ2paFhalS5fc4eokTgHBLW8zbe/phtKdf18bDQ==","48fff5add434d4e85bf4":"tJBaOgFVwOrYr7SUajadbGNeRbRxQLJbxHQAYXcrBUOR9+qyZdiRA4m2Bw==","7f1055c608fc78d39b76":"Eaz1TZgYiLwQs1f99+w2EJ0Iw0EyOPiYrE9AXGE30PJkGWNwkBuj1EMvag==","2ba177a99d3bd6f22796":"1zYEisDED9ng3dQ1TIub0cz0UHFGVRs1e3k4htZvfjY7a8PflgTzAxNjng==","b07df4a2a150fa30c70f":"TR4wn9DRKx1NrdV/2YdJx34AuwgyR/szf9LjFRWdNmOAGSi90GBXaW/gcw==","1448160daef15f3fa599":"hqAH/wa4Ufu+4FLXSxwIh+RwqadZ6y5HEbV49VE6GcPu0Puo0jmL3DrRhA==","681ef80236fddd7cae9a":"jUrdPfB/VZKv3566SWBZRbf3s22+Ov3NUaombEwIVXRAodSg8mYpLdtAlg==","5f2b39a4c1cccda9e3cc":"5cMEt0mGNfjBdAqsl/J5ZBnaAv79KL10XHz/iny+9Qm39xWABUBgVMzDhg==","b9817abb98a19f88d907":"L0OGnhRgSiMpYUet5Qcr6bHcfP0YcIICP34T3+hUaDnf0GMgc3bbDiB4jA==","fead0aab9a6a83c44cdd":"PC+RR6qk9xaIihWm4Cao8FVtYEIKdYbSvEhWxiPuHxHSH+rQsM7JSNEXLQ==","ec710ccbd0461975fd36":"PQebt6S7UhJqcbLucazQ4mXVq0hyOl33X3EP5R9znjY8yE5R3CpmDJxRhA==","e46951da1b8ae5c19261":"0yv/Ii93uMZ17GYR23e6zP+Cnf7HhHYTJ+lbvbdpz5P3Dej+x8Ba73JrUg==","9d98b11051e8ecc4eac3":"IcVRtSY3gCTNSoUIMq2rwjCeQao126vqjqMX6UsnJcCWb5zbQAMQ+OL4zA==","ba80107d67edca6fd45f":"XOssN/lcJtgN0WulzqpcThqBkbFir3GHzDe2OZwblz5UUlhaHZ8YMyiCeA==","17e27c778d6fc94cb0d0":"nzm1xR30Y3j63tBGaqt82x7VXVEhVGEs2vvcyiH6I32SrhAjKWuCqxH45w==","688f37a9dc34e0c1c7df":"Aojm/nHDLSOP0AgNBcxSg1VrIDpNdSrnmJkiM2tRLej7oAW7WEaLrKGXEA==","b83e9792ce877efa3c9a":"xuulxmlqR9fIkCX3j5G/VCQ0ZUBh/cWvp9d5hpch8ARCuw9cw5p9NYhJ/Q==","40a70e841d3bcc002915":"hB03dSmyDzCcJkHmdUa+d7F/oPfEwkvRtTNE1/mCJ8PPrAHY0OwJYtScmQ==","cf8d909b05a5c74d8912":"arZcxzQSGWpqp+oEnVm1/hJ6eMyQsbQZ4dAwJlnuvmrl+baxKQrlYs0qqg==","da64890dbc33f9be1a14":"8OBKwhJw53wSYe2zd5mtee63Kqwsy7siMun9Zhxwolzfz6sG0ysD0esIuA==","634b0099f4fc2b3ef4ab":"4cGZ3UnQxPB5CP/qV6RO04h7+T6JS7kxNSyWIeGZUO/cOpvQHIZQV+LWmQ==","7ff76252e57b9dc851bf":"t4hXTBw8vwpG0rznF6AhTsjbIcXl87iPoSeTossvTl96wqMbfa6Qv5jTmA==","b8f59324be5db7182322":"dAFxV0N4fOg07wlaYGHB3l7saj4Y8ClXLkHqd04zmn4VYwaq582t/twmqQ==","b6f454d3f22d1e70e246":"yqOisBmeZ7sA4ZLfr3Onlc19av17qvBUF/rfcB0+4R7ntrkWUNe8ZWthkw==","39fdca69da5b99d7be0a":"r5daYQDMkmhnGuzEv8ny80mTS5tnflDat2emAZJz4aF9IMQgtnSl8Lquig==","7d935b6d6adaf6db462d":"StNkdffsRMtpdooGnn+ymrbKTikShyWWjZTYrLrunNIH3PtQ+ezBLqzlKQ==","43b9d4f81fe07566e1b8":"OQnPwSM6+R6OKbALFixp8+jDgBK3TVIEBba+YnccD/ATnKd3wITXKBrdEw==","6b604a1b35d982a1528a":"SBsFVconsNwbhEIt/8Nbvqd2calb1XmJGpzUXRnk+ixx3R0oUglkixN5Tg==","c5f85ff99cb5452c42ba":"JOC5JeUj9hPcxFLvQcg9ev64yQrleVEA6Y0zxNWjqvffrLPLrA7AuHS3jA==","5b75a9789419cc903957":"ZYQDpE5zpO/waz4ARhU4M55wZ1QLPShdvjVxatmOo9WfiSnoZzXxyueiFA==","fb4e2d277b8c2f18e2e5":"dke128qEgXDNFH1imBJSkSPoYZGc+p4Jm2/qZBPWwE0abLEYtkWsSiHQjA==","efaa2451c8d1f8940d7f":"SnppiZAky3i/lpnahtWaScvtvmvdcnC2sTRXNOkiM8QKvQ/sBlLF3yBhlA==","1f29ba34ce95c10c9897":"7QFMZ4xi63IyhIKPepbU2T5UDyPTn+8clQP9xUX8xcWMGQTrlXzZKvPQiA==","1edf1d87b0759df78a57":"Lh5lcjmyKZ8D7DeXh+GJKleR6mE25MsRdMJBHj9+1RORFMf9sH3lBaHy/Q==","4de0c3577908a94eff0b":"NlOjhFc77TSTgYmbi5eOuWZfsrshyRzPWY4ff4aGXg2/vxhT+xuElX3bEg==","edfaba5f7571d26f796f":"dhkfd+M5Phz9NtDi2SeIK5Fp6hdKekm5ArmMeKsYQ+O9aoRrKeBxVY9pqA==","545c120bb8d588c00b99":"lltrdKfhk2NUR51vZqefahEOmh1PEI69HkmH2ZI2Zhp79fYfDORmymHxpw==","90f4da2136f7bc18fd29":"KEHpcllv7Z3j+LBUKbbV0JAby2oULpgxvv6tbTtuIwENTH5jDqF0sq0SzA==","fec9831ec24e994ace5b":"P/jaHly/CDYDnV/fy0DoyTDQumUxv3zI2pSBCLWfsJNsynDn7Fz6TGPn1w==","1d45ac53ddf1a445ffa4":"JMh/Twj8ILo9Jt00S+JWXDL2w5/vODsVbCxoxXel1BOQknlVVrrSRGHA4A==","72ce151ad88ed5db0c45":"uXg74RTVle7qr103PMbZxBVw0wmauGOeTMwLrOSZmqhHt8Iipa1Qe9brBw==","3c1379e513165f2f47db":"xXoLVWw1TCy2huDpjVrL2DA/ViqreNf2p0bwCbBwS3LScBfiepLf2UBDMw==","805af8cc26117426c2c0":"6IWtoa296lInUzfhWCVJlvQvn+R0Hyul55abfYCWnqpGHgIJJuF/6yyfSA==","e756a4243c4b916cfddc":"//8v4GYSjXPpTV4sWqCi94H3lZnDPnQK2QvEKA28IsVeQK5YC2UAiPjd0Q==","1e0aea8f30eeb4a17478":"p1q1po5kWnxFbie9gAhS1t5Re/IRmBKRDH5ePjrmUfb3qOi8d0q78n7l5w==","e9c3376f91112085d52a":"LvwOxBxgQxSsUQrlVoPxELd0GQzvr1e9VBMNUI4og9t0XVIIub7DkbKOZQ==","8ff4845385fca15ef452":"Kwjr60G4u/WBtuTSaXfwqNo9RIxrvy2Xk/g3HYlbKd9hdDvrsZhsvSaB4w==","d201f50315088d240f16":"s0lKg73PQqq6DzmciBDk3c6Hg/xOTsWNmPwpbF80Ldupdi4ndhwmKtOKZQ==","3ebe09ff37eb8db09914":"boAkUGfxL7W21WoV7xRO+lhheqnKywfWn29veLvVP2WH81pq334zH0u1LQ==","015a1c7395f5bb0f2e73":"yD7KvGOqNFtA2uQxirB8WyTAI1mIzK4trl8g5int7tzL/WUz2HpSwbNSpQ==","7b6d63c356c6d4226797":"91kwR2lz/cnZ++bWMfySjmopxV281XUg4Cx+ADJu6MXz3HTd+3Fyw2y2zg==","748106274ea584942ba0":"fbfrpsPlXsDNZRJ3Ymi2EP8a54GxXarIouef2BoOcr+YRpHZcJbtgtLoBw==","a2489f151452b8443b25":"VuPNvNgYprpiOFNT2p11heIFRXcv5xSNk/vuKpdPY2UR7PHbKqHqzgZ7Pw==","95ef341274a02e5a50f5":"MJvMp5BWuXHUZvprqKOQ3cCyiHTmgamNil6dfLaTIXCu1fSyZyFSS1yplQ==","fa0a8915bf948d5d972d":"oa7qUqKl7d3q8ZP1W+7KGKp+2c6g+Hw+GmK4nmit270spnHnkgHtFlD07w==","65f30c740b2e80d5028b":"tLSDoiI2IHTFvYa9Ct6GInPty7YvfNYK9pQyEO3wOpGaLeQFVBwIW+SmXQ==","18f2cdadaeb344b4ce0f":"qnPaLoKjJ9s5MtpL60WQx2mJwRz6gIkGXiVuIrATgfjrPfbnBrbvQeg00Q==","703f013c4ca9341833a6":"CdphEzf1Xz5P2IHqqARbj/YyicZxQ8os18QoVA0wucV8jLM49oCcXOTWWA==","9ba6308d066ade08f89a":"GZI+Tb5xw4O7snaxt6jY3wBaLVyOWboCW7QShZz+IPGgHtef7wUS+jEidw==","f596021ec38d55520178":"tcvm9ZweYUX4NBVn7X2nydov4IcUIPoFCv+Cr5YdsWyMJ1tHJ4+o5Vl+Kw==","c45568be4115cd6f1567":"e2Op7RkbG4mYShLbI5dH2Kj7kzyVMJPVks+fwFY+RqZ55xyh/2ETSYlKXA==","58aba173b17dea37af93":"RDJYcrg8EzqUYqq1FGhyEcZK/fUW1ylUYBbQeKCZVup5slB0EfYpa2ZSTQ==","9d13713a2d749abdd113":"9ozTBvMKyh3qwcoohoyzHBnezSaps7N40JEMER8vBdu6CY/v3E9y8wvMMw==","5bac6298cbf3837bcc05":"gSFc2q9mHaiTuKX8YPfrDtgm9BPKlAM4H9YlaCn/bfyZURPi2KRJOPOwlw==","cebaa40dcf0c797c1742":"fAAWNSyTQEAIkaNXIN6GtIEWC/EMz/H34kAsvoCRucj8moStxTJIQjTr3g==","801de5d0222c47f7ec6c":"jVr9iDf68ZcX5r5zxvjAlH0RjGtkvtvaVuNkcj3KlJRyLW+a20Tq0yfBoA==","f6974ed7b3898f99c308":"deeYDGN4whhhdkJv67b0ZCdTux9j1dD3QlVLI/QaUT0cMr0CvdODnhziQA==","f9dc7f0de4da41a06477":"PNSvuTuBrDzbL5X18GuhaBHv3zEjREwCwm0k0QhjNZSD+lrE/c6M4jES8A==","e34a35c71cf0a9fd7a8c":"pR1n8HIibbRe04FS5WCdYpww9k5DJuCx2r8P7IMXK0T9PhpYDWuDAswMrQ==","1b51a2aca9b805929dec":"05otSXj0g33wGUSvS/847egP96evh0+4LfAaky4cN0Ln+bmWqBZ8gEJ7VQ==","3b8f7933697e8ab630bb":"+e6Y7et7a33myJs9JBYEdWg79ZYtEASNChgnjsgrM99roSLh1FAoPSNR5w==","c96833f5485ef3ceb3c4":"EbC36jpiac95j4WeU7t/IRRUvbRD+y9LGP+XyaT1/qdPLSzwrYcLJk/SZQ==","7f3aa0840fba6ce2f8d7":"A9sVRdLomvVFPpOvh6vzyuOBY+2HakTAGt4iWb6EI8XVDEWwoUikfUeA+g==","567089af044fcf68cfd3":"qNu6fibph/mXhj0ZlAHkuEwzEN3zhrOZeyR73D6EXT2IGEHrxWm5Zhnjbg==","e568c6bd0f912bdbfe67":"QlAoBPDMZCf+SQFvWdcJoby09pkgIYmgv3akUShMrICSVKMA36F9X6NiYw==","636aa5d3ea58fafa4653":"6DfdEhd/ltWFix1m38xSf1MhB6xT4pIR3GrLOJu5ytQHq2dedGopqLgQYw==","ef982805f4750532ea4a":"/iWqxryiibGYnQqxyTJOtb4fhgMem55F8+5y24s3ZVqhXcTnaRe3rGpXeA==","866b1b2e3d6a2c60a4b9":"QQTZBHywk3t8oiwWiwfng1fIi1HBUR4tGBCyw4aQk8eGtQZsT8qdTCr6Lg==","078e9d84dba1f6cbb98e":"cSgao/Y1Q05PYAqkKwJYGn/gRnKsw29CseBreQmlR/wrfBYDXUmMwPDTCw==","270bb861c4bb05900412":"iiE1jhlZuqG1rTTsBOkALPOCcMxCQki0JJ4hHIvQDoTyjFb6uto+Fg5HoQ==","62e75138aab18c20aa02":"J0pHWgsT83iFLLu4XIH3JEMT9/OYUrfRq17dP0Z7CWBXfjMRYMShx3oOkA==","eef7d1c9ba19e9bdb99f":"DRg38jnDKD1jnxcW/tb8GkiN5905I11BMzl6+RZgs9E5JpK2tgC7y+MmqQ==","ad1367d5844aa9336bf1":"TiwmFaIa3edx3G1RFc5sqdfdk7n5Wz1k3N/HAC6y/7F2V1yLUaX2fWQpBQ==","2706242a2d0c48f262c6":"P+vK5ipT98STK45Yn/iWxT6Qz6kwrQ7F9ypyQRHG/0kFRyrh1MRP7e0p7A==","7300ec9c9ed6d70ef086":"4hJTaEilwu9i4is2QIxmKV0NZll+oKGPycO5aqcNoGsjp4lhWFPLjzAPww==","a6197e67314d2e360b1f":"UUww/Ip/mAfrySovnARU8AnqHUQIwSA9/S0d3wicDLpAg7Vg0Nu94yDEug==","c62257b1ace28c5974ae":"lWj9kzkK8f2RNEcKkgCmJb9TXzJEFVDYmXW+TtMUZtKAckIxzey0H7LHSQ==","acd38483a58404b228b0":"ODRSWC4/mh7KvbBQw15qejINTV32g8dPy8WrlYz21V+Ng9KHhPkvvblkmA==","71ae7e026916114ab093":"tMOb8AeZcwXZxjVsh5DcU1tNutPU3ssVHi1ragCeKU9nHVFrQRD9XSoxew==","aa05ab26398895bf72ac":"wb3/yPUYkpV3lWIqWPbru91at+xd4FqYWkg2gSgGsh5INUNr7M2nNIMLBA==","0f102c7a66a2c9204534":"RQNFRUqgbVuQblou/6yHQRhOYN9owKA7bpnAaNwAUQdcvu7bzICAeNgb5A==","b2d3c89382b0e36cd48d":"hn+ecqQ1dCpQCsGs6UYP2LxPOBXndGkpDU/oLiFCgnPfuOmLhDQBRHpRKg==","6f5150a03588fecb258e":"3nZGUO25FoeaOfB5QMiQa3/6KX7fiPv/QRBVginZbS6DRkNDcczveY6GVg==","52ffecaf6c1ffaec66aa":"OE5LSgn/MWqSKquwiW1RtNA4zuPFxbxg6FRn3kV9GcBw885JrWBnFbU+Hg==","d4575ba080d06ff2f7ba":"48dS8Xn2gj/C/hcOYeaYokC4/HUNbRJ7WD4wvrKbxL5NPv7JKRJFl9KUrA==","26e18a956238c93b816c":"vhaA+YFIQleaMzcvrliGlZBzDI9Jv/VdIRH2euQTefMt4HkquIMbhhafVQ==","d1437e9249a5cbfdff70":"Aee1pD/WGC1kArj0PhZzhg7NMu3vOf1vr+dwPo+yhyfMOhVRtgjDbFaJrA==","e6a03d21693121f11198":"mpuX1YYOXL1/33hZCsqNLeEOP+br8Cn+nrRiFKdyeFrHvoiDHQi6I1fiVg==","6d56e43508008a936910":"dHbqZyqgyyOsTnCPES3nJDZ27XA3/YRrk9Ys2lAh+cTsTQKcEVkPHe1IJw==","d424c96053c63eab5722":"icz6FOIT3/gwGGQDh+WXdZD18vRud7TwU8EUx8uhxNKVyRVNBLJ3Ikf0qg==","72eef21604e02a0462b8":"hf7VWvAvqA6l2ZBLxnHcouKK++R3SM9NYlLLqNYOguF0u03YkjWCw0AJUw==","ee4892abb7d42e762902":"i02UFYc6MvO98ubSx16VH5pzKqgSNnr2go6UXcYO4PGqY0VC/10ttLrE1Q==","222e75c705009393aa86":"+ZB7DyKaLnhjnUn2lpgU2E4mD6fAL10HyDdcwAm8a0LxeVuyU5pT4S4cEQ==","4ecfeb4c3c1e1a35971f":"+wUdRJkLwcz7MmFy3G63ixirvOcOPhkRtC7PEQ54EP/TsZJ0cqP1kiHfbw==","f3aafd9d661615f9ca8a":"IKwIwhxlR7zg+IEV8DrEbM5DuMrivKvCU+sQilmjuPjRoqY0dDO+oRvf1w==","06b412acddbd4cc2f177":"zOd0cLou7PHzCdFyhhXpa4D9150NIcYJ+PDHxZ36Cl+v0nXkGvQmeEniMg==","a1728e84e3cc0a6f1c58":"T4g9W7jjeueEdcI4L5YPj5wHSxzcofgXUIDXcA1AbcVjHUeFRNGv6M7cQw==","41bfba8d7965402bf1f7":"+uAv1NWN89htF1KzX44jUqPdqoRScKr9MJnjcpVa0O55H6Ct659GKG9VGg==","1dd371002258785b21ec":"a7VH6Ea5dhbSRRf2hebQIA5F3IGihRzAS0zjMi6Zc2oMweLDS3xCR4LLTA==","9ed6658627dadfb90bd6":"q8x1vwNjLv2m7qrIfdPR/WJdNjhfEA/aTAeL11+eglDzkNA9t11PIGnbew==","72a3da32e827ea37d6d6":"rp2f0oXrC3icraZkzFdoIUQYI1AiGEFoKp8/B6YpRgTg/4AS2X1dX6ejXg==","38518995d9f4e55af582":"Bsr6G6oR33IoLDuYaWtqrc3WpKaeHOfb7xeWUy3wla5WE8gs//9NDEYqJA==","3ef2bd1558a8762dc792":"gnQp40Jcet5gaBYIKvnKQAa+DJns9sFcWPj9XuCPZR5NthYPcINkAO5EpA==","e41a4024af401c9e89eb":"YLmPpPd1e1KJHwFj+sD72hrtmdNeAbQ7CJEhZA5PVUDsCw==","a77a2708a01e35e79688":"IlyQv2zWLh6CuqPpCmJ9tYvHO46jrFRv9JYIKp8Uq9pGv/f+g7k6/2HcSw==","d455c0ea7332d8ace64f":"GQ7vJ0AizN0IqzzzufJkYsbt4hWPN83GZX/HXAA9qmud/cxTgTXsk3LqJA==","67f7444be2a418ae1033":"PGBDaf46EgBtYsxWx78ZXhMgeCkrDgBOIBoCafs4fgJZkO6Ao4UHlRdX+g==","00f5a52cb90cc84036ec":"nUBJoJNZSVxjnIH8ik1j8m4mOTWCW4nPZp2tmEnOB1ogi6EqtHR5XBjGzA==","87d2f0409d792829aed5":"/iZojqJyri4mnM5K40H4ksLbe4AWbY8GzFe2aDoZP7bqcMhgfrlTwkph/A==","8d0df8440df2635e15ab":"KSCx+4wO/BKnFyz8mGou1KxrLQCJdsdgwkN6zQzMhqcAjzqFTgYdMRYCmg==","7d7aa03f10cfd8af94b7":"06xSwSA1ilY8BOirfvu3wbvK4LySoYMKDX1R+cA6Q+XrFWzfLjPyxTzUYA==","79d393029de07b652236":"oLh/07DVvJlC7UiVWxzUPbVAjWqm9xIPNmrAUSyEB1oMnsP90wrp9mz3fA==","1ad47c744bae82aff5a7":"eDmULd7/Lnegp2L2J3pTuC5dRkZnMm+vnd2igF5Tels6LrdWwGD4TSOIrw==","303698f09d4fe29f528c":"lfN5ebj0f29H+GeVY8yVqUiY84FsuFVrfNWf3u1oK0IsfyvUgePzXIZAVQ==","de14d9439fefd01100c2":"bfcs4CWv3rxSPW6UJUqg8yIUVxaKT4t+F1Rhajgsj6o/wq15+SYqmLL/Iw==","0bb84d43ae5fa60949cc":"Jo8AkwwU9SwCyb5LEv6wKIw6DSXvKuy/bUTL1eAF8g09fYOlNaj0EUmCqA==","1869da5b3841aabcbd6a":"ErYOV9yPMUgrqcW12omEoQnE3UJqPsvyBxcZ5X/is/79qSNhr62lASH38g==","7b4c546f168f69e05ebe":"MSu8AlTvjdBqavAfH1lEZOkQEU92ZnmrnAgPUTNxioVO1cI78O+DIuy9Tw==","5b719231f1672bd91212":"Pcdv+9EjwCxphWZ3AmOHHiwSwKXrpwTkD70vMJQa1/yOSCzj8cl14c/BQQ==","32760dc7eeaa3592eb70":"O9TKxMPfSk+l0UPD7bQb3nEluvNWHDhSgXmY/ZXNRfTQ/WL68QFeLfi+7w==","a4c274fb37c3892dbf1c":"NDBL3JuYjy2rzitcb4tN08d3Oh20JGjT7MDdPG2cQ+XB+m0ESk7Tm5h7yw==","1ec43356f3d919075fab":"EwHkQzpFaCNplU7Ki+86YUGzwlL+SFDGnWZ2DG98IXL+5UWu3joFzM5gdg==","e80285753a387934e873":"Q/A0vDXa8jFBxng0QgA2pJKV+YTq1lv4FYTdOzltjqhPOVBlDLiUQCn2AA==","9f3e8760d22c3fb1d117":"xsMEIjrSmOxkyDJaljJym6Gs5KaoLmEScbB2vyVA4rXDIQ2Scjh0cQrNAA==","1960d51dbbd1750e5631":"8hH0OBMsmsSUdE/N9bVKrwHrDxNV5bWcW5jHBKcj76bma07wpiw25W/hSg==","1f6a6fd4e7ea3ffef8d2":"9NS/dWJSAXUDHzb2nC5ltt/wcH8a6nIknqKEhq9qKdDFHESTeSNIE7qjrQ==","43e0c4b50dbed51f816a":"cqky6ErT8zNtyj+/YyGcKv2u73h9LOuPNRWlzesJ4FwDCSxYMqLxJ4tWCQ==","3d5d37b68805f886f204":"wmkR79zZmjQnMEtHfQWqZBmCfXYeHXUFZPuNzNOWFQlxFCGTbmIC0P4WKQ==","56ccf95f529ea5035cb3":"kveYqaxKqcmh/y4oxBbk8sr/I0k8nTlxefOetw+ykSYWCgZMaGaxnKT16Q==","c5430efe25e5ff1906f5":"X8fKha9JCLzcaeFs5nq90VsSx/7BM+ekWop+zOFXP6tIDDXfnt9ya0M32Q==","674087e06388a0cc1470":"jYUHHYyoHB8iMrALu9/PzdfGdIi+KsnIU7KyEwXuSUXprCuguDDVY8/qHQ==","c939ece7fce27357d21c":"zYn5hTDRJcTHlWQw7oYx2XwgOKddjngC+N9M7bQxYohYqaKbTT6sikfozA==","c58f7e1006345fda5992":"BoxY7L47xyCk4/Zj3BAnB3n2YzytYKA2qUsgGRtLG8W6vaQGn1mt5uMOQA==","bf8d9bd501c6cc930700":"5ZTOy0fkrQIt+5hnrS6VqZ7Q3RPQR8j2J+hZv6BHairx31aTdxULXBg36g==","781f8cdc2cc3036b6ecd":"CKhqWJvBMqX96Ol1xb1Z1QCB8qQ79PZ+JmdtKwGm5GkcKE9KO56zpFgffw==","a69c4eff721bd591f7a8":"wiOR12oU6MCB0/3rAYVHsCd+vEXUn3vsKcbXfaCOtvn7SZY2n6p43VG1dg==","2788926d39a7f138c9e6":"1tziGcxJ/65ATXJeAQcDfcijyCB+LbrTDAVZDKr/z0YuEgEHpDFDD5Cvdg==","0565105b5bea5c311f67":"2TctrVP6/qermxLg0vZKtXR0HLeFsamtR9fV6PlGQS+YqpFl9ABeFC9UPA==","836f76c207d2778ad912":"v8Uuhk7TM/7VqnS22JZSnEJa3LRL6itIp+MjjdQ/Kb5tyCChkQwk6dFefA==","56095a377855144c1398":"Jf9scijHQpKSYjfBfBxLxAthQQ1ePsuiL3BCbagD5GfNPOIH2ASeAu1yQQ==","0fa097cf7580b41b7994":"dYq6OtzNWD5yx28iFdoTnGoEmjY6FEfQmWXix8gS91ndtzctPdOubcz4wQ==","490ca954bec515d407ef":"RvHHKIyHZxopRN9MSFD0zUshazIJRdosKTqtaRxev1J2bK8Z1rxBGC98jQ==","2e400c81f1a1d0f895ad":"62xPxaXYkiG9SSJ0WnACQNj9bMNAjb6JdxtVk3MzF1HrtQX4sE2ehaQP1g==","8f364c62d58f3320b6e5":"g61B1McQL1hzm4t51Npabd6l7s43MVz3MaegDbARAnAQ7VLGwTWab4J9sg==","cd04b0c1f13992580a8f":"9SWDJcsf//SHsXAJbMgmA+9d9DRJQr8r114aV863lsyNQ+Q6TKsD39mq/g==","d1134681d9e279fcd804":"bwhv9lGZPQWggMwz6NaXIcO7syGIUjaErm4U+3WSohSPCuF61sHkeI//Qw==","5f0d04c11ee5e0ea6901":"gW7+tUdIsVBmsEYbBwrHe4UMFJxahD2rCD6zwnFGShC/HTJTCUBHdWIj8Q==","a09d38489bd699cf2261":"cWnw4oItcHy/mSnMEXOKeQhesoTJkxUsAn8ebUtGbXEm648k35jpvKUZmw==","2405b02be62a6a7cf292":"4HBO+uqDQYoNB/334W1G+UIdkmyT9+QmxbqotHHI6cJ0STic2Ps0ww6ifw==","a610d040b69e7e17c4f3":"QoJa+/34Obee592+ZdwbVK+pfKCaAdClV11VJLkFpspuy2tYBqHMd+7yhg==","0b393cb1ad8e78b67455":"x1utm1aAS8Qn/6p8q4wTchxCRiFyl4xs9u+wQZjwIqNtiaQNh2yC7kD7Vw==","a8cfdf9ff46525642561":"tkJxkSxv87T5JL5hLEtJz6DQ3Rmi0EhEoWWqPInYG2uVHKVuT+8/fIhMsw==","cd7fbcb080202bf83e94":"1ox7i23/105TrtGAoMlja5hV5PowOAxgTKAazYJaWkJxgcLv/MqSWl8yFw==","0db54046eefc086016e6":"prxI/wSB+gvlhvw/uHn94CVLLisrIGt6gxuVamqpjDPL8eCuNSTpPqzuSQ==","e3e3f2ed45f03b67bff4":"BfcPOvWapi4hJ9rPp0iX5q1neuaMMzR7KaBAsjgLjt9clzyx5zSgmXLEsw==","0a827568e974b9465555":"dVu/gM1UaUg5OKExeT/3k9d1D+yvBqoKnktfPm46Rw9aIJ9CB4UxeOXrjg==","b04684b40bdac21a6bff":"COsMc4GZ3fFow+78TTS38UJpeXpKibuzbVl04kvAJ0Xzaxx37PS01q4Jgg==","7aba5328e105178f0cd2":"t0JFjO0j5zJ21SApQlzzhlCVygthMu5GOQ5e0O4bNiyC/3l956oMTbEU9g==","f7850835752c6592e708":"wchFSMt+sv3CJ+HZxgzG+Bv+vHWzWVvVa22/UfnKBgBRjP2QmpezeYtpgA==","7145f97084f26297106a":"Tp1s7a0iomW8JUewfCrJfb2iXgXbjfilGTB9yfaqkX3557UB3ESickh0sQ==","e986b13c79b8d3e6861d":"CGIzd2z5bsC+0JJv5Qy3v6VzaO1P2WYt0X3WQl6ceUNyciQAQFjNBaVnVw==","645029d559408de7df62":"IM+uRnTydhvW0AGVHFSOsI9tc6Ns2aeZGxwzegnXLOxqqvc2NBlMsHha4g==","3e7176d964eee89b0498":"3nn53rTPCeq0tsA5GBbYIBw6HuWkK9UMa32cKH3Kr6rBBK8/WxMPeBVj1A==","7de7cfb97ebb4c4d052b":"TAiZEjKA7L0nMI82WpMuOdov727XdVZmgjJSFIAJp2ftcMzB1DXb63vvwg==","1674aabbc87b5da534e1":"ZVwBTniLSreCUCm/H4T2DpoTVLe8azHn5lWgrC/SCwdM4LNs7iqAAhQjnw==","23b8abc9cbeff0ad51f1":"hM3IW+uTFJC1ysX1s2fQCOPGJnrp0fG3fZflZ+ook/3hxxhJ+S03efiw0g==","2c625aeac32b038b059c":"YNGhCo5D8/kBnQTAjpaGT4H2guT52UzmRqS1bCLlntoUQW9KL28CTi9QqQ==","189b63d31589d58a6c97":"fOCsS/dXawS5dRRAFshM7hl3AYo5mYnfxPQzzed+4T4ApI0QRXq/YxKddg==","3c0dc46cfb46b4db2b1e":"Umm+Rgovu7U5/QvGRG+Jb/eHcwp1mv7gfkWH+4kSVrQx70DuN5eEWVGAKA==","5962bc831e3eea4ad348":"Vur9Pu+7B+FvYPyhjqExeXuDyF2LAUp8TzvycERbhSte8uAcGzzaCyURyQ==","eb30e1ac0cc2cc04352d":"hZ+pX7bErglChonKePjXtvJpoHIuiMCIy/Z/kxIwIFg5iT4YXgWBmwev5Q==","6808cdaed207c4030512":"y6U5aaZZKICroXF6/m7sUcS20YaZi67qHuAJuATFSYVQBJIVjcmma6l55w==","a599daf5b4c515e74ee1":"AinJjKZRrFfKYdeOIMCEpamhKI4+KWKekT2a9FHZmSzAHZIvzDmx5UkUew==","4850a85c6f2e5b2c31a0":"/TGMHv4P+bRKH36+P5ccJy9eFlELunbLjUxq2pKlEITycftf3tOY386NMQ==","45a4f24366017a4980e5":"CZ4Yf2mDuVE61NItY6jFjLPZyWN2wg9xQFKziJKhu+VKKevKcPL2eMXdyQ==","2b18414fb133e2276528":"fuDSzrssRJYS90Y4wBTrxoekT7fbPjMFcf7eqekbiZhnWH8vjJJO0Ov3aw==","bc25a21c2f44e4962ed7":"ueP5UkFZRGf24UF9vqJNWydwa6lDSqNfSk4kj7We/4WVN+Zd1H4lYabvCg==","56c98eb59a8e8f66a610":"jmJ+XI4GlQfzCY0DqPNLmEz4oRYTG7Fcnv/EP7UVmXRGrkf4Vk3hiGwFYQ==","9bc7e86c69037e8e6842":"gxyerAquF8en3F9w6V/01dw0o6jBaVXA53JS77dlsyiPqe+l2MiD+8IYZw==","9e75590f924284e74d15":"wYBakeFN3cbAbFg5bolnde5Omk6Of3Op+g5zWh+uYHRNj6BXQo+Gcldz1w==","c8ee601841d5bda4c72d":"qxpReeTu1Mfy+8VKQgk7MH7o/W7cuXGkxR9qEyMwNGincGmVz3wdqnt26g==","c4e98696067b5d459dcb":"p+5aSiD1WqzADgt7bRonjIRaupAyYTICQy6hhQmfYoGEQkLXLr1OCfZEHw==","ecea6f161197a4815ba2":"g/pjN4ehvCC1yRPfdGqz5Nqilu6yFQXbfrW69O19OHiHKao9ZU4b6qNQxg==","f26ce1e6d19626a1529a":"BmGcaqF0/eT4xhMklSaRSdxghS/551GdlcrqIllcZ62df9uq+WmvbDXKvw==","8cec429cef5b9064be20":"Z/0p/ezMzbf3s0rvfpEBD70dzjirAp9hzTRgRjZMuHa0LBYactoGgNO1vg==","900146fe8542e8d6adb6":"vE0wb5WoLNxo+YDpISfFBfaAxd+lRJhdQS4IWZtn7vwPnz1Nf7Aipi11Rg==","87ddcb0c70e312dfd8a9":"vZEqgS+nQFg4Td8aWBUL5xCHZ+Vp7QjpZXO+/vYCJlHDyKA7t1DQPholDg==","4d4e7a960a1f05c96dad":"gfdjuV2gjyctbbEVcamJhQdsoiqzQTydVf3EzhnEMe4UEiPK71mfnRvinQ==","4b8291993484a063b78c":"Y6q6VyJQ9yjCqB61RHtR1UHtEvGUdcIXxyA/qjr/jF1o2TC/F5cNB0qXaw==","11309e567c53265e0308":"c6e8kxAOnfciZB8gPsnVc5ZvfG2XdjBE+e9dmj3YEUA96pqIzSNIwgfBVA==","492bea170b32f1dfd58c":"YfEDpnTGfDJpszNoFgbuGsyF7AVxINgtsK7jbMAkKjsY/vFzPUPZCcdoQA==","0a8569aaf524aa8157ac":"SFRhF0Jh4XCwi+2mt1d9/yFEmkDsGP+D/dUs0HABpSkQiWan6LxWwgigJg==","74e5472def6567cb8b97":"HHj3UAZ34Js4aD0KcZWNPJ8NWH5MBC5gZBtbNezbjV7UQUt9VwiqAuj9Vw==","1b8449ca5819f00e2851":"7YlEVKvclDe8jLw7acTw4v7ZOSGEr9XGHsjl7KjITkGbU5KZFuVeqr/x/Q==","492993bffe4b351db1c4":"sfAgdzWyBuH64nMmHFd3fRoNPiO802jtlZzrWBjO+agMXTuDq+RR0glh5A==","bc6235ef978ccf30c8b3":"BylzbQT0cdvmVopBxJ6eBT5wWmtniFTDBJlequD5LCqhn1zrR0eUO2QXGw==","d6d452ceca9eae8efae1":"geEoiQQAk9KkbQIr+Scn5QpAMTA7c514Lla+KJkdHadA4iBF9D880YTAFg==","9d27fe706bbc08b049a3":"XXPfU9gPJ4BKQq1ypcYoOpabMNfMkUiJ/PdpKiyVaEhz6CBsbRL+RfeW+A==","6ec170eccc401476dde4":"7AWuLIpi3omyBNgSCn+v9nvXScZ99QES+s++imb58LcPyetnLVlnjtRYqw==","5a5af52b7a15306ae155":"rUqmOHVG4xM86U3uyb4DcKHmGyZq4EDFonp6F+63hdfOoCEUnXH/eX3jjA==","eb6cde82a14972ea3388":"fhOI0dnjGkHz/AG+NPWJ6mo5O/oLQjD5VbOhtnCAbVH+ljv869bSpLtiDg==","37f232183db196917f83":"TtIZpbl1awqg1LQzr7esVGkwz6q23FeiPDaUJtKt29SyW8XXv0sy+rxMxw==","cc421572502c5b31fbf7":"NiBYwaJ4GAk4M1wq225E+/LUWTos4Q0SXojf/RYstVlLD4ovWRpC5Tx9Fw==","a27e6224f1390cfaff38":"m2Uw+p6JiuWO5UvJr82KhcvZu0kMxSuWB5pgmr46s3Szmt4NZ3xzHbxaPg==","a155c886ba1f93f8991f":"m6AHH4KXTdM3tlpBiB3ElIrJMspGxKCvBQEMm8NGefxEykFmOvFViCGfoQ==","3f5e5ba0f5f31ef2d82f":"R0dR7A9HCOE/ponMjNZXXxjLsXsZ3UYYeAvgHfghz/l5fHFqk1r13gGrWQ==","284e5220e8f571cda6f8":"CpCQJ9FS6UuHuM/kdlASFEwv1U14/soX097ZPl/1cojHhpHf5sfy7HtilA==","6b9df4a811b97e9cb4e4":"oBh/uDfl+HAdHBOsFvLpMwMJyuQOdJCa3/dcY6WwildmLLRyANImPhU5vA==","40f904d5cd34b55c1921":"WKoMmMxYKl46QkBJ2K8Q9ewiES68NF9pKByHT7CVSrluYdaNEqwwpmtBBQ==","4dba84d4f539bb70473e":"qkxp4n5yBLF6S+gEfMWbgii2EefJchcvl5vYZ8E0OPGKjcIQLnCDYutDsQ==","98d331dc2662163cc619":"s3UHpUlU3lOAl0nf6YoFIiDGTdd8akShIzuUIj/xZpZo3dY++v6yqm5Azg==","ee2a98f748a89785c072":"7gnngw4vzz7ugqmJ1OyItNHQ1mCB1QZYT/DLhBppFhTxc6MgGXBgnwMiHA==","212282e66141396efa9e":"S/hBbNuIhth2KXr1DFN9SOj/kIhsX/2lia4C1EAosrYHFk8zR7F25wHj0A==","78ad655e972b314c5db7":"igeeM6B019cyZDhoNWmt72wZvn2+kBQMMKeSgjrHdLTO93OKvCYV51JnvQ==","ca131df2567e967625ad":"1hcjBT9utWFEz3z03xp5W8jNyVoyd7AwHhA0C4AtoCJZBU/tpvMcwNO1dQ==","4548f5c9ddf6a89416cf":"JS+B3ch53hmqWpGrZScG1bQ0EtF9/1E5uuTOcHfuj6U3qzuYPegOY7kzPQ==","f44bc36fc510b787a93f":"RbTG7cp/IDtiw9IbbRlvliC5bvNKu+yWNaA+7TWFdu9JqdFIfETInEbEUQ==","dd61e1e730241e077848":"D5b1kGKtE4sBMiH0ksuzbVEdJzKpQhwnWUP7pDMJl90HL3SQ2tGI1uNaWg==","1f70c1c80903385ef7e9":"hdrXUUiGt2hyHLKXVTpp9RqpqUX63aq3FtbCAGGsWrE2seT2S3fn0Lnzkg==","50072e834a5f1c48bcaf":"XWxQO0jE/Dq+afxY8C01U7KbVIOexQdvoLqPBpyL3bzY+G/sc3WIzeiCqQ==","99b358836c0b7a397ffb":"dzl8N/5wyNE+VxEt1x1osASXnzZpasrctwIvxc8F8ftH0ATWeiO6A0KMUw==","aae3b3e3e3d3ece9142c":"j+yVTwXPSueG+BQ/tftKMSL1vHmN6aK40YMG1qJ8CDSaEI5at4deoYasgw==","0afef2af8838443bde7d":"dGKDFiExQBXgL9YC22xHgKWathoaVLLEgHhnJWtYCOdQBN5rLTpa9ClA5w==","6f0758f40c95850050ee":"UNaXPoPv9Kd87+MdpfhJt9p063IDhnr77FbuQlbbjk0/VxssKCggshOA5g==","5b928db58d15c3137c23":"d6cupbM8dyZNubjcYV0AHMFaBjYkxK74aJ9MTwWwTnKeCloj1uQRyA7NRw==","670797c20a36ecc44bc0":"et1wYYB8T0QPNWrZ1ryWLCOuhyKG1F78tjQoYWdAsCixyWvjJ8Bs1tPTUQ==","064636a67e7bf5136a61":"M+X0tdfCkzRwfZzy0scf8faCM8O642b5rYMzrEY3QJA3ra4OSNmKbOuSwA==","71e8a768158f9d15efc6":"iWsRbAm+4N0m2zgQccPhjeX1R0Mo5nK5j1xQ0mDIEREsNskhIwzRAmRblQ==","203446d27ef2d8b7ff0d":"hHplknUX8z/j32wF2E0V7n3kZXeqoB9HekimYCJscUGMvXESH9NpA9zv8A==","9f9c33deb745f2ff0c99":"GpkJGm2rDJF5l4clE5vX6/0xrT03yvAbjaoo132qKWh6ji8JVHMV5hPSvQ==","69f40e2af9721808ecab":"wlX4Miy2bUEaiTVFx141KLsiJtTXTshlMIXhKT8VJ03uIEaO2esTnfsIPg==","a317c44e6d9987274cf5":"Cj8domrMIGQkifhFybxwHZlDcd5v0yb7UELMzxyhR4+zmNdIWBBk0vqBkg==","a541dcd3c7beec2c9fce":"ot2SxtmZXVwseyhUhEzVchwkazPIPLdygTd2VRtnetX3G8KWKyuvSoiZJQ==","b282e7fbd9d7ab9f9a15":"QLJWhAlrVA3KXU3FP79ip2s9sg2z95pdeyBkK5GipabNbOhsvN7DyWuQNw==","6dc23de45398aadc8a6b":"90AW/ZFQ4evr66qJ9TuOZrorjDTCUSRynzdvWNPCBuqpLBwwX/luRNpVUA==","3cc8d675a9269077a8f5":"xkHdRpqUn8pLyJVplBcbyOEMeDnftBrrIuuUu5LGoti4HAaxI7yB02NW2g==","0e4c985b6df38544d4d3":"s39R2DqzHFIoaHVx990y0FlmmmQO+fRhzcnWvCbKHglt7lWM4RWoYK+d/Q==","be678a134813aff9ec66":"AGhfADyxbemnlBbPdecx+MFiEVzTcehc7xWxMv1wjhsDewpSQDoHKmFrKg==","c8891521a29838066bfe":"n7SYRRish884xF/Z4vVEmEJxPli41gwTZgUey7MSTIOfbIwHYua2kGg3og==","0e6dddd0ac49eb7b0206":"R2cOVzG4ReFOSf7d60vhxbNp8xWAx4vV5JoZ7m3K4dVBZANJDFTaNEjyKw==","de498c40e4469ce2b564":"LVddhO0UA41kas5vVKwN9dTp9UBKwpZfOB2WHiRQX4GzX05u4EY9R9ME+A==","25ed8051e0826ba04a2a":"H9fKOWx/77VmoQwIHCZ7yMEfCNZ4nL22iKjQoM4gnx/a+fJjpq6iy+Xe7w==","cbb16504454bdab03c94":"Jb1yXMavavF/cpZUnHKIlubx5nHFckf/VkIBuvHOC6LN70NvG1xyPkLCHA==","7edf484c34a1225d10c2":"Xu1QETUtmr0VVywm4WhouFUrUuyiyG5eRfIq9XWLI32Phry6n8U1IMjsoA==","97cc7193fdde4844b5ca":"b82ekZGJncKrMblUW4mPfS+tbl6tSaGmuphOw2TfpXwAKc7CXlpukf3mDg==","03b1ee369b31f3a338a9":"jR7UZ9d8Q+rTD9xKZl0pXfhV07JWAdmsDDhqjuOcrM9rUfzhxHhvf6auvQ==","12ac70c31bbf81709788":"9ExgAURZaoRj5wkbquXMPZMHI0qnYh/y529BwhONAGgJ4QzTdcfdjaMaDA==","69c73bdef9924b64f048":"NhR6v0bkdEE8oHY2+8uLKcyTIuM0wLdLGbYcUGDvGJRa+3nu6kKhNehJFQ==","e281564b9a47cff97976":"MbrZUNGuNCIG10xP5sVaCUby4L3ziVjP6OVksf/+4KF4BTSApQvyqntl4g==","a09d0103b93d830cf4ff":"l8wi25rkeCgEMwT1IoIcZN10kL4cnUAgaahK6kgtiACLq9N5Ghi+hNN2Ag==","788711abc4a4ab19cde7":"kqDDEu41MzxiaBeemtmOYOKxLmyM3iSZhn1e4JEGmp7MNJKzR/1VUh9rkw==","83f1a8f9a0908f8a473d":"ugl68qoZ6GRZCHYMDc97+2AnDf4wOrEq0qSRnuZmX7SDV1hOcGtvWGi4+A==","78ac79710c76ba938758":"GV/v/GFLaM2viiMk1+4cBgtG7ZZPDQG3rGHp5eZziJNr6/3oHyyjXZ31LA==","9c3af23d6fb2469e12e5":"YiKnOfBVwBX9eSAyQJSPvCF+tBb+XJumidGJQZ8fiJFVg/YKuu1ousETxw==","3f8673efa4f416dfdee9":"s7rfcSfXArpzk1FH6TaOqow7aRemM6MKDpCuLkc0ajJelskvP5RCv18ajw==","1ddbd4f2e3bc5c01b4c5":"Ze/IfyK7p84i10drss6paCJj5o4GDIqjFHpzjjTDBbIl9h+567ZDIymniA==","359d82816177365b3c59":"6P04ED4m1loOyOKhPQTSUGY1rCJM+LzVyu37KBIVtYZLcCsvGbMD6DvHeA==","81062216e3e627aa071f":"aEFTJFo2lKx7if3bVMyLPx0Exf9Hdp/ukxH7JtFFa1rc84QcBPEQGIivug==","fd5c388535ed71efa6d1":"KT5mkB0RkYVzQKhGHYEwp+FLYMQv7LT47OD1axcioLhiC+foL9KymdWG2w==","f89e4e4478058443003a":"52xyrXpKWKGfyKLxKbw3TJb9XR4rou0f3rP2aVYpq2Yf4+oyo02oZZ6BqQ==","6f675603402867b43348":"vEL+W6N6WXMcWzlLsRntr3Z31bpQmLOx/F89h5fPfqyEPRKRWbbuZxuJHQ==","9466b4e23b216dbff0b1":"yxdGRBAp/q3wae2Ns2pmQlndB7ocTuzk+S3sYkUCR73vY7ge+3GFeh1dqg==","445429d47206000a85e7":"l8rZsDcUTOw2V+Ds0leOjCG5/uu48VAMvfILwHhEx97nl3o2IKVS/B3u3w==","45af51a786a4b5caa8ba":"jX7eEod0IhEv9omFmQwpm3zggDhsWbwe4gW6Ldb3ZSruXXZoKQ==","79c48f4690206aa5e7bd":"5wreC1QKtIytyeMeLNMbpVCsahC/vb8q6Q==","0f29e3c6b8f4a012eb8c":"eF6F0eyGKHfN62jYzo+NxnWbIQZdJw==","1cac7cc599c6257f1363":"sq3KG0aNJvRNkMoOgdV0Rhlolfwggg==","cee8daf91ce1401684b1":"Hg9iuVJgououRdzoMPF9P9flac13tA==","38d143c72c30c61f6072":"ipQ8USNt/eISP6hOXW6yTB2HZms=","d214316d9e772fdc75b1":"//JGVlCPKBpJhPBBAazEIHIrN/2pXAt7Hg==","fe83d869c686452c7c39":"NKolBKDJD5xB7NFV4kdNz/WZh+jaUlyPfg==","ecb9b97023157c3fc45b":"xfPxrONXmUkXrrJiVZxTMul9TbYRjIAgGw==","09caee0e20eea5441f5a":"tv/ftSCoEHdIx4RPyqtv/4NBFBm9seRxvw==","2f51280ceeae240996c6":"AVuWW5MB0KbEyMpY6JfsEkbjllu+FDMdJg==","377602238e00fb64ef4b":"CU2FFMsywUClGLNBDUUNxaURtd+8TCZqSw==","137d42e6c264def49b72":"LL7CxTAXeoHgCyHdnz7PLh7EEjdjhxoW0khEmg==","6b86225bcd009978b6c5":"2o9JaZexx5V2avrVdbF1Q2BuJGmtvrHjy8uwUg==","0f4b6d34c850dcf56fb4":"gYOB22pfjGfQQP/IoQiavtDRNINyVgCKZpr3LQ==","7c19fb246941db628a7c":"PngZ8ZiBr6Tel39zDTiZND8wqsNmdJbINrpexw==","841eca0b363f2d5cf06c":"qEHfG3R22Ebj4CK1jIV1sb2+8fzA9qdo6w==","30dab28f425823110eb8":"Ngj0l4/e1lNkJeEe/f3zI/jMx2J3otAfMg=="};
+var ROS={"79c48f4690206aa5e7bd":"5wreC1QKtIytyeMeLNMbpVCsahC/vb8q6Q==","0f29e3c6b8f4a012eb8c":"eF6F0eyGKHfN62jYzo+NxnWbIQZdJw==","1cac7cc599c6257f1363":"sq3KG0aNJvRNkMoOgdV0Rhlolfwggg==","cee8daf91ce1401684b1":"Hg9iuVJgououRdzoMPF9P9flac13tA==","38d143c72c30c61f6072":"ipQ8USNt/eISP6hOXW6yTB2HZms=","d214316d9e772fdc75b1":"//JGVlCPKBpJhPBBAazEIHIrN/2pXAt7Hg==","fe83d869c686452c7c39":"NKolBKDJD5xB7NFV4kdNz/WZh+jaUlyPfg==","ecb9b97023157c3fc45b":"xfPxrONXmUkXrrJiVZxTMul9TbYRjIAgGw==","09caee0e20eea5441f5a":"tv/ftSCoEHdIx4RPyqtv/4NBFBm9seRxvw==","2f51280ceeae240996c6":"AVuWW5MB0KbEyMpY6JfsEkbjllu+FDMdJg==","377602238e00fb64ef4b":"CU2FFMsywUClGLNBDUUNxaURtd+8TCZqSw==","137d42e6c264def49b72":"LL7CxTAXeoHgCyHdnz7PLh7EEjdjhxoW0khEmg==","6b86225bcd009978b6c5":"2o9JaZexx5V2avrVdbF1Q2BuJGmtvrHjy8uwUg==","0f4b6d34c850dcf56fb4":"gYOB22pfjGfQQP/IoQiavtDRNINyVgCKZpr3LQ==","7c19fb246941db628a7c":"PngZ8ZiBr6Tel39zDTiZND8wqsNmdJbINrpexw==","841eca0b363f2d5cf06c":"qEHfG3R22Ebj4CK1jIV1sb2+8fzA9qdo6w==","30dab28f425823110eb8":"Ngj0l4/e1lNkJeEe/f3zI/jMx2J3otAfMg=="};
 var SALT='fcdesk-home-v1',ITER=200000,KEY='fc_home_pin';
 var $=function(i){return document.getElementById(i)};
 /* 重新整理一律回到最上面：站內錨點用捲動代替，不把 #doors／#help 寫進網址 */
@@ -376,19 +445,39 @@ var LOC={nj:'notes.html',qj:'quiz.html',hz:'hz/index.html'};function href(site){
 function paint(){
   document.querySelectorAll('a[data-site]').forEach(function(a){a.href=href(a.dataset.site);a.removeAttribute('target');a.removeAttribute('rel')});
     var who=$('who'),lo=$('logout'),lb=$('loginbtn'),h=$('hello');
-  window.__FCIN=!!user;
+  window.__FCIN=!!user;document.body.classList.toggle('in',!!user);var hb=$('hub');if(hb)hb.hidden=!user;
   if(user){
     var sc=user.s&&SCH[user.s]?SCH[user.s]:'',role=user.t=='t'?'老師':'';
     who.hidden=false;who.innerHTML='';
     var n=document.createElement('span');n.textContent=user.n+(role?' '+role:'');who.appendChild(n);
     if(sc){var sm=document.createElement('small');sm.textContent=sc;who.appendChild(sm)}
     lo.hidden=false;lb.hidden=true;
-    h.hidden=false;h.textContent=(user.n)+'，你好。已登入，從下面的入口進去就不用再輸入 PIN 碼。';
+    h.hidden=true;try{window.scrollTo(0,0)}catch(e){}
   }else{who.hidden=true;lo.hidden=true;lb.hidden=false;h.hidden=true}
 }
+
+var SBU='https://gutffyfphtaqauzzyxyo.supabase.co',SBK='sb_publishable_h_1ZqwR68cVCz-x6tlKpPw_T-zyEzMN';
+function stRpc(name,body){return fetch(SBU+'/rest/v1/rpc/'+name,{method:'POST',headers:{'apikey':SBK,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){j=(j&&typeof j=='object')?j:{};j.__s=r.status;return j})})}
+function stGet(){try{var t=localStorage.getItem('fc_st');return /^[0-9a-f]{48}$/.test(t||'')?t:null}catch(e){return null}}
+
+async function doLogin(p){
+  p=String(p||'').trim().toUpperCase();var m=$('msg');
+  if(/^[A-Z0-9]{6}$/.test(p))return doLoginOld(p);
+  if(!/^[A-HJ-NP-Z2-9]{7}$/.test(p)){m.className='msg bad';m.textContent='PIN 碼是 7 碼，英文加數字。';return false}
+  m.className='msg';m.textContent='確認中…';$('go').disabled=true;
+  var a=null;try{a=await stRpc('student_login',{p_pin:p})}catch(e){a=null}
+  $('go').disabled=false;
+  if(!a||a.__s===0||a.__s>=500){m.className='msg bad';m.textContent='連線失敗，請檢查網路後再試。';return false}
+  if(!a.ok){m.className='msg bad';m.textContent=a.why==='locked'?'輸入錯誤太多次，請等 10 分鐘再試。':a.why==='busy'?'目前使用的人比較多，請一分鐘後再試。':'PIN 碼不對，請向老師確認。';return false}
+  try{localStorage.setItem('fc_st',a.token)}catch(e){}
+  user={t:'s',n:String(a.nm||''),s:String(a.sc||'')};pin='';lset(KEY,null);paint();return true;
+}
+async function stRestore(){var t=stGet();if(!t)return;var a=null;try{a=await stRpc('student_resume',{p_token:t})}catch(e){return}
+  if(a&&a.ok){user={t:'s',n:String(a.nm||''),s:String(a.sc||'')};pin='';paint()}else if(a&&a.__s>=200&&a.__s<500){try{localStorage.removeItem('fc_st')}catch(e){}}}
+function stOut(){var t=stGet();if(t){try{stRpc('student_logout',{p_token:t})}catch(e){}}try{localStorage.removeItem('fc_st')}catch(e){}}
 var FK='fc_home_fail',fails=0,until=0;try{var _f=JSON.parse(lget(FK)||'null');if(_f){fails=+_f.n||0;until=+_f.u||0}}catch(e){}
 function savef(){lset(FK,fails?JSON.stringify({n:fails,u:until}):null)}
-async function doLogin(p){
+async function doLoginOld(p){
   p=String(p||'').trim().toUpperCase();var m=$('msg');
   if(!/^[A-Z0-9]{6}$/.test(p)){m.className='msg bad';m.textContent='PIN 碼是 6 碼，英文加數字。';return false}
   var w=Math.ceil((until-Date.now())/1000);if(w>0){m.className='msg bad';m.textContent='輸入錯誤太多次，請 '+w+' 秒後再試。';return false}
@@ -404,9 +493,9 @@ $('cancel').onclick=close;
 $('modal').addEventListener('click',function(e){if(e.target===$('modal'))close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 $('pshow').onclick=function(){var p=$('pin'),h=p.type==='password';p.type=h?'text':'password';this.textContent=h?'隱藏':'顯示';this.setAttribute('aria-label',(h?'隱藏':'顯示')+' PIN 碼')};
-$('pin').addEventListener('input',function(e){try{if(this.value.length===6&&(!e.inputType||e.inputType==='insertReplacementText')){if($('lform').requestSubmit)$('lform').requestSubmit();else $('go').click()}}catch(x){}});
+$('pin').addEventListener('input',function(e){try{if(this.value.length===7&&(!e.inputType||e.inputType==='insertReplacementText')){if($('lform').requestSubmit)$('lform').requestSubmit();else $('go').click()}}catch(x){}});
 $('lform').addEventListener('submit',async function(e){e.preventDefault();if(await doLogin($('pin').value)){setTimeout(function(){$('pin').value='';$('pin').type='password';$('pshow').textContent='顯示'},400);close()}});
-$('logout').onclick=function(){user=null;pin='';lset(KEY,null);paint()};
+$('logout').onclick=function(){user=null;pin='';lset(KEY,null);stOut();paint()};
 document.querySelectorAll('[data-open="help"]').forEach(function(a){a.addEventListener('click',function(){var d=document.querySelector('#help details');if(d)d.open=true})});
 /* 還沒登入就點入口：先提醒登入，不跳到別的網站 */
 document.querySelectorAll('a[data-site]').forEach(function(a){a.addEventListener('click',function(ev){if(user)return;ev.preventDefault();open('請先登入，才能進入「'+a.textContent.replace(/^進入/,'')+'」。')})});
@@ -417,6 +506,7 @@ var saved=lget(KEY)||HK.pin||null;
 var wantLogin=!!window.__wl;
 
 if(saved&&/^[A-Za-z0-9]{6}$/.test(saved)){lookup(saved.toUpperCase()).then(function(X){if(X){user=X;pin=saved.toUpperCase();paint()}else{lset(KEY,null);if(wantLogin)open()}})}else if(wantLogin){open()}
+if(!(saved&&/^[A-Za-z0-9]{6}$/.test(saved))&&stGet())stRestore();
 
 /* 記錄最後操作時間，並把「PIN＋時間」寫回網址（登入中才寫，登出就清掉） */
 (function(){var la=Date.now(),dirty=true,lw=0;
@@ -430,5 +520,363 @@ if(saved&&/^[A-Za-z0-9]{6}$/.test(saved)){lookup(saved.toUpperCase()).then(funct
  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')put(true)});addEventListener('pagehide',function(){put(true)});
 })();
 })();
+</script>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function ask(){var b=$('loginbtn');if(b)b.click()}
+['startbtn','startbtn3'].forEach(function(i){var e=$(i);if(e)e.addEventListener('click',ask)});
+var q=$('pvq');if(q){q.querySelectorAll('.pvo').forEach(function(b){b.addEventListener('click',function(){q.querySelectorAll('.pvo').forEach(function(x){x.className='pvo'+(x.dataset.ok==='0'?' right':'')});if(b.dataset.ok!=='0')b.classList.add('wrong');q.querySelector('.pve').hidden=false})})}
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[data-site]');if(a){try{if(a.dataset.go)sessionStorage.setItem('fc_go',a.dataset.go);else sessionStorage.removeItem('fc_go')}catch(e){}}
+var hh=ev.target.closest&&ev.target.closest('#hubhelp');if(hh){ev.preventDefault();document.body.classList.add('showhelp');var d=document.querySelector('#help details');if(d)d.open=true;setTimeout(function(){var t=$('help');if(t)t.scrollIntoView({block:'start'})},30)}},true);
+var lo=$('logout');if(lo)lo.addEventListener('click',function(){document.body.classList.remove('showhelp')});
+})();
+</script>
+<style id="warm-theme">
+/* ===== 暖象牙風格（參考「儒林補習班」與「Ai 名師天團」網站）：象牙白底、奶油卡片＋細邊大圓角、深藍灰主色、金褐色點綴 ===== */
+html:root,html:root:not([data-theme="light"]),html:root[data-theme="dark"],html:root[data-theme="light"]{
+ color-scheme:light;
+ --bg:#F2EADF;--card:#FEFBF5;--paper:#FEFBF5;--ink:#352F2B;--sub:#6D645C;--line:#E5DBCF;--rule:#E5DBCF;--edge:#E5DBCF;
+ --hsh:rgba(80,70,50,.14);--shadow:0 1px 2px rgba(53,47,43,.05),0 14px 30px -18px rgba(80,70,50,.35);--grid:transparent;
+ --ac:#352F2B;--acT:#FEFBF5;--seal:#CDB27E;--sealT:#352F2B;--hl:#F6E7B8;--ok:#6F9372;--bad:#B5524A;--focus:#785A37;
+ --yel:#F6E7B8;--onyel:#6B4E12;--grn:#8FAE8F;--blu-t:#EFE6D6;--grn-t:#EEF3E8;--red-t:#F6E2D8;
+ --p1:#F6E2D8;--p2:#ECE4F0;--p3:#E3EBEE;--p4:#EEF3E8;--p5:#F5E8C4;--sel:#352F2B;--selT:#FEFBF5;
+ --blue:#352F2B;--red:#B5603C;--yellow:#CDB27E;--green:#8FAE8F;--violet:#8A6FA0;--orange:#C98A4B;
+ --red-d:#8E4527;--green-d:#6F8F70;--blue-t:#E3EBEE;--yellow-t:#F5E8C4;--green-t:#EEF3E8;--violet-t:#ECE4F0;
+ --on-fill:#FEFBF5;--on-yellow:#4A3A1C;--sv:#785A37;--sv2:#B5603C;
+}
+html body{background:#F2EADF;color:#352F2B}
+html body button:hover{box-shadow:0 4px 14px -6px rgba(80,70,50,.45);transform:none}
+/* 按鈕：一般＝奶油底＋細邊；選取／主要＝深咖啡底 */
+html body button{border:1px solid #E5DBCF;background:#FEFBF5;color:#352F2B;border-radius:999px}
+html body button.on,html body .tabs button.on{background:#352F2B;border-color:#352F2B;color:#FEFBF5}
+html body button.on:hover{background:#4A423C;border-color:#4A423C}
+html body .tabs button{background:#EFEBE0;color:#6D645C}
+/* 選項：高度至少 48px、間距清楚 */
+html body .opt{display:block;width:100%;min-height:48px;margin:10px 0;padding:12px 16px;border:1px solid #E5DBCF;border-radius:16px;background:#FEFBF5;color:#352F2B;box-shadow:none;text-align:left}
+html body .opt:hover,html body .opt:focus-visible{background:#EFEBE0;border-color:#C9A877}
+html body .opt.right{background:#F2F6EC;border-color:#A9C2A8;color:#4A6B4C}
+html body .opt.wrong{background:#F8E6E1;border-color:#B5524A;color:#7A2E28}
+/* 詳解 */
+html body .exp{margin:10px 0;padding:12px 16px;background:#F8F6EF;border-left:4px solid #785A37;border-radius:0 14px 14px 0;color:#352F2B}
+/* 重點整理三種提示框：核心定義（黃）、易錯（橘紅）、公式與補充（藍灰） */
+html body .kt{background:#F6E7B8;border-left:4px solid #CDB27E;color:#5B4515;border-radius:14px}
+html body .kt .kvr b,html body .kt b{color:#5B4515}
+html body .km,html body .km.km-ok{background:#F7E1D3;border:0;border-left:4px solid #D9825B;color:#7C3A1E;border-radius:14px}
+html body .km .kmh,html body .km .kmb{color:#7C3A1E}
+html body .kf,html body .exam,html body .tip{background:#E3ECF0;border:0;border-left:4px solid #7BA3B8;color:#2F5468;border-radius:14px}
+/* 大圓角漸層卡片 */
+html body .kpc,html body details,html body .panel,html body .pick button,html body .hkcard{background:linear-gradient(150deg,#FEFBF5,#FAF8F2 70%);border:1px solid #E5DBCF;border-radius:24px;box-shadow:0 1px 2px rgba(53,47,43,.05),0 14px 30px -20px rgba(80,70,50,.4)}
+html body h1.mast,html:root h1.mast,html:root:not([data-theme="light"]) h1.mast,html:root[data-theme="dark"] h1.mast,html:root[data-theme="light"] h1.mast{background:linear-gradient(150deg,#FEFBF5,#F1ECDD);--plq:#F1ECDD;border:1px solid #E5DBCF;border-radius:28px;box-shadow:0 14px 30px -20px rgba(80,70,50,.45);color:#352F2B}
+html body .tag,html body .chips label{border:1px solid #E5DBCF;background:#FEFBF5;color:#6D645C}
+/* 頁尾：沙色 */
+html body #sitefoot{background:#ECE7DA;color:#6D645C;border-top:1px solid #E5DBCF}
+html body #sitefoot .sf-h,html body #sitefoot .sf-h2{color:#352F2B}
+html body #sitefoot .sf-c{border-top:1px solid #DDD6C6;color:#7A8799}
+/* 載入中畫面、會考專區載入動畫、說明視窗 */
+html:not(.fcdone){background:#F2EADF}
+html:not(.fcdone)::before{background:#F2EADF;color:#6D645C}
+html:not(.fcdone)::after{border-color:rgba(80,70,50,.2);border-top-color:#785A37}
+html body #fcov{background:#F2EADF;color:#352F2B}
+html body #fcov .vt1,html body #fcov .vt2,html body #fcov .vt3,html body #fcov .vr0,html body #fcov .vr1,html body #fcov .vp{stroke:#785A37}
+html body #fcov .vg,html body #fcov .vq{stroke:#CDB27E}
+html body #fcov .vk .a{fill:#CDB27E}html body #fcov .vk .b{fill:#352F2B}
+html body #fcov .vt{color:rgba(53,47,43,.6)}html body #fcov.fcst .vt{color:#785A37}
+html body #fcov.fcst .vn{text-shadow:none}
+html body #hzhelp{background:rgba(53,47,43,.45)}
+html body #hzhelp .bx{background:#FEFBF5;color:#352F2B;border:1px solid #E5DBCF;border-radius:28px;box-shadow:0 20px 50px -20px rgba(53,47,43,.5)}
+html body #hzhelp h2{color:#785A37}
+html body #hzhelp button{background:#352F2B;color:#FEFBF5}
+html body .modal{background:rgba(53,47,43,.45)}
+
+html body .line{background:#9FCFAF;color:#352F2B;border-color:#E5DBCF}
+
+/* ===== 試做：漸層＋消光 ===== */
+html body{background:#F2EADF linear-gradient(180deg,#F6F0E6 0,#EFE6D8 100%) no-repeat;background-attachment:scroll}
+html body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .38  0 0 0 .09 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+/* 主要按鈕：深藍灰漸層，無亮面 */
+html body button.on,html body .tabs button.on,html body button[onclick*="gen("],html body .btn.pri{background:linear-gradient(160deg,#4A423C 0%,#352F2B 55%,#2A2522 100%);border-color:#2A2522;color:#FEFBF5;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 8px 16px -10px rgba(42,37,34,.6)}
+/* 卡片：象牙到沙色的柔和漸層 */
+html body .kpc,html body details,html body .panel,html body .hkcard{background:linear-gradient(155deg,#FEFBF5 0%,#F8F1E7 55%,#EEE0CB 100%)}
+html body h1.mast{background:radial-gradient(circle at 85% 12%,rgba(205,178,126,.28),transparent 45%),linear-gradient(150deg,#FEFBF5 0%,#F8F1E7 55%,#EEE0CB 100%)}
+/* 首頁三張入口卡：各自的淡色漸層 */
+html body .door.d1{background:linear-gradient(155deg,#F4EFE6,#E9DFCF)}
+html body .door.d2{background:linear-gradient(155deg,#F3F6EE,#E7EEDF)}
+html body .door.d3{background:linear-gradient(155deg,#F9E8DC,#F1D8C6)}
+html body .exp{background:linear-gradient(90deg,#F6F1E4,#FBF9F3)}
+html body #sitefoot{background:linear-gradient(180deg,#EFEADD,#E6DFCE)}
+/* 消光：陰影改成更平、更淡 */
+html body .kpc,html body details,html body .panel,html body .hkcard,html body h1.mast,html body .door{box-shadow:0 1px 1px rgba(80,70,50,.05),0 10px 22px -18px rgba(80,70,50,.3)}
+html body .tabs button{background:#F3EBDD}html body .opt:hover{background:#F3EBDD;border-color:#CDB27E}
+
+/* ===== 外觀：煙燻夜讀 ===== */
+html:root[data-ftheme="smoke"][data-ftheme="smoke"]:not(.zz){
+ color-scheme:dark;
+ --bg:#1F1B18;--card:#2A2522;--paper:#2A2522;--ink:#F1E9DC;--sub:#BDB2A3;--line:#40372F;--rule:#40372F;--edge:#40372F;
+ --hsh:rgba(0,0,0,.14);--shadow:0 1px 2px rgba(0,0,0,.05),0 14px 30px -18px rgba(0,0,0,.35);--grid:transparent;
+ --ac:#F1E9DC;--acT:#2A2522;--seal:#CDB27E;--sealT:#F1E9DC;--hl:#4A3F22;--ok:#6F9372;--bad:#B5524A;--focus:#CDB27E;
+ --yel:#4A3F22;--onyel:#F0DFA8;--grn:#8FAE8F;--blu-t:#352E26;--grn-t:#2A3128;--red-t:#3F2D25;
+ --p1:#3F2D25;--p2:#312B3A;--p3:#26313A;--p4:#2A3128;--p5:#44391F;--sel:#F1E9DC;--selT:#2A2522;
+ --blue:#F1E9DC;--red:#B5603C;--yellow:#CDB27E;--green:#8FAE8F;--violet:#8A6FA0;--orange:#C98A4B;
+ --red-d:#F2C4A8;--green-d:#8FB08F;--blue-t:#26313A;--yellow-t:#44391F;--green-t:#2A3128;--violet-t:#312B3A;
+ --on-fill:#2A2522;--on-yellow:#F0DFA8;--sv:#CDB27E;--sv2:#B5603C;
+}
+html[data-ftheme="smoke"] body{background:#1F1B18;color:#F1E9DC}
+html[data-ftheme="smoke"] body button:hover{box-shadow:0 4px 14px -6px rgba(0,0,0,.45);transform:none}
+html[data-ftheme="smoke"] body button{border:1px solid #40372F;background:#2A2522;color:#F1E9DC;border-radius:999px}
+html[data-ftheme="smoke"] body button.on,html[data-ftheme="smoke"] body .tabs button.on{background:#F1E9DC;border-color:#F1E9DC;color:#2A2522}
+html[data-ftheme="smoke"] body button.on:hover{background:#E4DACB;border-color:#E4DACB}
+html[data-ftheme="smoke"] body .tabs button{background:#332D29;color:#BDB2A3}
+html[data-ftheme="smoke"] body .opt{display:block;width:100%;min-height:48px;margin:10px 0;padding:12px 16px;border:1px solid #40372F;border-radius:16px;background:#2A2522;color:#F1E9DC;box-shadow:none;text-align:left}
+html[data-ftheme="smoke"] body .opt:hover,html[data-ftheme="smoke"] body .opt:focus-visible{background:#332D29;border-color:#8A7350}
+html[data-ftheme="smoke"] body .opt.right{background:#263027;border-color:#5F7F61;color:#CFE3CF}
+html[data-ftheme="smoke"] body .opt.wrong{background:#46282A;border-color:#B5524A;color:#F4B9B3}
+html[data-ftheme="smoke"] body .exp{margin:10px 0;padding:12px 16px;background:#2B2622;border-left:4px solid #CDB27E;border-radius:0 14px 14px 0;color:#F1E9DC}
+html[data-ftheme="smoke"] body .kt{background:#4A3F22;border-left:4px solid #CDB27E;color:#F0DFA8;border-radius:14px}
+html[data-ftheme="smoke"] body .kt .kvr b,html[data-ftheme="smoke"] body .kt b{color:#F0DFA8}
+html[data-ftheme="smoke"] body .km,html[data-ftheme="smoke"] body .km.km-ok{background:#4A2F22;border:0;border-left:4px solid #D9825B;color:#F2C4A8;border-radius:14px}
+html[data-ftheme="smoke"] body .km .kmh,html[data-ftheme="smoke"] body .km .kmb{color:#F2C4A8}
+html[data-ftheme="smoke"] body .kf,html[data-ftheme="smoke"] body .exam,html[data-ftheme="smoke"] body .tip{background:#233038;border:0;border-left:4px solid #7BA3B8;color:#BFDCEB;border-radius:14px}
+html[data-ftheme="smoke"] body .kpc,html[data-ftheme="smoke"] body details,html[data-ftheme="smoke"] body .panel,html[data-ftheme="smoke"] body .pick button,html[data-ftheme="smoke"] body .hkcard{background:linear-gradient(150deg,#2A2522,#2B2622 70%);border:1px solid #40372F;border-radius:24px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 14px 30px -20px rgba(0,0,0,.4)}
+html[data-ftheme="smoke"] body h1.mast,html[data-ftheme="smoke"]:root h1.mast,html[data-ftheme="smoke"]:root:not([data-theme="light"]) h1.mast,html[data-ftheme="smoke"]:root[data-theme="dark"] h1.mast,html[data-ftheme="smoke"]:root[data-theme="light"] h1.mast{background:linear-gradient(150deg,#2A2522,#2F2A25);--plq:#2F2A25;border:1px solid #40372F;border-radius:28px;box-shadow:0 14px 30px -20px rgba(0,0,0,.45);color:#F1E9DC}
+html[data-ftheme="smoke"] body .tag,html[data-ftheme="smoke"] body .chips label{border:1px solid #40372F;background:#2A2522;color:#BDB2A3}
+html[data-ftheme="smoke"] body #sitefoot{background:#241F1C;color:#BDB2A3;border-top:1px solid #40372F}
+html[data-ftheme="smoke"] body #sitefoot .sf-h,html[data-ftheme="smoke"] body #sitefoot .sf-h2{color:#F1E9DC}
+html[data-ftheme="smoke"] body #sitefoot .sf-c{border-top:1px solid #3A332D;color:#8F8578}
+html[data-ftheme="smoke"]:not(.fcdone){background:#1F1B18}
+html[data-ftheme="smoke"]:not(.fcdone)::before{background:#1F1B18;color:#BDB2A3}
+html[data-ftheme="smoke"]:not(.fcdone)::after{border-color:rgba(0,0,0,.2);border-top-color:#CDB27E}
+html[data-ftheme="smoke"] body #fcov{background:#1F1B18;color:#F1E9DC}
+html[data-ftheme="smoke"] body #fcov .vt1,html[data-ftheme="smoke"] body #fcov .vt2,html[data-ftheme="smoke"] body #fcov .vt3,html[data-ftheme="smoke"] body #fcov .vr0,html[data-ftheme="smoke"] body #fcov .vr1,html[data-ftheme="smoke"] body #fcov .vp{stroke:#CDB27E}
+html[data-ftheme="smoke"] body #fcov .vg,html[data-ftheme="smoke"] body #fcov .vq{stroke:#CDB27E}
+html[data-ftheme="smoke"] body #fcov .vk .a{fill:#CDB27E}
+html[data-ftheme="smoke"] body #fcov .vk .b{fill:#F1E9DC}
+html[data-ftheme="smoke"] body #fcov .vt{color:rgba(0,0,0,.6)}
+html[data-ftheme="smoke"] body #fcov.fcst .vt{color:#CDB27E}
+html[data-ftheme="smoke"] body #fcov.fcst .vn{text-shadow:none}
+html[data-ftheme="smoke"] body #hzhelp{background:rgba(0,0,0,.45)}
+html[data-ftheme="smoke"] body #hzhelp .bx{background:#2A2522;color:#F1E9DC;border:1px solid #40372F;border-radius:28px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+html[data-ftheme="smoke"] body #hzhelp h2{color:#CDB27E}
+html[data-ftheme="smoke"] body #hzhelp button{background:#F1E9DC;color:#2A2522}
+html[data-ftheme="smoke"] body .modal{background:rgba(0,0,0,.45)}
+html[data-ftheme="smoke"] body .line{background:#5E8A6A;color:#F1E9DC;border-color:#40372F}
+html[data-ftheme="smoke"] body{background:#1F1B18 linear-gradient(180deg,#26211E 0,#1C1815 100%) no-repeat;background-attachment:scroll}
+html[data-ftheme="smoke"] body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .38  0 0 0 .09 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+html[data-ftheme="smoke"] body button.on,html[data-ftheme="smoke"] body .tabs button.on,html[data-ftheme="smoke"] body button[onclick*="gen("],html[data-ftheme="smoke"] body .btn.pri{background:linear-gradient(160deg,#E4DACB 0%,#F1E9DC 55%,#D9CEBD 100%);border-color:#D9CEBD;color:#2A2522;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 8px 16px -10px rgba(42,37,34,.6)}
+html[data-ftheme="smoke"] body .kpc,html[data-ftheme="smoke"] body details,html[data-ftheme="smoke"] body .panel,html[data-ftheme="smoke"] body .hkcard{background:linear-gradient(155deg,#2A2522 0%,#2D2825 55%,#3A3029 100%)}
+html[data-ftheme="smoke"] body h1.mast{background:radial-gradient(circle at 85% 12%,rgba(205,178,126,.28),transparent 45%),linear-gradient(150deg,#2A2522 0%,#2D2825 55%,#3A3029 100%)}
+html[data-ftheme="smoke"] body .door.d1{background:linear-gradient(155deg,#2D2825,#38302A)}
+html[data-ftheme="smoke"] body .door.d2{background:linear-gradient(155deg,#262B25,#2C342B)}
+html[data-ftheme="smoke"] body .door.d3{background:linear-gradient(155deg,#3A2A22,#44322A)}
+html[data-ftheme="smoke"] body .exp{background:linear-gradient(90deg,#2D2824,#262120)}
+html[data-ftheme="smoke"] body #sitefoot{background:linear-gradient(180deg,#272220,#201C19)}
+html[data-ftheme="smoke"] body .kpc,html[data-ftheme="smoke"] body details,html[data-ftheme="smoke"] body .panel,html[data-ftheme="smoke"] body .hkcard,html[data-ftheme="smoke"] body h1.mast,html[data-ftheme="smoke"] body .door{box-shadow:0 1px 1px rgba(0,0,0,.05),0 10px 22px -18px rgba(0,0,0,.3)}
+html[data-ftheme="smoke"] body .tabs button{background:#332D29}
+html[data-ftheme="smoke"] body .opt:hover{background:#332D29;border-color:#CDB27E}
+/* ===== 外觀：深霧夜色 ===== */
+html:root[data-ftheme="fog"][data-ftheme="fog"]:not(.zz){
+ color-scheme:dark;
+ --bg:#12161C;--card:#1F242D;--paper:#1F242D;--ink:#ECE8DF;--sub:#A8B0BC;--line:#333B47;--rule:#333B47;--edge:#333B47;
+ --hsh:rgba(0,0,0,.14);--shadow:0 1px 2px rgba(0,0,0,.05),0 14px 30px -18px rgba(0,0,0,.35);--grid:transparent;
+ --ac:#ECE8DF;--acT:#1F242D;--seal:#CDB27E;--sealT:#ECE8DF;--hl:#4A3F22;--ok:#6F9372;--bad:#B5524A;--focus:#C7B68E;
+ --yel:#4A3F22;--onyel:#F0DFA8;--grn:#8FAE8F;--blu-t:#2A303A;--grn-t:#2A3128;--red-t:#3F2D25;
+ --p1:#3F2D25;--p2:#312B3A;--p3:#26313A;--p4:#2A3128;--p5:#44391F;--sel:#ECE8DF;--selT:#1F242D;
+ --blue:#ECE8DF;--red:#B5603C;--yellow:#CDB27E;--green:#8FAE8F;--violet:#8A6FA0;--orange:#C98A4B;
+ --red-d:#F2C4A8;--green-d:#8FB08F;--blue-t:#26313A;--yellow-t:#44391F;--green-t:#2A3128;--violet-t:#312B3A;
+ --on-fill:#1F242D;--on-yellow:#F0DFA8;--sv:#C7B68E;--sv2:#B5603C;
+}
+html[data-ftheme="fog"] body{background:#12161C;color:#ECE8DF}
+html[data-ftheme="fog"] body button:hover{box-shadow:0 4px 14px -6px rgba(0,0,0,.45);transform:none}
+html[data-ftheme="fog"] body button{border:1px solid #333B47;background:#1F242D;color:#ECE8DF;border-radius:999px}
+html[data-ftheme="fog"] body button.on,html[data-ftheme="fog"] body .tabs button.on{background:#ECE8DF;border-color:#ECE8DF;color:#1F242D}
+html[data-ftheme="fog"] body button.on:hover{background:#DDE2EA;border-color:#DDE2EA}
+html[data-ftheme="fog"] body .tabs button{background:#2A303A;color:#A8B0BC}
+html[data-ftheme="fog"] body .opt{display:block;width:100%;min-height:48px;margin:10px 0;padding:12px 16px;border:1px solid #333B47;border-radius:16px;background:#1F242D;color:#ECE8DF;box-shadow:none;text-align:left}
+html[data-ftheme="fog"] body .opt:hover,html[data-ftheme="fog"] body .opt:focus-visible{background:#2A303A;border-color:#8A7350}
+html[data-ftheme="fog"] body .opt.right{background:#263027;border-color:#5F7F61;color:#CFE3CF}
+html[data-ftheme="fog"] body .opt.wrong{background:#46282A;border-color:#B5524A;color:#F4B9B3}
+html[data-ftheme="fog"] body .exp{margin:10px 0;padding:12px 16px;background:#212730;border-left:4px solid #C7B68E;border-radius:0 14px 14px 0;color:#ECE8DF}
+html[data-ftheme="fog"] body .kt{background:#4A3F22;border-left:4px solid #CDB27E;color:#F0DFA8;border-radius:14px}
+html[data-ftheme="fog"] body .kt .kvr b,html[data-ftheme="fog"] body .kt b{color:#F0DFA8}
+html[data-ftheme="fog"] body .km,html[data-ftheme="fog"] body .km.km-ok{background:#4A2F22;border:0;border-left:4px solid #D9825B;color:#F2C4A8;border-radius:14px}
+html[data-ftheme="fog"] body .km .kmh,html[data-ftheme="fog"] body .km .kmb{color:#F2C4A8}
+html[data-ftheme="fog"] body .kf,html[data-ftheme="fog"] body .exam,html[data-ftheme="fog"] body .tip{background:#233038;border:0;border-left:4px solid #7BA3B8;color:#BFDCEB;border-radius:14px}
+html[data-ftheme="fog"] body .kpc,html[data-ftheme="fog"] body details,html[data-ftheme="fog"] body .panel,html[data-ftheme="fog"] body .pick button,html[data-ftheme="fog"] body .hkcard{background:linear-gradient(150deg,#1F242D,#212730 70%);border:1px solid #333B47;border-radius:24px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 14px 30px -20px rgba(0,0,0,.4)}
+html[data-ftheme="fog"] body h1.mast,html[data-ftheme="fog"]:root h1.mast,html[data-ftheme="fog"]:root:not([data-theme="light"]) h1.mast,html[data-ftheme="fog"]:root[data-theme="dark"] h1.mast,html[data-ftheme="fog"]:root[data-theme="light"] h1.mast{background:linear-gradient(150deg,#1F242D,#262C36);--plq:#262C36;border:1px solid #333B47;border-radius:28px;box-shadow:0 14px 30px -20px rgba(0,0,0,.45);color:#ECE8DF}
+html[data-ftheme="fog"] body .tag,html[data-ftheme="fog"] body .chips label{border:1px solid #333B47;background:#1F242D;color:#A8B0BC}
+html[data-ftheme="fog"] body #sitefoot{background:#171B22;color:#A8B0BC;border-top:1px solid #333B47}
+html[data-ftheme="fog"] body #sitefoot .sf-h,html[data-ftheme="fog"] body #sitefoot .sf-h2{color:#ECE8DF}
+html[data-ftheme="fog"] body #sitefoot .sf-c{border-top:1px solid #2D3440;color:#7F8A9A}
+html[data-ftheme="fog"]:not(.fcdone){background:#12161C}
+html[data-ftheme="fog"]:not(.fcdone)::before{background:#12161C;color:#A8B0BC}
+html[data-ftheme="fog"]:not(.fcdone)::after{border-color:rgba(0,0,0,.2);border-top-color:#C7B68E}
+html[data-ftheme="fog"] body #fcov{background:#12161C;color:#ECE8DF}
+html[data-ftheme="fog"] body #fcov .vt1,html[data-ftheme="fog"] body #fcov .vt2,html[data-ftheme="fog"] body #fcov .vt3,html[data-ftheme="fog"] body #fcov .vr0,html[data-ftheme="fog"] body #fcov .vr1,html[data-ftheme="fog"] body #fcov .vp{stroke:#C7B68E}
+html[data-ftheme="fog"] body #fcov .vg,html[data-ftheme="fog"] body #fcov .vq{stroke:#CDB27E}
+html[data-ftheme="fog"] body #fcov .vk .a{fill:#CDB27E}
+html[data-ftheme="fog"] body #fcov .vk .b{fill:#ECE8DF}
+html[data-ftheme="fog"] body #fcov .vt{color:rgba(0,0,0,.6)}
+html[data-ftheme="fog"] body #fcov.fcst .vt{color:#C7B68E}
+html[data-ftheme="fog"] body #fcov.fcst .vn{text-shadow:none}
+html[data-ftheme="fog"] body #hzhelp{background:rgba(0,0,0,.45)}
+html[data-ftheme="fog"] body #hzhelp .bx{background:#1F242D;color:#ECE8DF;border:1px solid #333B47;border-radius:28px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5)}
+html[data-ftheme="fog"] body #hzhelp h2{color:#C7B68E}
+html[data-ftheme="fog"] body #hzhelp button{background:#ECE8DF;color:#1F242D}
+html[data-ftheme="fog"] body .modal{background:rgba(0,0,0,.45)}
+html[data-ftheme="fog"] body .line{background:#5E8A6A;color:#ECE8DF;border-color:#333B47}
+html[data-ftheme="fog"] body{background:#12161C linear-gradient(180deg,#171B22 0,#0F1217 100%) no-repeat;background-attachment:scroll}
+html[data-ftheme="fog"] body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .38  0 0 0 .09 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+html[data-ftheme="fog"] body button.on,html[data-ftheme="fog"] body .tabs button.on,html[data-ftheme="fog"] body button[onclick*="gen("],html[data-ftheme="fog"] body .btn.pri{background:linear-gradient(160deg,#DDE2EA 0%,#ECE8DF 55%,#D5DAE3 100%);border-color:#D5DAE3;color:#1F242D;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 8px 16px -10px rgba(42,37,34,.6)}
+html[data-ftheme="fog"] body .kpc,html[data-ftheme="fog"] body details,html[data-ftheme="fog"] body .panel,html[data-ftheme="fog"] body .hkcard{background:linear-gradient(155deg,#1F242D 0%,#222831 55%,#2B323D 100%)}
+html[data-ftheme="fog"] body h1.mast{background:radial-gradient(circle at 85% 12%,rgba(205,178,126,.28),transparent 45%),linear-gradient(150deg,#1F242D 0%,#222831 55%,#2B323D 100%)}
+html[data-ftheme="fog"] body .door.d1{background:linear-gradient(155deg,#222831,#2D3440)}
+html[data-ftheme="fog"] body .door.d2{background:linear-gradient(155deg,#262B25,#2C342B)}
+html[data-ftheme="fog"] body .door.d3{background:linear-gradient(155deg,#3A2A22,#44322A)}
+html[data-ftheme="fog"] body .exp{background:linear-gradient(90deg,#222831,#1B2028)}
+html[data-ftheme="fog"] body #sitefoot{background:linear-gradient(180deg,#1B2028,#141820)}
+html[data-ftheme="fog"] body .kpc,html[data-ftheme="fog"] body details,html[data-ftheme="fog"] body .panel,html[data-ftheme="fog"] body .hkcard,html[data-ftheme="fog"] body h1.mast,html[data-ftheme="fog"] body .door{box-shadow:0 1px 1px rgba(0,0,0,.05),0 10px 22px -18px rgba(0,0,0,.3)}
+html[data-ftheme="fog"] body .tabs button{background:#2A303A}
+html[data-ftheme="fog"] body .opt:hover{background:#2A303A;border-color:#CDB27E}
+html[data-ftheme="smoke"] body::before,html[data-ftheme="fog"] body::before{opacity:.15}
+
+/* 外觀／語言選單：金色細邊、色塊＋線條圖示 */
+#uimenu-b{display:none!important;position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:70;width:48px;height:48px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:var(--card,#FEFBF5);color:var(--sv,#785A37);border:1.5px solid #CDB27E;box-shadow:inset 0 0 0 3px var(--card,#FEFBF5),inset 0 0 0 4px rgba(205,178,126,.5),0 8px 20px -10px rgba(0,0,0,.45)}
+#uimenu-b svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#uimenu-p{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 58px);z-index:70;width:min(320px,calc(100vw - 28px));max-height:72vh;overflow:auto;padding:18px 16px 16px;border-radius:26px;background:var(--card,#FEFBF5);color:var(--ink,#352F2B);border:1.5px solid #CDB27E;box-shadow:inset 0 0 0 4px var(--card,#FEFBF5),inset 0 0 0 5px rgba(205,178,126,.45),0 22px 50px -20px rgba(0,0,0,.5)}
+#uimenu-p[hidden]{display:none}
+#uimenu-p h4{margin:0 0 10px 4px;font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--sv,#785A37)}
+#uimenu-p .l{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+#uimenu-p .row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border-radius:16px;border:1px solid transparent;background:transparent;color:inherit;text-align:left;font-size:15px;font-weight:600;box-shadow:none}
+#uimenu-p .row.sel{border-color:#CDB27E;background:rgba(205,178,126,.16)}
+#uimenu-p .sw{display:flex;flex:none;width:38px;height:30px;border-radius:9px;overflow:hidden;border:1px solid rgba(120,100,70,.35)}
+#uimenu-p .sw i{flex:1}
+#uimenu-p .ico{flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+#uimenu-p .row span.t{flex:1}
+#uimenu-p .ck{flex:none;width:18px;height:18px;stroke:var(--sv,#785A37);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+#uimenu-p .row.sel .ck{visibility:visible}
+#uimenu-p .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#uimenu-p .pill{min-height:46px;padding:8px 10px;border-radius:999px;border:1px solid var(--line,#E5DBCF);background:transparent;color:inherit;font-size:14px;font-weight:600;text-align:center;box-shadow:none}
+#uimenu-p .pill.sel{border-color:#CDB27E;background:rgba(205,178,126,.16);color:var(--ink,#352F2B)}
+html body #uimenu-p button:hover{box-shadow:none;background:rgba(205,178,126,.12)}
+html body #uimenu-b:hover{box-shadow:inset 0 0 0 3px var(--card,#FEFBF5),inset 0 0 0 4px rgba(205,178,126,.7),0 8px 20px -10px rgba(0,0,0,.45);background:var(--card,#FEFBF5)}
+
+/* 頂列選項收成「···」 */
+.navhid{display:none!important}
+.nmb{flex:none;width:42px;height:42px;margin-left:auto;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:inherit;border:1.5px solid currentColor;box-shadow:none;opacity:.9}
+.nmb svg{width:22px;height:22px;fill:currentColor;stroke:none}
+.hmeta .nmb{margin-left:auto}
+#nm-p{position:fixed;z-index:71;min-width:220px;max-width:calc(100vw - 28px);padding:10px;border-radius:22px;background:var(--card,#FEFBF5);color:var(--ink,#352F2B);border:1.5px solid #CDB27E;box-shadow:inset 0 0 0 4px var(--card,#FEFBF5),inset 0 0 0 5px rgba(205,178,126,.45),0 22px 50px -20px rgba(0,0,0,.5)}
+#nm-p[hidden]{display:none}
+#nm-p button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 14px;margin:0;border:1px solid transparent;border-radius:14px;background:transparent;color:inherit;font-size:15px;font-weight:600;text-align:left;box-shadow:none}
+#nm-p button:hover{background:rgba(205,178,126,.16);border-color:#CDB27E}
+#nm-p svg{flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+#nm-p hr{border:0;border-top:1px solid var(--line,#E5DBCF);margin:6px 8px}
+#uimenu-b.inl{display:inline-flex!important;position:static;flex:none;width:40px;height:40px;margin:0 0 0 -3px!important;border:0!important;box-shadow:none!important;background:transparent!important;color:inherit}
+html body #uimenu-b.inl:hover{box-shadow:none;background:rgba(205,178,126,.18)!important}
+#uimenu-p h4:first-child{margin-top:0}
+.lw{padding:6px 10px 2px}.lw h4{margin:6px 4px 10px}.lw .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lw .pill{min-height:38px;font-size:14px}
+html body #nm-p .lw .pill{display:flex;justify-content:center;width:auto;min-height:40px;padding:6px 8px;border:1px solid var(--line,#E5DBCF);border-radius:999px;background:var(--card,#FEFBF5);font-size:14px;font-weight:600}
+html body #nm-p .lw .pill.sel{background:rgba(205,178,126,.28);border-color:#CDB27E}
+#nm-p .lw h4{font-size:11px;letter-spacing:.12em;color:#8A6B3C;margin:8px 4px 10px}
+#uimenu-b svg{flex:none;min-width:22px}
+#uimenu-b.inl svg{width:22px;height:22px;min-width:22px}
+#uimenu-b.top{left:max(14px,env(safe-area-inset-left,0px));right:auto}
+#uimenu-b.top~#uimenu-p,#uimenu-p.lf{left:max(14px,env(safe-area-inset-left,0px));right:auto}
+#uimenu-b.top svg{width:20px;height:20px}
+#totop{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:60;width:48px;height:48px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:var(--card,#FEFBF5);color:var(--sv,#785A37);border:1.5px solid #CDB27E;box-shadow:inset 0 0 0 3px var(--card,#FEFBF5),inset 0 0 0 4px rgba(205,178,126,.5),0 8px 20px -10px rgba(0,0,0,.45)}
+#totop[hidden]{display:none}
+#totop svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header.top{gap:8px;flex-wrap:nowrap}
+header.top .brand{flex:1 1 auto;min-width:0;white-space:nowrap;gap:8px;font-size:clamp(1.1rem,5.4vw,1.5rem)}
+header.top .brand span{white-space:nowrap}
+header.top .logo{width:46px;height:43px}
+header.top .me{flex:none;flex-wrap:nowrap;gap:2px}
+header.top .me .btn{white-space:nowrap;padding:8px 16px;min-height:0}
+header.top .who,header.top #logout{display:none!important}
+#nm-p .nm-who{padding:8px 14px 6px;font-weight:700;font-size:.95rem;border-bottom:1px solid rgba(205,178,126,.45);margin-bottom:6px}
+
+</style>
+<script id="ui-menu">
+(()=>{try{
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const TH=[['warm','莫蘭迪暖紙版'],['smoke','煙燻夜讀版'],['fog','深霧夜色版'],['system','跟著系統']];
+const LG=[['zh','繁體中文'],['ja','日本語'],['ko','한국어'],['en','English']];
+const D={ja:{'首頁':'ホーム','使用說明':'使い方','登出':'ログアウト','重點整理':'要点まとめ','線上測驗':'オンラインテスト','會考專區':'会考ゾーン','科目：':'科目：','年級：':'学年：','學期：':'学期：','考試：':'試験：','國文':'国語','英文':'英語','數學':'数学','自然':'理科','社會':'社会','七年級':'中1','八年級':'中2','九年級':'中3','上學期':'前期','下學期':'後期','段考':'定期テスト','會考':'会考','出題':'出題する','交卷':'提出','雲端測驗':'クラウドテスト','錯題本':'間違いノート','成績紀錄':'成績記録','進入重點整理':'要点まとめへ','進入線上測驗':'テストへ','進入會考專區':'会考ゾーンへ','今天要做什麼？':'今日は何をする？','選一個入口開始':'入口を選ぶ','題數：':'問題数：','時間：':'時間：','題型：':'形式：','難易度：':'難易度：','選擇題':'選択式','填充題':'穴埋め','登入':'ログイン'},
+ko:{'首頁':'홈','使用說明':'사용 설명','登出':'로그아웃','重點整理':'핵심 정리','線上測驗':'온라인 시험','會考專區':'회고 코너','科目：':'과목：','年級：':'학년：','學期：':'학기：','考試：':'시험：','國文':'국어','英文':'영어','數學':'수학','自然':'과학','社會':'사회','七年級':'중1','八年級':'중2','九年級':'중3','上學期':'1학기','下學期':'2학기','段考':'정기고사','會考':'회고','出題':'출제','交卷':'제출','雲端測驗':'클라우드 시험','錯題本':'오답 노트','成績紀錄':'성적 기록','進入重點整理':'핵심 정리로','進入線上測驗':'시험으로','進入會考專區':'회고 코너로','今天要做什麼？':'오늘은 무엇을 할까요?','選一個入口開始':'입구를 골라 시작','題數：':'문항 수：','時間：':'시간：','題型：':'유형：','難易度：':'난이도：','選擇題':'객관식','填充題':'빈칸','登入':'로그인'},
+en:{'首頁':'Home','使用說明':'Guide','登出':'Log out','重點整理':'Key notes','線上測驗':'Online quiz','會考專區':'Exam zone','科目：':'Subject:','年級：':'Grade:','學期：':'Term:','考試：':'Exam:','國文':'Chinese','英文':'English','數學':'Math','自然':'Science','社會':'Social','七年級':'Grade 7','八年級':'Grade 8','九年級':'Grade 9','上學期':'Fall','下學期':'Spring','段考':'Midterm','會考':'National exam','出題':'Start','交卷':'Submit','雲端測驗':'Cloud quiz','錯題本':'Mistakes','成績紀錄':'Scores','進入重點整理':'Open notes','進入線上測驗':'Open quiz','進入會考專區':'Open exam zone','今天要做什麼？':'What to do today?','選一個入口開始':'Pick a door','題數：':'Questions:','時間：':'Time:','題型：':'Type:','難易度：':'Difficulty:','選擇題':'Multiple choice','填充題':'Fill in','登入':'Log in'}};
+const H=document.documentElement;
+const applyTheme=v=>{let t=v;if(v==='system')t=matchMedia('(prefers-color-scheme: dark)').matches?'smoke':'warm';if(t==='warm')H.removeAttribute('data-ftheme');else H.setAttribute('data-ftheme',t)};
+const orig=new WeakMap();let lang='zh';
+const walk=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||(p.closest&&p.closest('#uimenu-p')))continue;const cur=n.nodeValue;let st=orig.get(n);if(!st){if(lang==='zh')continue;st={o:cur,s:cur}}else if(cur!==st.s){st.o=cur}
+const k=st.o.trim();const tr=lang==='zh'?null:(D[lang]||{})[k];const nv=tr?st.o.replace(k,tr):st.o;st.s=nv;orig.set(n,st);if(nv!==cur)n.nodeValue=nv}};
+const HM={"登出": ["ログアウト", "로그아웃", "Log out"], "登入": ["ログイン", "로그인", "Log in"], "段考、會考，手機打開就能練": ["定期テストも会考も、<br>スマホを開けばすぐ練習", "중간·기말고사도 회고도,<br>휴대폰만 열면 바로 연습", "Midterms and the national exam,<br>practice right on your phone"], "台南國中的課本重點和線上測驗，照你學校用的版本整理好。看重點、做題目、收錯題，都在同一個地方。": ["台南の中学校の教科書の要点とオンラインテストを、学校で使っている版に合わせて整理しました。要点の確認、問題演習、間違いの復習が一か所でできます。", "타이난 중학교 교과서 핵심 정리와 온라인 시험을 학교에서 쓰는 판본에 맞춰 정리했습니다. 핵심 보기, 문제 풀기, 오답 모으기를 한곳에서 할 수 있어요.", "Key points and online quizzes for Tainan junior high textbooks, organised by the edition your school uses. Review, practise and collect mistakes in one place."], "用 PIN 碼登入": ["PIN コードでログイン", "PIN 코드로 로그인", "Log in with PIN"], "先看看裡面有什麼": ["まず中身を見る", "먼저 둘러보기", "See what is inside"], "這個網站裡有什麼？": ["このサイトには何がある？", "이 사이트에는 무엇이 있나요?", "What is on this site?"], "下面是各個部分的小預覽。完整內容要用老師給的 PIN 碼登入後才能使用。": ["各コーナーの小さなプレビューです。すべての内容は、先生から渡された PIN コードでログインすると使えます。", "각 코너의 작은 미리보기입니다. 전체 내용은 선생님이 준 PIN 코드로 로그인해야 이용할 수 있어요.", "Here is a small preview of each part. Log in with the PIN your teacher gave you to use everything."], "看重點": ["要点を見る", "핵심 보기", "Review"], "重點整理": ["要点まとめ", "핵심 정리", "Key notes"], "依課本章節整理好重點，搭配圖解、公式推導和「容易錯的地方」。": ["教科書の章ごとに要点を整理し、図解や公式の導出、「間違えやすいところ」も載せています。", "교과서 단원별로 핵심을 정리하고 그림 설명, 공식 유도, \"자주 틀리는 부분\"을 함께 담았습니다.", "Key points by textbook chapter, with diagrams, formula derivations and \"easy mistakes\"."], "範例｜一元一次方程式：移項": ["例｜一次方程式：移項", "예｜일차방정식: 이항", "Example | Linear equations: moving terms"], "核心等號兩邊同時加、減、乘、除同一個數（除數不為 0），等式仍然成立。": ["<b>要点<\/b>等号の両辺に同じ数を足す・引く・掛ける・割る（0 で割るのは除く）と、等式は成り立ち続けます。", "<b>핵심<\/b>등호 양변에 같은 수를 더하고, 빼고, 곱하고, 나누어도(0으로 나누는 경우 제외) 등식은 그대로 성립합니다.", "<b>Core<\/b>Adding, subtracting, multiplying or dividing both sides by the same number (not 0) keeps the equation true."], "易錯把項移到等號另一邊，記得變號；3x − 5 = 7 移項後是 3x = 7 + 5。": ["<b>注意<\/b>項を等号の反対側に移すときは符号を変えます。3x − 5 = 7 は移項すると 3x = 7 + 5。", "<b>주의<\/b>항을 등호 반대쪽으로 옮길 때는 부호를 바꿔요. 3x − 5 = 7을 이항하면 3x = 7 + 5.", "<b>Watch out<\/b>When you move a term across the equals sign, change its sign: 3x − 5 = 7 becomes 3x = 7 + 5."], "完整單元登入後才看得到": ["完全な内容はログイン後に見られます", "전체 단원은 로그인 후에 볼 수 있어요", "Full units are available after logging in"], "做題目": ["問題を解く", "문제 풀기", "Practise"], "線上測驗": ["オンラインテスト", "온라인 시험", "Online quiz"], "選學校、科目和範圍就能出題，交卷馬上看詳解，答錯的題目自動收進錯題本。": ["学校・科目・範囲を選ぶだけで出題。提出するとすぐ解説が見られ、間違えた問題は自動で間違いノートに入ります。", "학교·과목·범위를 고르면 바로 출제됩니다. 제출하면 곧바로 해설을 볼 수 있고, 틀린 문제는 오답 노트에 자동 저장돼요.", "Pick a school, subject and range to get questions. See explanations right after submitting; wrong answers go into your mistakes notebook automatically."], "範例題，點一個選項試試看": ["例題です。選択肢を押してみてください", "예제입니다. 보기를 눌러 보세요", "Sample question: tap an option"], "解方程式 2x + 3 = 11，x 等於多少？": ["方程式 2x + 3 = 11 を解くと、x はいくつ？", "방정식 2x + 3 = 11을 풀면 x는 얼마일까요?", "Solve 2x + 3 = 11. What is x?"], "2x = 11 − 3 = 8，所以 x = 4。答案是 (A)。登入後每一題都有這樣的詳解。": ["2x = 11 − 3 = 8 なので x = 4。答えは (A)。ログイン後はどの問題にもこのような解説があります。", "2x = 11 − 3 = 8 이므로 x = 4. 정답은 (A). 로그인하면 모든 문제에 이런 해설이 있어요.", "2x = 11 − 3 = 8, so x = 4. The answer is (A). Every question has an explanation like this after you log in."], "九年級": ["中学3年", "중3", "Grade 9"], "會考專區": ["会考ゾーン", "회고 코너", "National exam zone"], "把會考要看的東西集中在一個網頁，不分課本版本。重點整理和測驗在同一頁切換，另外有歷屆會考題可以練習，交卷後看解析。": ["会考に必要なものを一つのページに集めました（教科書の版は問いません）。要点まとめとテストは同じページで切り替えられ、過去の会考問題も練習できて、提出後に解説が見られます。", "회고에 필요한 것을 한 페이지에 모았습니다(교과서 판본 구분 없음). 핵심 정리와 시험을 같은 페이지에서 전환할 수 있고, 역대 회고 문제도 풀어 볼 수 있으며 제출 후 해설을 볼 수 있어요.", "Everything for the national exam in one page, whatever your textbook edition. Switch between notes and quizzes on the same page, and practise past exam questions with explanations after submitting."], "國文": ["国語", "국어", "Chinese"], "英文": ["英語", "영어", "English"], "數學": ["数学", "수학", "Math"], "自然": ["理科", "과학", "Science"], "社會": ["社会", "사회", "Social studies"], "登入後使用": ["ログイン後に利用", "로그인 후 이용", "Use after logging in"], "第一次來": ["はじめての方へ", "처음 오셨나요", "First time here"], "使用說明": ["使い方", "사용 설명", "Guide"], "怎麼登入、怎麼選範圍、怎麼把網站放到手機主畫面，一頁看完。": ["ログイン方法、範囲の選び方、ホーム画面への追加方法を一ページで確認できます。", "로그인, 범위 선택, 홈 화면에 추가하는 방법을 한 페이지에서 확인하세요.", "How to log in, choose a range and add the site to your phone home screen, all on one page."], "看使用說明": ["使い方を見る", "사용 설명 보기", "Read the guide"], "有問題": ["困ったときは", "문의", "Questions"], "問老師團隊": ["先生チームに聞く", "선생님 팀에게 문의", "Ask the teacher team"], "內容有疑問，或還沒有 PIN 碼，加入官方 LINE，由專人一對一線上服務。": ["内容への質問や、まだ PIN コードがない場合は、公式 LINE に追加してください。担当者が 1 対 1 で対応します。", "내용에 대한 질문이 있거나 아직 PIN 코드가 없다면 공식 LINE을 추가하세요. 담당자가 1:1로 도와드립니다.", "Questions about the content, or no PIN yet? Add our official LINE for one-on-one help."], "加入官方 LINE": ["公式 LINE に追加", "공식 LINE 추가", "Add official LINE"], "要去哪裡？": ["どこへ行く？", "어디로 갈까요?", "Where to?"], "選一個入口。登入一次就好，進去不用再輸入 PIN 碼。": ["入口を選んでください。ログインは一度だけで、中に入るときに PIN コードを再入力する必要はありません。", "입구를 고르세요. 한 번만 로그인하면 들어갈 때 PIN 코드를 다시 입력하지 않아도 돼요.", "Pick a door. Log in once and you will not need to enter the PIN again."], "課本章節重點、圖解、公式推導和易錯的地方。": ["教科書の章ごとの要点、図解、公式の導出、間違えやすいところ。", "교과서 단원 핵심, 그림 설명, 공식 유도, 자주 틀리는 부분.", "Chapter key points, diagrams, formula derivations and easy mistakes."], "進入重點整理": ["要点まとめへ", "핵심 정리로 가기", "Open key notes"], "選範圍出題，交卷看詳解，錯題自動收進錯題本。": ["範囲を選んで出題、提出して解説を確認、間違いは自動で間違いノートへ。", "범위를 골라 출제하고, 제출 후 해설을 보며, 틀린 문제는 오답 노트에 자동 저장.", "Choose a range, submit to see explanations, and wrong answers go to your mistakes notebook."], "進入線上測驗": ["テストへ", "시험으로 가기", "Open quiz"], "五科會考重點整理、答題技巧和備考建議，不分課本版本。": ["5 教科の会考の要点まとめ、解答のコツ、受験準備のアドバイス（教科書の版は問いません）。", "5과목 회고 핵심 정리, 답안 요령, 준비 조언(교과서 판본 구분 없음).", "Notes for all five exam subjects, answering tips and study advice, for any textbook edition."], "進入會考專區": ["会考ゾーンへ", "회고 코너로 가기", "Open exam zone"], "會考線上測驗": ["会考オンラインテスト", "회고 온라인 시험", "National exam quiz"], "直接練歷屆會考題，交卷後看解析。": ["過去の会考問題をそのまま練習し、提出後に解説を確認。", "역대 회고 문제를 바로 풀고 제출 후 해설을 확인하세요.", "Practise past exam questions directly and see explanations after submitting."], "進入會考線上測驗": ["会考テストへ", "회고 시험으로 가기", "Open exam quiz"], "怎麼選範圍、怎麼放到手機主畫面。": ["範囲の選び方、ホーム画面への追加方法。", "범위 선택 방법, 홈 화면에 추가하는 방법.", "How to choose a range and add the site to your home screen."], "名字或學校顯示不對、內容有疑問，加入官方 LINE。": ["名前や学校の表示が違う、内容に質問がある場合は、公式 LINE に追加してください。", "이름이나 학교가 잘못 표시되거나 내용에 질문이 있으면 공식 LINE을 추가하세요.", "If your name or school is wrong, or you have questions, add our official LINE."], "用了會有什麼不一樣": ["使うとどう変わる？", "사용하면 무엇이 달라지나요?", "What changes when you use it"], "不用自己翻資料、找題目，把時間留給真正要讀的地方。": ["資料をめくったり問題を探したりせず、本当に勉強したいところに時間を使えます。", "자료를 뒤지고 문제를 찾느라 시간을 쓰지 말고, 정말 공부할 곳에 시간을 쓰세요.", "No more digging for materials or questions. Spend your time on what you really need to study."], "不用自己找版本": ["版を自分で探さなくていい", "판본을 직접 찾지 않아도 돼요", "No need to find your edition"], "登入後直接帶出你學校使用的課本版本、科目和年級。": ["ログインすると、学校で使っている教科書の版、科目、学年が自動で表示されます。", "로그인하면 학교에서 쓰는 교과서 판본, 과목, 학년이 바로 나타납니다.", "After logging in, your school's textbook edition, subject and grade appear automatically."], "看得懂": ["わかりやすい", "이해하기 쉬워요", "Easy to understand"], "重點搭配時間軸、流程圖、概念圖和公式推導，容易寫錯的地方特別標出來，手機上也好讀。": ["要点を年表、フローチャート、概念図、公式の導出と組み合わせ、間違えやすいところは目立たせています。スマホでも読みやすいです。", "핵심을 연표, 순서도, 개념도, 공식 유도와 함께 보여 주고 틀리기 쉬운 부분은 따로 표시했어요. 휴대폰에서도 읽기 편합니다.", "Key points come with timelines, flowcharts, concept maps and formula derivations, with easy mistakes highlighted, and they read well on a phone."], "練得到": ["しっかり練習できる", "연습할 수 있어요", "Real practice"], "依段考範圍選單元出題，交卷馬上看到每一題的解說，知道為什麼對、為什麼錯。": ["定期テストの範囲に合わせて単元を選んで出題。提出するとすぐに各問題の解説が見られ、なぜ合っていて、なぜ間違いなのかがわかります。", "시험 범위에 맞춰 단원을 골라 출제하고, 제출하면 바로 각 문제의 해설을 보며 왜 맞고 왜 틀렸는지 알 수 있어요.", "Choose units by exam range and see an explanation for every question right after submitting, so you know why it is right or wrong."], "錯過不再錯": ["同じ間違いはもうしない", "틀린 문제는 다시 틀리지 않게", "Learn from mistakes"], "錯題自動進錯題本，可以反覆重練。成績紀錄讓你看得到自己的進步。": ["間違えた問題は自動で間違いノートに入り、何度でもやり直せます。成績記録で自分の進歩も確認できます。", "틀린 문제는 오답 노트에 자동 저장되어 반복해서 다시 풀 수 있고, 성적 기록으로 자신의 발전을 볼 수 있어요.", "Wrong answers go into your mistakes notebook so you can redo them. Score records show your progress."], "會考也顧得到": ["会考にも対応", "회고도 챙겨요", "Covers the national exam too"], "會考專區把五科會考內容集中在一處，不分版本。九年級想總複習，從這裡開始就好。": ["会考ゾーンは 5 教科の会考の内容を一か所に集めています（版は問いません）。中学 3 年生の総復習はここから始めましょう。", "회고 코너는 5과목 회고 내용을 한곳에 모았습니다(판본 구분 없음). 중3 총복습은 여기서 시작하세요.", "The exam zone gathers all five subjects in one place, whatever your edition. Grade 9 students can start here for a full review."], "段考前一週，可以這樣用": ["定期テストの一週間前の使い方", "시험 일주일 전, 이렇게 써 보세요", "The week before your exam"], "順序照著走，每一步都在這個網站裡完成。": ["順番どおりに進めれば、すべてこのサイトの中でできます。", "순서대로 따라 하면 모든 단계를 이 사이트 안에서 할 수 있어요.", "Follow the steps in order; everything happens on this site."], "先看重點在重點整理看完這次的範圍，看不懂的地方點開圖解。": ["<b>まず要点を見る<\/b>要点まとめで今回の範囲を読み、わからないところは図解を開きます。", "<b>먼저 핵심 보기<\/b>핵심 정리에서 이번 범위를 읽고, 이해가 안 되는 곳은 그림 설명을 열어 보세요.", "<b>Read the key notes<\/b>Read this exam's range in the key notes and open the diagrams for anything unclear."], "再做題目到線上測驗選同樣的範圍，先做一回，看看哪裡不熟。": ["<b>次に問題を解く<\/b>オンラインテストで同じ範囲を選び、まず一回やって、苦手なところを確認します。", "<b>그다음 문제 풀기<\/b>온라인 시험에서 같은 범위를 고르고 한 번 풀어 보며 어디가 약한지 확인하세요.", "<b>Then practise<\/b>Pick the same range in the online quiz, do one round and see where you are weak."], "重練錯題打開錯題本，把答錯的題目再做一次，直到答對。": ["<b>間違いをやり直す<\/b>間違いノートを開き、間違えた問題を正解するまでもう一度解きます。", "<b>오답 다시 풀기<\/b>오답 노트를 열고 틀린 문제를 맞힐 때까지 다시 풀어 보세요.", "<b>Redo mistakes<\/b>Open the mistakes notebook and redo wrong questions until you get them right."], "考前掃一遍用考前複習清單和易錯整理，把容易錯的地方最後看一遍。": ["<b>直前にもう一度<\/b>直前の復習リストと間違えやすい点のまとめで、ミスしやすいところを最後に確認します。", "<b>시험 직전 훑어보기<\/b>시험 전 복습 목록과 자주 틀리는 부분 정리로 틀리기 쉬운 곳을 마지막으로 확인하세요.", "<b>Final check<\/b>Use the pre-exam checklist and the easy-mistake summary to review the tricky parts one last time."], "點開看。": ["タップして見る。", "눌러서 보세요.", "Tap to open."], "怎麼登入？": ["ログインするには？", "어떻게 로그인하나요?", "How do I log in?"], "老師會給每位同學一組 7 碼的 PIN 碼（英文加數字）。在這個首頁按右上角的「登入」，輸入 PIN 碼，登入成功會顯示你的名字和學校。": ["先生が一人ひとりに 7 桁の <mark>PIN コード<\/mark>（英字と数字）を渡します。このホームの右上にある「ログイン」を押して PIN コードを入力すると、成功すると名前と学校が表示されます。", "선생님이 학생마다 7자리 <mark>PIN 코드<\/mark>(영문+숫자)를 줍니다. 이 홈 화면 오른쪽 위의 \"로그인\"을 누르고 PIN 코드를 입력하면, 성공 시 이름과 학교가 표시됩니다.", "Your teacher gives each student a 7-character <mark>PIN<\/mark> (letters and numbers). Tap \"Log in\" at the top right of this page and enter it; your name and school will appear once you are in."], "登入後，從首頁點進重點整理、線上測驗或會考專區，就不用再輸入一次。如果沒有登入就直接打開各個網站，畫面會請你先回首頁登入。PIN 碼只存在你這支手機的瀏覽器裡，每人一組，請不要借給別人。": ["ログイン後は、ホームから要点まとめ・オンラインテスト・会考ゾーンに入れば、もう一度入力する必要はありません。ログインせずに各サイトを直接開くと、先にホームでログインするよう案内されます。PIN コードはこのスマホのブラウザにだけ保存され、一人一つです。他の人に貸さないでください。", "로그인한 뒤 홈에서 핵심 정리, 온라인 시험, 회고 코너로 들어가면 다시 입력하지 않아도 됩니다. 로그인하지 않고 각 사이트를 바로 열면 먼저 홈에서 로그인하라는 안내가 나옵니다. PIN 코드는 이 휴대폰의 브라우저에만 저장되며 한 사람에 하나입니다. 다른 사람에게 빌려주지 마세요.", "Once logged in, go from this page to the key notes, online quiz or exam zone without entering the PIN again. If you open those sites directly without logging in, you will be asked to log in here first. The PIN is stored only in this phone's browser and is personal, so please do not lend it out."], "怎麼選範圍、開始練習？": ["範囲を選んで練習を始めるには？", "범위를 고르고 연습을 시작하려면?", "How do I choose a range and start?"], "登入後會自動帶出你的學校，重點整理與線上測驗都是依序選擇：科目 → 年級 → 學期。": ["ログインすると学校が自動で表示されます。要点まとめもオンラインテストも、科目 → 学年 → 学期の順に選びます。", "로그인하면 학교가 자동으로 나타나고, 핵심 정리와 온라인 시험 모두 과목 → 학년 → 학기 순서로 고릅니다.", "After logging in your school appears automatically. In both key notes and quiz you choose in order: subject → grade → term."], "社會、自然選好後，還要再選細分科目，例如歷史、地理、公民。": ["社会・理科を選んだあとは、歴史・地理・公民などの細かい科目も選びます。", "사회·과학을 고른 뒤에는 역사, 지리, 공민 같은 세부 과목도 골라야 해요.", "After choosing Social studies or Science, also choose a sub-subject such as history, geography or civics."], "重點整理：點開單元就能看課本重點、易錯觀念和圖解。": ["要点まとめ：単元を開くと、教科書の要点、間違えやすい考え方、図解が見られます。", "핵심 정리: 단원을 열면 교과서 핵심, 틀리기 쉬운 개념, 그림 설명을 볼 수 있어요.", "Key notes: open a unit to see textbook key points, common misconceptions and diagrams."], "線上測驗：勾選範圍後按開始作答，交卷看分數和詳解。答錯的題目會自動收進錯題本。": ["オンラインテスト：範囲を選んで開始を押し、提出すると点数と解説が見られます。間違えた問題は自動で間違いノートに入ります。", "온라인 시험: 범위를 체크하고 시작을 누른 뒤 제출하면 점수와 해설을 볼 수 있어요. 틀린 문제는 오답 노트에 자동 저장됩니다.", "Online quiz: tick a range and start; submit to see your score and explanations. Wrong answers are saved to the mistakes notebook automatically."], "會考專區怎麼用？": ["会考ゾーンの使い方は？", "회고 코너는 어떻게 쓰나요?", "How do I use the exam zone?"], "進入會考專區會先看到重點整理（會考總覽、答題技巧、準備建議等），上方可以切換科目，順序是國文、英文、數學、自然、社會。按右上角的「線上測驗」就能練歷屆會考題；測驗頁上方的「重點整理」可以再切回來。": ["会考ゾーンに入るとまず要点まとめ（会考の概要、解答のコツ、準備のアドバイスなど）が表示され、上のタブで科目（国語・英語・数学・理科・社会）を切り替えられます。右上の「オンラインテスト」で過去の会考問題を練習でき、テスト画面上部の「要点まとめ」で戻れます。", "회고 코너에 들어가면 먼저 핵심 정리(회고 개요, 답안 요령, 준비 조언 등)가 나오고, 위쪽에서 국어·영어·수학·과학·사회 순으로 과목을 바꿀 수 있어요. 오른쪽 위의 \"온라인 시험\"을 누르면 역대 회고 문제를 풀 수 있고, 시험 화면 위의 \"핵심 정리\"로 다시 돌아올 수 있어요.", "The exam zone opens on the key notes (exam overview, answering tips, study advice). Switch subjects at the top: Chinese, English, Math, Science, Social studies. Tap \"Online quiz\" at the top right to practise past exam questions, and \"Key notes\" at the top of the quiz to switch back."], "內容不分課本版本，九年級的同學都能直接使用。五科都有歷屆會考題；重點整理目前有國文、英文、自然、社會，數學先有會考總覽和歷屆命題率，其餘還在整理。": ["内容は教科書の版を問わず、中学 3 年生なら誰でも使えます。5 教科すべてに過去の会考問題があります。要点まとめは現在、国語・英語・理科・社会があり、数学は会考の概要と過去の出題率のみで、残りは整理中です。", "내용은 교과서 판본과 무관하며 중3 학생이라면 누구나 바로 쓸 수 있어요. 5과목 모두 역대 회고 문제가 있고, 핵심 정리는 현재 국어·영어·과학·사회가 있으며 수학은 회고 개요와 역대 출제율만 있고 나머지는 정리 중입니다.", "Content is independent of textbook edition, so any Grade 9 student can use it. All five subjects have past exam questions. Key notes currently cover Chinese, English, Science and Social studies; Math has the exam overview and past question rates, with the rest still being prepared."], "怎麼放到手機主畫面？": ["スマホのホーム画面に追加するには？", "휴대폰 홈 화면에 추가하려면?", "How do I add it to my home screen?"], "iPhone：用 Safari 開啟這個首頁，點下方的分享按鈕（方框加向上箭頭），往下滑找到「加入主畫面」。": ["<b>iPhone：<\/b>Safari でこのホームを開き、下の共有ボタン（四角に上向き矢印）を押して、下にスクロールして「ホーム画面に追加」を選びます。", "<b>iPhone:<\/b> Safari로 이 홈을 열고 아래의 공유 버튼(네모에 위쪽 화살표)을 눌러 아래로 내려 \"홈 화면에 추가\"를 찾으세요.", "<b>iPhone:<\/b> Open this page in Safari, tap the Share button (a square with an up arrow) and scroll down to \"Add to Home Screen\"."], "Android：用 Chrome 開啟這個首頁，點右上角「⋮」，選「加到主畫面」。": ["<b>Android：<\/b>Chrome でこのホームを開き、右上の「⋮」を押して「ホーム画面に追加」を選びます。", "<b>Android:<\/b> Chrome으로 이 홈을 열고 오른쪽 위의 \"⋮\"를 눌러 \"홈 화면에 추가\"를 선택하세요.", "<b>Android:<\/b> Open this page in Chrome, tap \"⋮\" at the top right and choose \"Add to Home screen\"."], "之後點主畫面的圖示，就能直接回到這個首頁。": ["その後はホーム画面のアイコンを押すだけで、このホームに戻れます。", "그다음에는 홈 화면의 아이콘을 누르면 바로 이 홈으로 돌아올 수 있어요.", "After that, tap the icon on your home screen to come straight back here."], "登入不了，或名字、學校顯示不對？": ["ログインできない、または名前・学校の表示が違う？", "로그인이 안 되거나 이름·학교가 잘못 표시되나요?", "Cannot log in, or name or school is wrong?"], "請先確認 PIN 碼是 7 碼，英文字母大小寫都可以。連續輸入錯誤太多次，需要等一下才能再試。": ["まず PIN コードが 7 桁であることを確認してください（英字の大文字・小文字どちらでも可）。続けて何度も間違えると、しばらく待たないと再試行できません。", "먼저 PIN 코드가 7자리인지 확인하세요(영문 대소문자 모두 가능). 연속으로 너무 많이 틀리면 잠시 기다려야 다시 시도할 수 있어요.", "First check that the PIN has 7 characters (upper or lower case letters both work). After too many wrong tries you need to wait a little before trying again."], "如果登入後顯示的不是自己的名字，或不是自己就讀的學校，請加入官方 LINE，或直接跟老師反應。": ["ログイン後に表示される名前や学校が自分のものでない場合は、公式 LINE に追加するか、先生に直接伝えてください。", "로그인 후 표시된 이름이나 학교가 본인 것이 아니면 공식 LINE을 추가하거나 선생님께 직접 알려 주세요.", "If the name or school shown after logging in is not yours, add our official LINE or tell your teacher."], "內容有疑問或使用上有問題，歡迎加入官方 LINE，由專人一對一線上服務。如果 PIN 碼有問題，請加入官方 LINE，或直接跟老師反應。": ["内容への質問や使い方の問題は、公式 LINE に追加してください。担当者が 1 対 1 で対応します。PIN コードに問題がある場合も、公式 LINE に追加するか、先生に直接伝えてください。", "내용 질문이나 사용상 문제는 공식 LINE을 추가해 주세요. 담당자가 1:1로 도와드립니다. PIN 코드에 문제가 있으면 공식 LINE을 추가하거나 선생님께 직접 알려 주세요.", "For questions about the content or problems using the site, add our official LINE for one-on-one help. For PIN problems, add the LINE or tell your teacher."], "輸入老師給你的 PIN 碼（7 碼，英文加數字）。登入後，從這個首頁進各個網站不用再輸入。": ["先生から渡された PIN コード（7 桁、英字と数字）を入力してください。ログイン後は、このホームから各サイトに入るときに再入力は不要です。", "선생님이 준 PIN 코드(7자리, 영문+숫자)를 입력하세요. 로그인하면 이 홈에서 각 사이트로 들어갈 때 다시 입력하지 않아도 돼요.", "Enter the PIN your teacher gave you (7 characters, letters and numbers). After logging in you will not need to enter it again from this page."], "PIN 碼": ["PIN コード", "PIN 코드", "PIN"], "顯示": ["表示", "표시", "Show"], "取消": ["キャンセル", "취소", "Cancel"], "PIN 碼只存在這支手機的瀏覽器，不會外傳。": ["PIN コードはこのスマホのブラウザにだけ保存され、外部には送られません。", "PIN 코드는 이 휴대폰의 브라우저에만 저장되며 외부로 보내지 않아요.", "The PIN is stored only in this phone's browser and is never sent elsewhere."]};
+const HSEL='h1,h2,h3,p,li,summary,label,button,a.btn,.tag,.pvh,.pvk,.pvm,.pvf,.why b';
+const hst=new WeakMap();
+const homeRun=()=>{const li={ja:0,ko:1,en:2}[lang];document.querySelectorAll(HSEL).forEach(el=>{if(el.closest('#uimenu-p')||el.id==='uimenu-b')return;let st=hst.get(el);if(!st){const ic=el.querySelector(':scope > .ic');if(ic){const tn=[...el.childNodes].filter(n=>n.nodeType===3).pop();if(!tn)return;st={node:tn,orig:tn.nodeValue,key:tn.nodeValue.trim()}}else{if(!/[㐀-鿿]/.test(el.textContent))return;st={orig:el.innerHTML,key:el.textContent.replace(/\s+/g,' ').trim()}}hst.set(el,st)}
+const tr=li===undefined?null:(HM[st.key]||[])[li];if(st.node){const nv=tr?tr:st.orig;if(st.node.nodeValue!==nv)st.node.nodeValue=nv}else{const nv=tr?tr:st.orig;if(el.innerHTML!==nv)el.innerHTML=nv}})};
+let busy=false;const run=()=>{if(busy)return;busy=true;try{if(document.getElementById('hub'))homeRun();else walk(document.body)}finally{setTimeout(()=>busy=false,0)}};
+const applyLang=l=>{lang=l;H.setAttribute('lang',l==='zh'?'zh-Hant':l);run()};
+new MutationObserver(()=>{if(lang!=='zh')setTimeout(run,60)}).observe(document.body,{childList:true,subtree:true,characterData:true});
+const NS='http://www.w3.org/2000/svg';
+const svg=(d,cls)=>{const e=document.createElementNS(NS,'svg');e.setAttribute('viewBox','0 0 24 24');if(cls)e.setAttribute('class',cls);e.innerHTML=d;return e};
+const I={tr:'<path d="M4 5h8M8 3v2M5.5 5c.6 3.2 2.6 5.8 5.5 7.5M11 5c-.7 3.4-3.4 6.2-7 8"/><path d="M12.5 21l4-9 4 9M14 18h5"/>',pal:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/>',mon:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'};
+const SW={warm:['#FEFBF5','#352F2B','#B99A62'],smoke:['#1F1B18','#F1E9DC','#B99A62'],fog:['#12161C','#ECE8DF','#8F9DB3'],system:['#FEFBF5','#352F2B','#B99A62']};
+const IC={warm:'sun',smoke:'moon',fog:'moon',system:'mon'};
+const b=document.createElement('button');b.id='uimenu-b';b.type='button';b.setAttribute('aria-label','外觀');b.appendChild(svg(I.sun));
+const p=document.createElement('div');p.id='uimenu-p';p.hidden=true;
+const th=LS('fc_theme')||'warm',lg=LS('fc_lang')||'zh';
+const h1=document.createElement('h4');h1.textContent='APPEARANCE　外觀';p.appendChild(h1);
+const L=document.createElement('div');L.className='l';p.appendChild(L);
+const order=[['system','跟著系統'],['warm','莫蘭迪暖紙版'],['smoke','煙燻夜讀版'],['fog','深霧夜色版']];
+order.forEach(([v,t])=>{const r=document.createElement('button');r.type='button';r.className='row'+(v===th?' sel':'');r.dataset.v=v;
+ const sw=document.createElement('span');sw.className='sw';SW[v].forEach(c=>{const i=document.createElement('i');i.style.background=c;sw.appendChild(i)});
+ const tx=document.createElement('span');tx.className='t';tx.textContent=t;
+ r.appendChild(sw);r.appendChild(svg(I[IC[v]],'ico'));r.appendChild(tx);r.appendChild(svg(I.ok,'ck'));
+ r.onclick=()=>{L.querySelectorAll('.row').forEach(y=>y.classList.toggle('sel',y===r));LS('fc_theme',v);applyTheme(v);setBIcon()};L.appendChild(r)});
+const mkLang=()=>{const w=document.createElement('div');w.className='lw';const h=document.createElement('h4');h.textContent='LANGUAGE　語言';w.appendChild(h);const G=document.createElement('div');G.className='g';w.appendChild(G);const cur=LS('fc_lang')||'zh';
+LG.forEach(([v,t])=>{const r=document.createElement('button');r.type='button';r.className='pill'+(v===cur?' sel':'');r.textContent=t;r.onclick=ev=>{ev.stopPropagation();G.querySelectorAll('.pill').forEach(y=>y.classList.toggle('sel',y===r));LS('fc_lang',v);applyLang(v)};G.appendChild(r)});return w};
+const setBIcon=()=>{const v=LS('fc_theme')||'warm';b.textContent='';b.appendChild(svg(v==='system'?I.pal:v==='warm'?I.sun:I.moon))};setBIcon();
+const posP=btn=>{const R=btn.getBoundingClientRect();p.classList.remove('lf');p.style.bottom='auto';p.style.left='auto';p.style.top=Math.min(R.bottom+8,innerHeight-120)+'px';p.style.right=Math.max(14,Math.min(innerWidth-R.right,innerWidth-14-Math.min(320,innerWidth-28)))+'px'};
+window.__posP=posP;
+b.onclick=ev=>{ev.stopPropagation();closeNav&&closeNav();if(p.hidden){posP(b);p.hidden=false}else p.hidden=true};document.addEventListener('click',e=>{if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))p.hidden=true});
+document.body.appendChild(p);document.body.appendChild(b);
+
+// ===== 頂列選項收成「···」，點開再選 =====
+const NI={home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM4 19a2 2 0 0 1 2-2h13"/>',pen:'<path d="M4 20l1-4L16 5l3 3L8 19l-4 1zM14 7l3 3"/>',doc:'<path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/>',goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',out:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>',pal:I.tr};
+const ico=t=>/首頁|ホーム|홈|Home/.test(t)?'home':/使用說明|使い方|사용|Guide/.test(t)?'book':/線上測驗|テスト|시험|quiz|Quiz/.test(t)?'pen':/重點|要点|핵심|notes|Key/.test(t)?'doc':/會考|考|회고|exam|Exam/.test(t)?'goal':/登出|ログアウト|로그아웃|Log out/.test(t)?'out':'doc';
+const lab=e=>e.textContent.replace(/^[^\p{L}\p{N}]+/u,'').trim();
+const APP={zh:'外觀與語言',ja:'外観と言語',ko:'화면 및 언어',en:'Appearance & language'};
+const LOT={zh:'登出',ja:'ログアウト',ko:'로그아웃',en:'Log out'};
+const doLogout=()=>{try{const t=localStorage.getItem('fc_st');if(t&&/^[0-9a-f]{48}$/.test(t)){fetch('https://gutffyfphtaqauzzyxyo.supabase.co/rest/v1/rpc/student_logout',{method:'POST',keepalive:true,headers:{'apikey':'sb_publishable_h_1ZqwR68cVCz-x6tlKpPw_T-zyEzMN','Content-Type':'application/json'},body:JSON.stringify({p_token:t})}).catch(()=>{})}}catch(e){}
+ try{['fc_st','fc_home_pin','fc_cred','fc_home_la'].forEach(k=>localStorage.removeItem(k))}catch(e){}try{sessionStorage.removeItem('fc_go')}catch(e){}
+ const a=document.getElementById('homelink')||document.getElementById('hkhome');let u=a&&a.getAttribute('href');if(!u||u==='#')u='../index.html';u=u.replace(/index\.html/,'home.html');location.href=u};
+let NP=null;
+const closeNav=()=>{if(NP)NP.hidden=true};
+const openNav=(btn,getItems)=>{if(!NP){NP=document.createElement('div');NP.id='nm-p';NP.hidden=true;document.body.appendChild(NP)}
+ NP.innerHTML='';NP.appendChild(mkLang());NP.appendChild(document.createElement('hr'));getItems().forEach(e=>{const t=lab(e);if(!t||ico(t)==='home'||/^(登出|ログアウト|로그아웃|Log out)$/.test(t))return;const r=document.createElement('button');r.type='button';r.appendChild(svg(NI[ico(t)]));const s=document.createElement('span');s.textContent=t;r.appendChild(s);r.onclick=()=>{closeNav();if(ico(t)==='home')doLogout();else e.click()};NP.appendChild(r)});
+ if(false){const tb=document.createElement('button');tb.type='button';tb.appendChild(svg(NI.user));const ts=document.createElement('span');ts.textContent='老師端登入';tb.appendChild(ts);tb.onclick=()=>{closeNav();location.href='teacher.html'};NP.appendChild(tb)}
+ const lo2=document.createElement('button');lo2.type='button';lo2.appendChild(svg(NI.out));const ls=document.createElement('span');ls.textContent=LOT[lang]||LOT.zh;lo2.appendChild(ls);lo2.onclick=()=>{closeNav();doLogout()};
+ const inH=btn.dataset.nolo&&document.body.classList.contains('in');
+ if(inH){const w=document.getElementById('who'),sm=w&&w.querySelector('small'),wt=w?((w.firstChild?w.firstChild.textContent:'').trim()+(sm?'・'+sm.textContent.trim():'')).trim():'';if(wt){const d=document.createElement('div');d.className='nm-who';d.textContent=wt;NP.insertBefore(d,NP.firstChild)}}
+ if(!btn.dataset.nolo||inH){NP.appendChild(document.createElement('hr'));NP.appendChild(lo2)}else{const l=NP.querySelector('hr:last-of-type');if(l&&l===NP.lastChild)l.remove()}
+ NP.hidden=false;const R=btn.getBoundingClientRect();NP.style.top=(R.bottom+8)+'px';NP.style.right=Math.max(14,innerWidth-R.right)+'px';NP.style.left='auto'};
+const mkBtn=getItems=>{const b2=document.createElement('button');b2.type='button';b2.className='nmb';b2.setAttribute('aria-label','選單');b2.innerHTML='<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';b2.onclick=ev=>{ev.stopPropagation();if(NP&&!NP.hidden)closeNav();else openNav(b2,getItems)};return b2};
+const applyNav=()=>{
+ document.querySelectorAll('.hkhd:not([data-nm])').forEach(c=>{c.dataset.nm='1';const it=()=>[...c.querySelectorAll('a.hkx,button.hkx')];it().forEach(e=>e.classList.add('navhid'));c.appendChild(mkBtn(it))});
+ document.querySelectorAll('.hmeta:not([data-nm])').forEach(m=>{m.dataset.nm='1';const hr=(m.parentElement&&m.parentElement.querySelector('.hr'))||document.querySelector('.hr');const lo=m.querySelector('button');
+  const it=()=>[...(hr?hr.querySelectorAll('a,button'):[]),...(lo?[lo]:[])];if(hr)hr.classList.add('navhid');if(lo)lo.classList.add('navhid');m.appendChild(mkBtn(it))})};
+const placeB=()=>{const me=document.querySelector('header.top .me');if(me&&!me.querySelector('.nmb')){const m=mkBtn(()=>[]);m.dataset.nolo='1';me.appendChild(m)}const d=document.querySelector('.hkhd .nmb')||document.querySelector('.hmeta .nmb')||(me&&me.querySelector('.nmb'));if(d&&d.parentNode&&d.nextSibling!==b){b.classList.add('inl');d.parentNode.insertBefore(b,d.nextSibling)}};
+const applyNav2=()=>{applyNav();placeB();document.querySelectorAll('.hkhd a.hkx,.hkhd button.hkx').forEach(e=>e.classList.add('navhid'))};applyNav2();let nt=0;new MutationObserver(()=>{clearTimeout(nt);nt=setTimeout(applyNav2,80)}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{if(NP&&!NP.hidden&&!NP.contains(e.target))closeNav()});
+// 只要回首頁就一定登出（成績、錯題等紀錄不動）
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#homelink,#hkhome');if(a){e.preventDefault();e.stopPropagation();doLogout()}},true);
+applyTheme(th);if(lg!=='zh')applyLang(lg);
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if((LS('fc_theme')||'warm')==='system')applyTheme('system')})}catch(e){}
+
+// 從首頁「會考線上測驗」進來：自動切到線上測驗
+try{if(/會考/.test(document.title)&&sessionStorage.getItem('fc_go')==='quiz'){let n=0;const iv=setInterval(()=>{n++;const t=[...document.querySelectorAll('button,a,[role=button]')].find(e=>/^\S{0,3}\s*線上測驗$/.test(e.textContent.trim())&&e.offsetParent);if(t){clearInterval(iv);try{sessionStorage.removeItem('fc_go')}catch(e){}t.click()}else if(n>60){clearInterval(iv);try{sessionStorage.removeItem('fc_go')}catch(e){}}},500)}}catch(e){}
+}catch(e){}})();
+
+;(()=>{if(document.getElementById('totop')||document.querySelector('script[type="text/x-fc"]')||!/home\.html|\/$|index\.html/.test(location.pathname)||/\/hz\//.test(location.pathname))return;const t=document.createElement('button');t.id='totop';t.type='button';t.setAttribute('aria-label','回到最上方');t.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6"/></svg>';t.hidden=true;t.onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});document.querySelectorAll('#app,.wrap,main').forEach(e=>{try{e.scrollTo&&e.scrollTo({top:0,behavior:'smooth'})}catch(x){}})};document.body.appendChild(t);const f=()=>{t.hidden=!(scrollY>360)};addEventListener('scroll',f,{passive:true});f()})();
+
 </script>
 </body></html>
