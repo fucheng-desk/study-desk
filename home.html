@@ -28,7 +28,7 @@ html[data-ftheme="fog"] .hkhd .nmb,html[data-ftheme="fog"] .hkhd #uimenu-b{backg
 html[data-ftheme="fog"] .hksb button{border-color:rgba(42,37,34,.4)!important}
 html[data-ftheme="fog"] .hksb button.on{background:#2A2522!important;color:#F1E9DC!important;border-color:#2A2522!important}
 html[data-ftheme="fog"] .vt{color:#CDB27E!important}
-</style></head><body>
+</style><style id="fcpshow">html body .pshow:hover,html body .pshow:focus-visible{box-shadow:none!important;background:none!important;transform:translateY(-50%)!important;text-decoration:underline}</style></head><body>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0c182d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="府城讀書桌"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>府城讀書桌</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
@@ -860,7 +860,7 @@ const APP={zh:'外觀與語言',ja:'外観と言語',ko:'화면 및 언어',en:'
 const LOT={zh:'登出',ja:'ログアウト',ko:'로그아웃',en:'Log out'};
 const doLogout=()=>{try{const t=localStorage.getItem('fc_st');if(t&&/^[0-9a-f]{48}$/.test(t)){fetch('https://gutffyfphtaqauzzyxyo.supabase.co/rest/v1/rpc/student_logout',{method:'POST',keepalive:true,headers:{'apikey':'sb_publishable_h_1ZqwR68cVCz-x6tlKpPw_T-zyEzMN','Content-Type':'application/json'},body:JSON.stringify({p_token:t})}).catch(()=>{})}}catch(e){}
  try{['fc_st','fc_home_pin','fc_cred','fc_home_la'].forEach(k=>localStorage.removeItem(k))}catch(e){}try{sessionStorage.removeItem('fc_go')}catch(e){}
- const a=document.getElementById('homelink')||document.getElementById('hkhome');let u=a&&a.getAttribute('href');if(!u||u==='#')u='../index.html';u=u.replace(/index\.html/,'home.html');location.href=u};
+ const a=document.getElementById('homelink')||document.getElementById('hkhome');let u=a&&a.getAttribute('href');u=location.pathname.indexOf('/hz/')>=0?'../home.html':'home.html';location.href=u};
 let NP=null;
 const closeNav=()=>{if(NP)NP.hidden=true};
 const openNav=(btn,getItems)=>{if(!NP){NP=document.createElement('div');NP.id='nm-p';NP.hidden=true;document.body.appendChild(NP)}

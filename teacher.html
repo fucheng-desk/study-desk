@@ -1,7 +1,14 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>府城讀書桌 老師端</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
 :root{--bg:#F6F1E8;--card:#FEFBF5;--ink:#352F2B;--sub:#7A6E64;--line:#E5DBCF;--gold:#CDB27E;--esp:#3B2F28;--bad:#B5524A;--ok:#5C8A5E}
-@media(prefers-color-scheme:dark){:root{--bg:#1F1B18;--card:#2A2420;--ink:#F1E9DC;--sub:#B7AA9A;--line:#3B332D;--esp:#E9DFCF}}
+html[data-th="smoke"]{--bg:#1F1B18;--card:#2A2420;--ink:#F1E9DC;--sub:#B7AA9A;--line:#3B332D;--esp:#E9DFCF;--bad:#E58B82;--ok:#8FBF91;color-scheme:dark}
+html[data-th="fog"]{--bg:#12161C;--card:#1F242D;--ink:#ECE8DF;--sub:#A8B0BC;--line:#333B47;--esp:#DDE2EA;--bad:#E58B82;--ok:#8FBF91;color-scheme:dark}
+.thb{flex:none;padding:6px 12px;font-size:13px}
+@media(max-width:560px){header #who{order:5;flex:1 0 100%;margin:-4px 0 0 2px;font-size:12px}header .brand{flex:1 1 0}}
+#thp{position:fixed;z-index:60;top:calc(58px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));width:min(260px,calc(100vw - 28px));padding:10px;border-radius:20px;background:var(--card);border:1.5px solid var(--gold);box-shadow:0 18px 40px -16px rgba(0,0,0,.45)}
+#thp[hidden]{display:none}#thp h4{margin:2px 6px 8px;font-size:12px;letter-spacing:.14em;color:var(--sub)}
+#thp button{display:flex;align-items:center;gap:10px;width:100%;margin:2px 0;padding:10px 12px;border-radius:14px;border:1px solid transparent;background:transparent;text-align:left}
+#thp button.sel{border-color:var(--gold);background:rgba(205,178,126,.18)}#thp .sw{flex:none;display:flex;width:34px;height:26px;border-radius:8px;overflow:hidden;border:1px solid rgba(120,100,70,.35)}#thp .sw i{flex:1}
 *{box-sizing:border-box}a{color:var(--esp)}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Noto Sans TC",system-ui,sans-serif;padding:0 max(14px,env(safe-area-inset-right)) 40px max(14px,env(safe-area-inset-left))}
 .wrap{max-width:980px;margin:0 auto}header{display:flex;align-items:center;gap:10px;padding:16px 0;flex-wrap:wrap}header h1{font-size:19px;margin:0;flex:1}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 10px 24px -20px rgba(80,60,40,.5)}
@@ -30,13 +37,26 @@ header .brand small{display:block;font:500 .78rem/1.2 "Noto Sans TC",sans-serif;
 .sm{padding:4px 12px;font-size:13px}.pill.bad{background:rgba(181,82,74,.18);color:var(--bad)}h3{margin:0 0 8px;font-size:17px}
 .slist{display:flex;flex-direction:column;gap:8px}.sitem{border:1px solid var(--line);border-radius:16px;padding:10px 14px}.sitem.off{opacity:.7}.shead{display:flex;align-items:center;justify-content:space-between;gap:8px}.sact{margin:8px 0 2px}.selw{display:flex;align-items:center;gap:10px;min-width:0;cursor:pointer}.selw input{flex:none;width:20px;height:20px;margin:0}.bbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0 10px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.bbar>.sact{flex:1 1 100%;margin:2px 0 0}.bbar button:disabled{opacity:.45}.bbar button.dng{color:#8a2f28;border-color:#d9a8a3}.chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin:4px 0 6px}.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;background:var(--card);cursor:pointer}
 .sact{flex-wrap:nowrap;gap:6px}.sact button{flex:1 1 0;min-width:0;padding:7px 2px;font-size:13px;white-space:nowrap}.hr2{display:flex;align-items:center;gap:8px;flex:none}button.dl{border:0;background:none;color:var(--bad);padding:2px 4px;font-size:13px;text-decoration:underline}
-</style></head><body><div class="wrap"><header><a class="brand" href="home.html"><svg viewBox="0 0 64 60" aria-hidden="true"><g stroke="#3B2F28" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="28" width="32" height="15" fill="#FEFBF5"/><path d="M26 43V36a6 6 0 0 1 12 0v7z" fill="#6E8FA8"/><path d="M5 30Q18 28 22 19H42Q46 28 59 30Z" fill="#B85C3F"/><rect x="25" y="11" width="14" height="8" fill="#B85C3F"/><circle cx="32" cy="7" r="3.2" fill="#E8C766"/><path d="M4 45Q18 40 32 46Q46 40 60 45V54Q46 49 32 55Q18 49 4 54Z" fill="#CDB27E"/></g></svg><span><b>府城讀書桌</b><small id="plat">老師端</small></span></a><span id="who" class="sub"></span><button id="out" hidden>登出</button></header><div id="app"></div></div>
+</style></head><body><div class="wrap"><header><a class="brand" href="home.html"><svg viewBox="0 0 64 60" aria-hidden="true"><g stroke="#3B2F28" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="28" width="32" height="15" fill="#FEFBF5"/><path d="M26 43V36a6 6 0 0 1 12 0v7z" fill="#6E8FA8"/><path d="M5 30Q18 28 22 19H42Q46 28 59 30Z" fill="#B85C3F"/><rect x="25" y="11" width="14" height="8" fill="#B85C3F"/><circle cx="32" cy="7" r="3.2" fill="#E8C766"/><path d="M4 45Q18 40 32 46Q46 40 60 45V54Q46 49 32 55Q18 49 4 54Z" fill="#CDB27E"/></g></svg><span><b>府城讀書桌</b><small id="plat">老師端</small></span></a><span id="who" class="sub"></span><button id="out" hidden>登出</button><button id="thb" class="thb" aria-haspopup="true" aria-expanded="false">外觀</button></header><div id="app"></div></div>
 <script>
+(function(){var H=document.documentElement,TH=[['warm','淺色（預設）',['#F6F1E8','#FEFBF5','#CDB27E']],['smoke','煙燻夜讀',['#1F1B18','#2A2420','#CDB27E']],['fog','深霧夜色',['#12161C','#1F242D','#CDB27E']],['system','跟隨手機',['#F6F1E8','#1F1B18','#CDB27E']]],mq=null;
+ function LS(v){try{if(v===undefined)return localStorage.getItem('fc_theme');localStorage.setItem('fc_theme',v)}catch(e){}return null}
+ function cur(){var v=LS();return TH.some(function(t){return t[0]===v})?v:'warm'}
+ function apply(){var v=cur(),t=v;if(v==='system'){try{t=matchMedia('(prefers-color-scheme: dark)').matches?'smoke':'warm'}catch(e){t='warm'}}if(t==='warm')H.removeAttribute('data-th');else H.setAttribute('data-th',t)}
+ apply();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if(cur()==='system')apply()})}catch(e){}
+ window.__thInit=function(){var b=document.getElementById('thb'),p=document.createElement('div');p.id='thp';p.hidden=true;document.body.appendChild(p);
+  function draw(){p.textContent='';var t=document.createElement('h4');t.textContent='網站外觀';p.appendChild(t);TH.forEach(function(x){var e=document.createElement('button');e.type='button';e.className=cur()===x[0]?'sel':'';
+   var sw=document.createElement('span');sw.className='sw';x[2].forEach(function(c){var i=document.createElement('i');i.style.background=c;sw.appendChild(i)});e.appendChild(sw);e.appendChild(document.createTextNode(x[1]));
+   e.addEventListener('click',function(){LS(x[0]);apply();draw();p.hidden=true;b.setAttribute('aria-expanded','false')});p.appendChild(e)})}
+  b.addEventListener('click',function(ev){ev.stopPropagation();draw();p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden))});
+  document.addEventListener('click',function(ev){if(!p.hidden&&!p.contains(ev.target)){p.hidden=true;b.setAttribute('aria-expanded','false')}});
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape')p.hidden=true})};
+ try{var e=document.documentElement;}catch(_){}})();
 var U='https://gutffyfphtaqauzzyxyo.supabase.co',K='sb_publishable_h_1ZqwR68cVCz-x6tlKpPw_T-zyEzMN',SS=sessionStorage,app=document.getElementById('app');
 function h(t,a,c){var e=document.createElement(t);if(a)for(var k in a){if(k==='on')for(var n in a.on)e.addEventListener(n,a.on[n]);else if(k==='cls')e.className=a[k];else e.setAttribute(k,a[k])}
  (c==null?[]:[].concat(c)).forEach(function(x){if(x==null)return;e.appendChild(typeof x==='object'?x:document.createTextNode(String(x)))});return e}
 function clear(){app.textContent=''}
-var tk=null,ME=null,tab='ov',days=30;
+var tk=null,ME=null,tab='ov',days=30;window.__thInit&&window.__thInit();
 function saveTok(o){tk=o.access_token;try{SS.setItem('fc_t',JSON.stringify({a:o.access_token,r:o.refresh_token,x:Date.now()+(o.expires_in||3600)*1000-60000}))}catch(e){}}
 function loadTok(){try{var o=JSON.parse(SS.getItem('fc_t')||'null');if(o&&o.x>Date.now()){tk=o.a;return true}}catch(e){}return false}
 function refresh(r){return fetch(U+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:r})}).then(function(x){return x.json()}).then(function(o){if(o.access_token){saveTok(o);return true}return false}).catch(function(){return false})}
@@ -142,8 +162,13 @@ function adS(box){rpc('admin_students_full').then(function(r){if(!r.ok)return fa
    function one(){if(i>=ids.length)return Promise.resolve();var id=ids[i++];var p=kind==='del'?rpc('admin_student_remove',{p_id:id}):rpc('admin_student_set_active',{p_id:id,p_active:kind==='on'});
     return p.then(function(x){if(x.ok===false)fail++;done++;cnt.textContent='處理中 '+done+'／'+ids.length}).catch(function(){fail++;done++}).then(one)}
    Promise.all([one(),one(),one(),one()]).then(function(){if(fail)alert('完成，但有 '+fail+' 位處理失敗，請重新整理後確認。');scrMain()})}
+  function bulkPins(){var ids=Object.keys(sel);if(!ids.length)return;if(!confirm('查看所選 '+ids.length+' 位學生的 PIN？每位學生的查看都會留下紀錄。'))return;
+   var out=[],miss=[],i=0,done=0;bb.querySelectorAll('button').forEach(function(b){b.disabled=true});cnt.textContent='讀取中 0／'+ids.length;
+   function one(){if(i>=ids.length)return Promise.resolve();var s0=rows.filter(function(x){return x.id===ids[i]})[0];i++;
+    return rpc('admin_student_show_pin',{p_id:s0.id}).then(function(x){if(x.ok)out.push({name:s0.name,school:s0.school,grade:s0.grade,pin:x.pin,wm:s0.wm});else miss.push(s0.name)}).catch(function(){miss.push(s0.name)}).then(function(){done++;cnt.textContent='讀取中 '+done+'／'+ids.length}).then(one)}
+   Promise.all([one(),one(),one(),one()]).then(function(){out.sort(function(a,b){return a.name<b.name?-1:a.name>b.name?1:0});if(miss.length)alert('有 '+miss.length+' 位讀取失敗或沒有保存 PIN：'+miss.slice(0,5).join('、')+(miss.length>5?'…':''));if(!out.length)return scrMain();showPins('所選 '+out.length+' 位學生的 PIN',out)})}
   var bb=h('div',{cls:'bbar'},[h('button',{cls:'sm',on:{click:function(){L.forEach(function(x){sel[x.id]=true});draw()}}},'全選目前清單'),h('button',{cls:'sm',on:{click:function(){sel={};draw()}}},'取消全選'),cnt,
-   h('div',{cls:'row sact'},[h('button',{cls:'sm bk',on:{click:function(){bulk('off')}}},'停用所選'),h('button',{cls:'sm bk',on:{click:function(){bulk('on')}}},'啟用所選'),h('button',{cls:'sm bk dng',on:{click:function(){bulk('del')}}},'刪除所選')])]);
+   h('div',{cls:'row sact'},[h('button',{cls:'sm bk',on:{click:function(){bulk('off')}}},'停用所選'),h('button',{cls:'sm bk',on:{click:function(){bulk('on')}}},'啟用所選'),h('button',{cls:'sm bk',on:{click:function(){bulkPins()}}},'查看所選 PIN'),h('button',{cls:'sm bk dng',on:{click:function(){bulk('del')}}},'刪除所選')])]);
   body.appendChild(bb);upd();
   function cbx(s){var c=h('input',{type:'checkbox'});c.checked=!!sel[s.id];c.addEventListener('change',function(){if(c.checked)sel[s.id]=true;else delete sel[s.id];upd()});return c}
   L.forEach(function(s){lst.appendChild(h('div',{cls:'sitem'+(s.active?'':' off')},[

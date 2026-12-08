@@ -1272,7 +1272,7 @@ const APP={zh:'外觀與語言',ja:'外観と言語',ko:'화면 및 언어',en:'
 const LOT={zh:'登出',ja:'ログアウト',ko:'로그아웃',en:'Log out'};
 const doLogout=()=>{try{const t=localStorage.getItem('fc_st');if(t&&/^[0-9a-f]{48}$/.test(t)){fetch('https://gutffyfphtaqauzzyxyo.supabase.co/rest/v1/rpc/student_logout',{method:'POST',keepalive:true,headers:{'apikey':'sb_publishable_h_1ZqwR68cVCz-x6tlKpPw_T-zyEzMN','Content-Type':'application/json'},body:JSON.stringify({p_token:t})}).catch(()=>{})}}catch(e){}
  try{['fc_st','fc_home_pin','fc_cred','fc_home_la'].forEach(k=>localStorage.removeItem(k))}catch(e){}try{sessionStorage.removeItem('fc_go')}catch(e){}
- const a=document.getElementById('homelink')||document.getElementById('hkhome');let u=a&&a.getAttribute('href');if(!u||u==='#')u='../index.html';u=u.replace(/index\.html/,'home.html');location.href=u};
+ const a=document.getElementById('homelink')||document.getElementById('hkhome');let u=a&&a.getAttribute('href');u=location.pathname.indexOf('/hz/')>=0?'../home.html':'home.html';location.href=u};
 let NP=null;
 const closeNav=()=>{if(NP)NP.hidden=true};
 const openNav=(btn,getItems)=>{if(!NP){NP=document.createElement('div');NP.id='nm-p';NP.hidden=true;document.body.appendChild(NP)}
