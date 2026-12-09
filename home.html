@@ -184,6 +184,8 @@ p{margin:0;text-wrap:pretty}
 .msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}.msg.info{color:var(--ink)}
 .box .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 
+#progdoor,.door.lone{grid-column:1/-1}
+@media (max-width:760px){.door.lone{grid-column:auto}}
 @media (max-width:760px){
   .hero{grid-template-columns:minmax(0,1fr);gap:20px}
   .shelf{max-width:300px;order:-1}
@@ -1101,4 +1103,14 @@ var G={zh:'本網站由儒苑補習班-東安分校管轄',ja:'本サイトは�
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
   window.addEventListener('load',add);
-})();</script></body></html>
+})();</script><script>(function(){var D=document.querySelector('#hub .doors');if(!D)return;
+function vis(e){return !e.hidden&&getComputedStyle(e).display!=='none'}
+function fix(){var L=[].filter.call(D.children,vis),col=0;L.forEach(function(e){e.classList.remove('lone')});
+ L.forEach(function(e,i){var full=e.id==='progdoor'||e.classList.contains('d3'),nx=L[i+1];
+  if(full){col=0;return}
+  col=(col+1)%2;
+  if(col===1&&(!nx||nx.id==='progdoor'||nx.classList.contains('d3'))){e.classList.add('lone');col=0}})}
+var t=0;function q(){clearTimeout(t);t=setTimeout(fix,30)}
+try{new MutationObserver(q).observe(D,{attributes:true,subtree:true,attributeFilter:['hidden','style']})}catch(e){}
+window.addEventListener('resize',q);document.addEventListener('DOMContentLoaded',q);setTimeout(fix,300);setTimeout(fix,1500)})();</script>
+</body></html>

@@ -76,7 +76,7 @@ function rpc(n,b){function call(){return fetch(U+'/rest/v1/rpc/'+n,{method:'POST
  function dead(){try{SS.removeItem('fc_t')}catch(e){}tk=null;throw new Error('expired')}
  return call().then(function(r){if(r.status!==401)return r.json();return doRefresh().then(function(ok){if(ok==='net')throw new Error('net');if(!ok)dead();return call().then(function(r2){if(r2.status===401)dead();return r2.json()})})})}
 function fromHash(){var m=location.hash.match(/access_token=([^&]+)/);if(!m)return false;var p={};location.hash.slice(1).split('&').forEach(function(s){var i=s.indexOf('=');p[s.slice(0,i)]=decodeURIComponent(s.slice(i+1))});if(!p.access_token)return false;saveTok({access_token:p.access_token,refresh_token:p.refresh_token,expires_in:+p.expires_in});history.replaceState(null,'',location.pathname);return true}
-function login(){location.href=U+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname)}
+function login(){location.href=U+'/auth/v1/authorize?provider=google&prompt=select_account&redirect_to='+encodeURIComponent(location.origin+location.pathname)}
 function logout(){try{document.getElementById('plat').textContent='老師端';document.title='府城讀書桌 老師端'}catch(e){}try{SS.removeItem('fc_t')}catch(e){}tk=null;ME=null;document.getElementById('out').hidden=true;document.getElementById('who').textContent='';scrLogin()}
 document.getElementById('out').onclick=logout;
 function scrLogin(){clear();app.appendChild(h('div',{cls:'card login'},[h('h2',null,'老師登入'),h('p',{cls:'lead'},'老師、年級總導師、主任與管理員，請用 Google 帳號登入。'),
@@ -410,11 +410,20 @@ function adO(box){loadOrgs().then(function(rows){
    h('div',{cls:'shead'},[h('b',null,o.name),h('span',{cls:'pill'+(o.active?'':' bad')},o.active?'使用中':'停用')]),
    h('div',{cls:'sub'},'學生 '+o.students+' 位・老師 '+o.staff+' 位・班級 '+o.classes+' 個'),
    h('div',{cls:'sub'},'管理者：'+((o.managers||[]).length?o.managers.join('、'):'尚未指定')),
-   h('div',{cls:'row',style:'margin-top:6px'},[nm,ac,h('button',{cls:'pri sm',on:{click:function(){if(!nm.value.trim())return;rpc('admin_org_save',{p_id:o.id,p_name:nm.value.trim(),p_active:ac.value==='1'}).then(function(r){if(r.ok===false)alert('儲存失敗：'+r.err);scrMain()})}}},'儲存')])]))});
+   h('div',{cls:'row',style:'margin-top:6px'},[nm,ac,h('button',{cls:'pri sm',on:{click:function(){if(!nm.value.trim())return;rpc('admin_org_save',{p_id:o.id,p_name:nm.value.trim(),p_active:ac.value==='1'}).then(function(r){if(r.ok===false)alert('儲存失敗：'+r.err);scrMain()})}}},'儲存'),
+     h('button',{cls:'sm dng',on:{click:function(){delOrg(o)}}},'刪除')])]))});
  c.appendChild(list);
  var nn=h('input',{placeholder:'新的補習班名稱',maxlength:'40',style:'flex:1;min-width:0'});
  c.appendChild(h('div',{cls:'row',style:'margin-top:12px'},[nn,h('button',{cls:'pri',on:{click:function(){if(!nn.value.trim())return;rpc('admin_org_save',{p_id:null,p_name:nn.value.trim(),p_active:true}).then(function(r){if(r.ok===false)alert('新增失敗：'+r.err);scrMain()})}}},'新增補習班')]));
  box.appendChild(c)}).catch(softOut)}
+function delOrg(o){
+ if(o.students>0){alert('「'+o.name+'」還有 '+o.students+' 位學生，不能刪除。\n請先到「學生帳號」把他們換到別間補習班，或刪除這些學生。');return}
+ if(!confirm('刪除補習班「'+o.name+'」？\n它的 '+o.classes+' 個班級、班級名單、老師出的作業和這間補習班的公告都會一起刪除，無法還原。'))return;
+ var t=prompt('請輸入補習班名稱「'+o.name+'」來確認刪除：');if(t===null)return;
+ if(t.trim()!==o.name){alert('名稱不一樣，沒有刪除。');return}
+ rpc('admin_org_delete',{p_id:o.id}).then(function(r){
+  if(r.ok===false){alert('刪除失敗：'+({forbidden:'沒有權限',notfound:'找不到這間補習班',last:'至少要留一間補習班',has_students:'還有 '+r.n+' 位學生，請先換班或刪除',has_staff:'還有 '+r.n+' 位老師帳號屬於這間補習班，請先到「老師帳號」改成別間或刪除'}[r.err]||r.err));return scrMain()}
+  alert('已刪除「'+o.name+'」。');scrMain()})}
 var SUBJ=['國文','英語','數學','自然','社會'];
 var RHELP={admin:'平台管理員：看得到全部補習班，管理補習班、老師與學生。',org_admin:'補習班管理者：看自己補習班全部學生的成績，管理學生帳號與班級。',clerk:'行政老師：看自己補習班全部學生，管理學生帳號。',director:'主任：看自己補習班全部學生。',grade_lead:'年級總導師：看自己補習班勾選年級的全部學生。',teacher:'各科老師：看自己補習班勾選年級的學生，加上自己負責班級的學生；只看勾選的任教科目（都不勾＝不限）。'};
 function adT(box){Promise.all([rpc('admin_staff_list'),loadOrgs()]).then(function(a){var sl=a[0];if(!sl.ok)return fail(box,sl);
