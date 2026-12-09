@@ -1549,12 +1549,36 @@ var G={zh:'本網站由儒苑補習班-東安分校管轄',ja:'本サイトは�
       var ok=false;try{ok=typeof pickSchool==='function'&&typeof S!=='undefined'&&typeof TR!=='undefined'&&typeof draw==='function'&&!!window.__FCOK}catch(e){}
       if(!ok)return;clearInterval(t);
       try{if(A.sc&&TR[A.sc]&&S.tr!==A.sc)pickSchool(A.sc);if(A.g)S.g=A.g;if(A.t)S.t=A.t;
+        if(A.sub&&typeof SUBS==='function'){var L=SUBS();for(var i=0;i<L.length;i++){if(L[i][0]===A.sub){S.sub=A.sub;S.ss=L[i][1]?L[i][1][0]:'';break}if(L[i][1]&&L[i][1].indexOf(A.sub)>-1){S.sub=L[i][0];S.ss=A.sub;break}}}
         var o=(typeof SUBS==='function'?SUBS():[]);if(o.length&&!o.some(function(x){return x[0]==S.sub})){S.sub=o[0][0];S.ss=o[0][1]?o[0][1][0]:''}
         draw()}catch(e){console.error('review sel',e)}},300)})();
   // 預覽用的學生帳號名字固定叫「測試學生」（版本不鎖定要靠這個名字），畫面上改顯示「老師預覽」
   (function(){if(!pvOn())return;var R=function(n){var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),x;while(x=w.nextNode()){if(x.nodeValue.indexOf('測試學生')>-1)x.nodeValue=x.nodeValue.split('測試學生').join('老師預覽')}};
     var go=function(){try{R(document.body);new MutationObserver(function(){R(document.body)}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}};
     if(document.body)go();else document.addEventListener('DOMContentLoaded',go)})();
+  // 老師預覽：上方「學校」那一排改成「出版社」（翰林／康軒／南一），身分標籤改成「老師預覽」
+  (function(){if(!pvOn()||HZ)return;var PM={"翰林|國文|7|上":"hj","康軒|數學|7|上":"hj","康軒|英文|7|上":"hj","康軒|生物|7|上":"hj","翰林|地理|7|上":"hj","翰林|歷史|7|上":"hj","翰林|公民|7|上":"hj","康軒|國文|8|上":"hj","翰林|數學|8|上":"hj","康軒|英文|8|上":"hj","翰林|理化|8|上":"hj","翰林|地理|8|上":"hj","翰林|歷史|8|上":"hj","翰林|公民|8|上":"hj","翰林|國文|9|上":"hj","南一|數學|9|上":"hj","康軒|英文|9|上":"hj","康軒|理化|9|上":"hj","康軒|地科|9|上":"hj","翰林|地理|9|上":"hj","翰林|歷史|9|上":"hj","翰林|公民|9|上":"hj","翰林|數學|7|上":"md","翰林|英文|7|上":"md","翰林|生物|7|上":"md","康軒|地理|7|上":"md","康軒|歷史|7|上":"md","康軒|公民|7|上":"md","康軒|數學|8|上":"md","翰林|英文|8|上":"md","康軒|數學|9|上":"md","康軒|地理|9|上":"md","康軒|歷史|9|上":"md","康軒|公民|9|上":"md","南一|數學|7|上":"zx","南一|國文|8|上":"zx","康軒|理化|8|上":"zx","南一|國文|9|上":"zx","翰林|國文|8|上":"dg","翰林|數學|9|上":"dg","翰林|理化|9|上":"dg","翰林|地科|9|上":"dg"},PUBS=['翰林','康軒','南一'],busy=false;
+    function leaf(){return (S.ss||S.sub||'')}
+    function curPub(){try{var t=topics();for(var i=0;i<t.length;i++){var w=String(t[i].s||'').split(/\s+/).pop();if(PUBS.indexOf(w)>-1)return w}}catch(e){}
+      for(var j=0;j<PUBS.length;j++)if(PM[PUBS[j]+'|'+leaf()+'|'+S.g+'|上']===S.tr)return PUBS[j];return ''}
+    function go(pub){var sc=PM[pub+'|'+leaf()+'|'+S.g+'|上'];if(!sc)return;var k={sub:S.sub,ss:S.ss,g:S.g,t:S.t,mode:S.mode};
+      try{if(S.tr!==sc)pickSchool(sc);S.sub=k.sub;S.ss=k.ss;S.g=k.g;S.t=k.t;if(k.mode)S.mode=k.mode;S.quiz=[];S.ans={};S._sig='';draw()}catch(e){console.error('pv pub',e)}}
+    function fix(){if(busy)return;busy=true;try{
+      var tr=document.getElementById('tracks');
+      if(tr){var lab=tr.parentElement&&tr.parentElement.querySelector('b');if(lab&&lab.textContent!=='出版社')lab.textContent='出版社';
+        var cp=curPub(),sig=cp+'|'+leaf()+'|'+S.g;
+        if(tr.getAttribute('data-pv')!==sig||!tr.querySelector('.pvpub')){tr.textContent='';tr.setAttribute('data-pv',sig);
+          PUBS.forEach(function(p){var ok=!!PM[p+'|'+leaf()+'|'+S.g+'|上'],b=document.createElement('button');b.type='button';b.className='pvpub'+(p===cp?' on':'');b.textContent=p;
+            if(!ok){b.disabled=true;b.style.opacity='.35';b.style.cursor='not-allowed';b.title='這個年級、科目沒有'+p+'版'}
+            b.addEventListener('click',function(){if(ok&&p!==cp)go(p)});tr.appendChild(b)})}}
+      var hm=document.querySelector('#hero .hmeta');if(hm){var tg=hm.querySelectorAll('.tag'),cp2=curPub();
+        if(tg[0]){var want=cp2?cp2+'版':'老師預覽';if(tg[0].textContent!==want)tg[0].textContent=want}
+        if(tg[1]&&tg[1].textContent!=='老師預覽')tg[1].textContent='老師預覽'}
+      var hs=document.querySelector('#hero .hsum');if(hs&&!hs.getAttribute('data-pv')){hs.setAttribute('data-pv','1');hs.style.display='none'}
+    }catch(e){}busy=false}
+    var t=null,go2=function(){fix();try{new MutationObserver(function(){clearTimeout(t);t=setTimeout(fix,30)}).observe(document.body,{childList:true,subtree:true})}catch(e){}};
+    var n=0,iv=setInterval(function(){var ok=false;try{ok=typeof S!=='undefined'&&typeof draw==='function'&&!!window.__FCOK&&!!document.getElementById('tracks')}catch(e){}
+      if(ok){clearInterval(iv);go2()}else if(++n>200)clearInterval(iv)},150)})();
 })();</script><script id="fchw">(function(){
   // 學生從首頁按「開始作業」後，題庫頁自動依老師設定的範圍出題。
   if(window.__FCHW)return;var A=null,SBU='https://gutffyfphtaqauzzyxyo.supabase.co',SBK='sb_publishable_h_1ZqwR68cVCz-x6tlKpPw_T-zyEzMN';

@@ -50,6 +50,8 @@ html,body{margin:0;min-height:100%;background:#050505;color:var(--ink);font:16px
     css=css.replace(/--(bg|paper|ink|sub|line|seal-t|seal|ac|gr|ease)\b/g,'--o$1').replace(/#ld\b/g,'#fcov');
     css+='#fcov .fcw{animation:none!important;opacity:1}';
     css+='#fcov{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(54% 54% at 50% 46%,rgba(56,189,248,.08),rgba(5,5,5,0) 70%),#050505;color:#fff;font:16px/1.6 "Noto Sans TC",system-ui,-apple-system,sans-serif}#fcov .vk{display:none}#fcov .vg,#fcov .vp{stroke-dashoffset:0!important;transition:none}html:has(#fcov),html:has(#fcov) body{overflow:hidden!important}';
+    /* 依主題的顏色要跟著登入畫面一起出現；原本要等頁面讀到很後面才套用，中間會先閃一下深色 */
+    try{css+=document.getElementById('fcld2').textContent.replace(/#ld\b/g,'#fcov')}catch(e){}
     var h=$('ld').outerHTML.replace('id="ld"','id="fcov"').replace(/id="ldt"/,'id="fcot"').replace(/id="ldp"/,'id="fcop"').replace(' class="fcst"','').replace(/(id="fcot">)[^<]*/,'$1正在登入');
     var js='(function(){var o=document.getElementById("fcov");if(!o)return;var t0=Date.now(),fin=false;function end(ok){if(fin)return;fin=true;clearInterval(iv);if(ok){o.classList.add("fcst");setTimeout(function(){o.classList.add("fcout");setTimeout(function(){o.remove()},200)},640)}else{o.classList.add("fcout");setTimeout(function(){o.remove()},200)}}'
      +'var iv=setInterval(function(){var a=document.getElementById("app"),m=document.getElementById("gmsg");if(a&&window.__FCOK&&getComputedStyle(a).display!=="none")return end(true);if(m&&m.textContent&&m.textContent!=="登入中…"&&m.textContent!=="確認中…"&&m.textContent.indexOf("請輸入")<0&&(m.textContent.indexOf("請先到")<0||Date.now()-t0>4000))return end(false);if(Date.now()-t0>20000)end(false)},150)})();';

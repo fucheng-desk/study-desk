@@ -42,6 +42,21 @@ header .brand small{display:block;font:500 .78rem/1.2 "Noto Sans TC",sans-serif;
 .rnote{margin:8px 0 2px;padding:9px 12px;border-radius:12px;background:rgba(205,178,126,.2);font-size:13px;line-height:1.55;color:var(--ink)}
 .sitem{border:1px solid var(--line);border-radius:16px;padding:10px 14px}.sitem.off{opacity:.7}.shead{display:flex;align-items:center;justify-content:space-between;gap:8px}.sact{margin:8px 0 2px}.selw{display:flex;align-items:center;gap:10px;min-width:0;cursor:pointer}.selw input{flex:none;width:20px;height:20px;margin:0}.bbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0 10px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.bbar>.sact{flex:1 1 100%;margin:2px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.bbar>.sact button{padding:8px 4px}@media(max-width:560px){.bbar>.sact{grid-template-columns:1fr 1fr}}td.nm{white-space:nowrap}td.nm3{white-space:normal;line-height:1.35}td.nm3 a{display:inline-block;width:4.02em;word-break:break-all}td.nm a{white-space:nowrap}@media(max-width:560px){input,select,textarea{font-size:16px}}.bbar button:disabled{opacity:.45}.bbar button.dng{color:#8a2f28;border-color:#d9a8a3}.chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin:4px 0 6px}.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;background:var(--card);cursor:pointer}
 .sact{flex-wrap:nowrap;gap:6px}.sact button{flex:1 1 0;min-width:0;padding:7px 2px;font-size:13px;white-space:nowrap}.hr2{display:flex;align-items:center;gap:8px;flex:none}button.dl{border:0;background:none;color:var(--bad);padding:2px 4px;font-size:13px;text-decoration:underline}
+.rvcard h3{margin:0 0 4px}.rvcard>.sub{margin:0 0 14px}
+.rvf{margin:0 0 14px}.rvl{font-size:13px;font-weight:600;color:var(--sub);margin:0 0 6px}
+.rvsubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rvsubs button{height:44px;padding:0 6px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;box-shadow:none}
+.rvsubs button.on{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:600}
+.rvsubs button.off{opacity:.38;cursor:not-allowed;border-style:dashed}
+.rvhint{display:flex;flex-direction:column;gap:2px;margin:2px 0 16px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--gold) 18%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--card));font-size:14px;line-height:1.5}
+.rvhint b{font-size:15px}.rvhint span{color:var(--sub);font-size:13px}
+.rvhint.warn{background:color-mix(in srgb,var(--bad) 10%,var(--card));border-color:color-mix(in srgb,var(--bad) 40%,var(--card))}.rvhint.warn b{color:var(--bad)}
+.rvgo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rvgo button{min-height:50px;border-radius:14px;font-size:15px;font-weight:600;padding:8px 10px}
+.rvhz{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:10px;border-radius:14px;border:1.5px solid var(--esp);background:transparent;color:var(--ink);font-weight:600;font-size:15px}
+.rvhz small{font-weight:400;color:var(--sub);font-size:12px}
+.rvhow{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}.rvhow summary{cursor:pointer;font-size:14px;font-weight:600;min-height:36px;display:flex;align-items:center}.rvhow p{margin:6px 0 0}
+.rvnote{margin:10px 0 0;font-size:12.5px}
 </style></head><body><div class="wrap"><header><a class="brand" href="home.html"><svg viewBox="0 0 64 60" aria-hidden="true"><g stroke="#3B2F28" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="28" width="32" height="15" fill="#FEFBF5"/><path d="M26 43V36a6 6 0 0 1 12 0v7z" fill="#6E8FA8"/><path d="M5 30Q18 28 22 19H42Q46 28 59 30Z" fill="#B85C3F"/><rect x="25" y="11" width="14" height="8" fill="#B85C3F"/><circle cx="32" cy="7" r="3.2" fill="#E8C766"/><path d="M4 45Q18 40 32 46Q46 40 60 45V54Q46 49 32 55Q18 49 4 54Z" fill="#CDB27E"/></g></svg><span><b>府城讀書桌</b><small id="plat">老師端</small></span></a><span id="who" class="sub"></span><button id="out" hidden>登出</button><button id="thb" class="thb" aria-haspopup="true" aria-expanded="false">外觀</button></header><div id="app"></div></div>
 <script>
 (function(){var H=document.documentElement,TH=[['warm','淺色（預設）',['#F6F1E8','#FEFBF5','#CDB27E']],['smoke','煙燻夜讀',['#1F1B18','#2A2420','#CDB27E']],['fog','深霧夜色',['#12161C','#1F242D','#CDB27E']],['system','跟隨手機',['#F6F1E8','#1F1B18','#CDB27E']]],mq=null;
@@ -219,21 +234,34 @@ function vUnClass(box){rpc('dash_class_list').then(function(r){if(!r.ok)return f
   rows.forEach(function(u,i){tb.appendChild(h('tr',null,[h('td',null,String(i+1)),h('td',null,[h('div',null,u.unit),h('div',{style:'height:5px;border-radius:3px;margin-top:4px;background:var(--bad);opacity:.55;width:'+Math.max(6,Math.round(u.n*100/mx))+'%'})]),h('td',null,u.subject),h('td',null,u.n),h('td',null,u.students+' / '+a.size)]))});
   c.appendChild(h('div',{cls:'tw'},tb))}).catch(softOut)}).catch(softOut)}
 var rvSt='',rvSub='',KN={notes:'重點整理',quiz:'題目（逐題）'};
-var rvSc='hj',rvG='7',rvT='上';
-function openPv(page){var w=null;try{w=window.open('about:blank','_blank')}catch(e){}
+var PM={"翰林|國文|7|上":"hj","康軒|數學|7|上":"hj","康軒|英文|7|上":"hj","康軒|生物|7|上":"hj","翰林|地理|7|上":"hj","翰林|歷史|7|上":"hj","翰林|公民|7|上":"hj","康軒|國文|8|上":"hj","翰林|數學|8|上":"hj","康軒|英文|8|上":"hj","翰林|理化|8|上":"hj","翰林|地理|8|上":"hj","翰林|歷史|8|上":"hj","翰林|公民|8|上":"hj","翰林|國文|9|上":"hj","南一|數學|9|上":"hj","康軒|英文|9|上":"hj","康軒|理化|9|上":"hj","康軒|地科|9|上":"hj","翰林|地理|9|上":"hj","翰林|歷史|9|上":"hj","翰林|公民|9|上":"hj","翰林|數學|7|上":"md","翰林|英文|7|上":"md","翰林|生物|7|上":"md","康軒|地理|7|上":"md","康軒|歷史|7|上":"md","康軒|公民|7|上":"md","康軒|數學|8|上":"md","翰林|英文|8|上":"md","康軒|數學|9|上":"md","康軒|地理|9|上":"md","康軒|歷史|9|上":"md","康軒|公民|9|上":"md","南一|數學|7|上":"zx","南一|國文|8|上":"zx","康軒|理化|8|上":"zx","南一|國文|9|上":"zx","翰林|國文|8|上":"dg","翰林|數學|9|上":"dg","翰林|理化|9|上":"dg","翰林|地科|9|上":"dg"};var rvP='翰林',rvSb='國文',rvG='7';
+function rvFind(){return PM[rvP+'|'+rvSb+'|'+rvG+'|上']||''}
+function openPv(page){var isHz=page.indexOf('hz/')===0,sc=rvFind();if(!isHz&&!sc)return alert(rvP+'版沒有「'+rvSb+'」'+rvG+'年級的內容，請換一個組合。');var w=null;try{w=window.open('about:blank','_blank')}catch(e){}
  function bad(m){if(w)try{w.close()}catch(e){}alert(m)}
  rpc('staff_preview_start').then(function(r){
   if(!r||!r.ok)return bad('開啟預覽失敗：'+((r&&r.err)||'請重新登入'));
-  try{localStorage.setItem('fc_st',r.token);localStorage.setItem('fc_pv','1');localStorage.setItem('fc_pvk',String(Date.now()));if(page.indexOf('hz/')!==0)localStorage.setItem('fc_rvsel',JSON.stringify({sc:rvSc,g:rvG,t:rvT}));else localStorage.removeItem('fc_rvsel')}catch(e){return bad('這個瀏覽器不能儲存登入資料，無法開啟預覽。')}
+  try{localStorage.setItem('fc_st',r.token);localStorage.setItem('fc_pv','1');localStorage.setItem('fc_pvk',String(Date.now()));if(page.indexOf('hz/')!==0)localStorage.setItem('fc_rvsel',JSON.stringify({sc:sc,g:rvG,t:'上',sub:rvSb}));else localStorage.removeItem('fc_rvsel')}catch(e){return bad('這個瀏覽器不能儲存登入資料，無法開啟預覽。')}
   if(w)w.location.href=page;else location.href=page}).catch(function(){bad('開啟預覽失敗，請重新整理頁面。')})}
 function vRv(box){
- var sS=mkSel(SCP().filter(function(x){return x[0]}),rvSc),gS=mkSel([['7','七年級'],['8','八年級'],['9','九年級']],rvG),tS=mkSel([['上','上學期'],['下','下學期']],rvT);
- sS.addEventListener('change',function(){rvSc=sS.value});gS.addEventListener('change',function(){rvG=gS.value});tS.addEventListener('change',function(){rvT=tS.value});
- box.appendChild(h('div',{cls:'card'},[h('h3',null,'審查內容'),
-  h('p',{cls:'sub'},'先在下面選好版本、年級、學期，再開預覽，預覽會直接切到那個範圍（會考專區不用選）；在預覽裡也能再改。選好科目後，按畫面左下角的「審查」。重點整理以單元為單位標記；題目可以展開單元，一題一題看題幹、選項、答案和解析再標記「已審」或「有問題」。會考專區的重點整理、題目和總覽頁也都能審。預覽不會留下成績，也不會出現在學生名單。'),
-  h('div',{cls:'row'},[h('span',{cls:'sub'},'版本'),sS,h('span',{cls:'sub'},'年級'),gS,tS]),
-  h('div',{cls:'row'},[h('button',{cls:'pri',on:{click:function(){openPv('notes.html')}}},'開啟重點整理預覽'),h('button',{cls:'pri',on:{click:function(){openPv('quiz.html')}}},'開啟題目預覽'),h('button',{cls:'pri',on:{click:function(){openPv('hz/index.html')}}},'開啟會考專區預覽')]),
-  h('p',{cls:'sub'},'提醒：預覽會取代這個瀏覽器目前的學生登入，用完請在預覽頁面按「結束預覽」。'+(ME.role==='teacher'&&ME.subjects&&ME.subjects.length?'你可以審查的科目：'+ME.subjects.join('、')+'（全部年級）。':''))]));
+ var SUBJ=['國文','英文','數學','生物','理化','地科','地理','歷史','公民'],GN={'7':'七年級','8':'八年級','9':'九年級'};
+ function has(p,s,g){return !!PM[p+'|'+s+'|'+g+'|上']}
+ function seg(items,cur,onPick){var w=h('div',{cls:'seg'});items.forEach(function(it){var b=h('button',{type:'button'},it[1]);if(it[0]===cur)b.className='on';b.addEventListener('click',function(){[].forEach.call(w.children,function(x){x.className=''});b.className='on';onPick(it[0])});w.appendChild(b)});return w}
+ var subBox=h('div',{cls:'rvsubs'}),hint=h('div',{cls:'rvhint'});
+ function paintSubs(){subBox.textContent='';SUBJ.forEach(function(s){var ok=has(rvP,s,rvG),b=h('button',{type:'button'},s);b.className=(s===rvSb?'on':'')+(ok?'':' off');if(!ok){b.disabled=true;b.title=rvP+'版沒有'+GN[rvG]+s}b.addEventListener('click',function(){rvSb=s;paintSubs()});subBox.appendChild(b)});upH()}
+ function upH(){var s=rvFind();hint.className='rvhint'+(s?'':' warn');hint.textContent='';
+  if(s){var nm=(SCP().filter(function(x){return x[0]===s})[0]||[0,s])[1];hint.appendChild(h('b',null,rvP+'版・'+GN[rvG]+'・'+rvSb));hint.appendChild(h('span',null,'學生端用這個版本的是「'+nm+'」'))}
+  else{hint.appendChild(h('b',null,rvP+'版沒有'+GN[rvG]+rvSb));hint.appendChild(h('span',null,'淡色的科目表示這個出版社、年級沒有內容，請換一個。'))}}
+ function fx(lab,el){return h('div',{cls:'rvf'},[h('div',{cls:'rvl'},lab),el])}
+ var pSeg=seg([['翰林','翰林'],['康軒','康軒'],['南一','南一']],rvP,function(v){rvP=v;paintSubs()}),gSeg=seg([['7','七年級'],['8','八年級'],['9','九年級']],rvG,function(v){rvG=v;paintSubs()});
+ paintSubs();
+ var how=h('details',{cls:'rvhow'},[h('summary',null,'怎麼審？'),h('p',{cls:'sub'},'開預覽後，按畫面左下角的「審查」。重點整理以單元為單位標記；題目可以展開單元，一題一題看題幹、選項、答案和解析，再標記「已審」或「有問題」。會考專區的重點整理、題目和總覽頁也都能審。在預覽頁上方也能換出版社。預覽不會留下成績，也不會出現在學生名單。')]);
+ box.appendChild(h('div',{cls:'card rvcard'},[h('h3',null,'審查內容'),
+  h('p',{cls:'sub'},'選好出版社、年級和科目，再開啟預覽。'),
+  fx('出版社',pSeg),fx('年級',gSeg),fx('科目',subBox),hint,
+  h('div',{cls:'rvgo'},[h('button',{cls:'pri',type:'button',on:{click:function(){openPv('notes.html')}}},'開啟重點整理'),h('button',{cls:'pri',type:'button',on:{click:function(){openPv('quiz.html')}}},'開啟題目')]),
+  h('button',{cls:'rvhz',type:'button',on:{click:function(){openPv('hz/index.html')}}},[h('span',null,'開啟會考專區'),h('small',null,'不分出版社')]),
+  how,
+  h('p',{cls:'sub rvnote'},'預覽會取代這個瀏覽器目前的學生登入，用完請在預覽頁按「結束預覽」。'+(ME.role==='teacher'&&ME.subjects&&ME.subjects.length?'你可以審查的科目：'+ME.subjects.join('、')+'（全部年級）。':''))]));
  rpc('review_list',{p_status:rvSt||null,p_subject:rvSub||null}).then(function(r){
   if(!r.ok)return fail(box,r);
   var CAN=!!r.can_mark,sm=r.summary||[],rows=r.rows||[],subs={};sm.forEach(function(x){subs[x.subject]=1});
