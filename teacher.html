@@ -485,7 +485,13 @@ function adS(box){var AD=ME.role==='admin';(AD?loadOrgs():Promise.resolve()).the
   body.appendChild(lst)}
  qi.addEventListener('input',draw);fs.addEventListener('change',draw);fg.addEventListener('change',draw);draw();
  function editS(s){clear();var ec=h('div',{cls:'card'},h('h3',null,'編輯學生'));var nm=h('input',{value:s.name,maxlength:'40'}),sc2=mkSel(SCP(),s.school),g2=mkSel([['7','7年級'],['8','8年級'],['9','9年級'],['','未指定']],s.grade);
-  ec.appendChild(h('div',{cls:'row'},[nm,sc2,g2]));ec.appendChild(h('div',{cls:'row'},[h('button',{cls:'pri',on:{click:function(){if(!nm.value.trim())return;rpc('admin_student_update',{p_id:s.id,p_name:nm.value.trim(),p_school:sc2.value,p_grade:g2.value}).then(function(x){if(x.ok===false)alert('儲存失敗：'+x.err);scrMain()})}}},'儲存'),h('button',{on:{click:scrMain}},'取消')]));app.appendChild(ec)}
+  ec.appendChild(h('div',{cls:'row'},[nm,sc2,g2]));
+  var os2=AD?orgSel(s.org_id,false):null;if(os2){ec.appendChild(h('div',{cls:'row'},[h('span',{cls:'sub'},'補習班'),os2]));ec.appendChild(h('p',{cls:'sub'},'換補習班時，他會從原本補習班的班級移出（要到新補習班的「班級」重新加入）。成績、作業完成紀錄和 PIN 會保留。'))}
+  function saveS(){return rpc('admin_student_update',{p_id:s.id,p_name:nm.value.trim(),p_school:sc2.value,p_grade:g2.value}).then(function(x){if(x.ok===false){alert('儲存失敗：'+x.err);return false}return true})}
+  ec.appendChild(h('div',{cls:'row'},[h('button',{cls:'pri',on:{click:function(){if(!nm.value.trim())return;
+    if(os2&&os2.value&&os2.value!==s.org_id){var nn=os2.options[os2.selectedIndex].text;if(!confirm('把 '+s.name+' 換到「'+nn+'」？他會從現在的班級移出。'))return;
+      saveS().then(function(ok){if(!ok)return scrMain();return rpc('admin_student_move_org',{p_id:s.id,p_org:os2.value}).then(function(y){if(y.ok===false)alert('換補習班失敗：'+({forbidden:'沒有權限',noorg:'找不到那間補習班',same:'已經在那間補習班'}[y.err]||y.err));scrMain()})});return}
+    saveS().then(scrMain)}}},'儲存'),h('button',{on:{click:scrMain}},'取消')]));app.appendChild(ec)}
  }).catch(softOut)}
 function adC(box){var AD=ME.role==='admin';(AD?loadOrgs():Promise.resolve([])).then(function(){if(AD&&!cOrg&&ORGS[0])cOrg=ORGS[0].id;return rpc('class_list',{p_org:AD?cOrg||null:null})}).then(function(r){if(!r.ok)return fail(box,r);
  var SN={},TN={};r.students.forEach(function(s){SN[s.id]=s});r.staff.forEach(function(s){TN[s.id]=s});
