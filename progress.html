@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>我的進度｜府城讀書桌</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#F2EADF;--fg:#2B2622;--sub:#6B6258;--edge:#D8CDBD;--card:#FBF7F0;--accent:#8A5A2B;--good:#2F7A4B;--goodbg:#E3F0E6;--warn:#9A5B12;--warnbg:#F8E9D2;--bar:#CDB27E}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1E1A16;--fg:#EDE6DA;--sub:#B1A597;--edge:#3E362E;--card:#27221D;--accent:#D9A46B;--good:#7FCB98;--goodbg:#1F3326;--warn:#E3B06B;--warnbg:#3A2C17;--bar:#B9975A;color-scheme:dark}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+main{max-width:40em;margin:0 auto;padding-block:24px 56px}
+a{color:var(--accent)}
+.back{display:inline-block;margin-bottom:14px;text-decoration:none;font-size:.95rem;padding:6px 0}
+h1{font-size:1.5rem;margin:0 0 4px;line-height:1.35}
+.hi{color:var(--sub);margin:0 0 20px}
+h2{font-size:1.05rem;margin:28px 0 10px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:14px 16px;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:12px 10px;text-align:center}
+.stat b{display:block;font-size:1.7rem;line-height:1.2}
+.stat span{font-size:.82rem;color:var(--sub)}
+.delta{font-size:.82rem;margin-top:2px}
+.up{color:var(--good)}.dn{color:var(--warn)}
+.days{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:6px}
+.day{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.day i{display:block;width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:var(--bar);min-height:3px}
+.day i.z{background:var(--edge)}
+.day small{font-size:.72rem;color:var(--sub);margin-top:4px;white-space:nowrap}
+.day em{font-style:normal;font-size:.74rem;color:var(--sub)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--edge)}
+.row:first-child{border-top:0}
+.row .t{min-width:0;overflow-wrap:anywhere}
+.row .t small{display:block;color:var(--sub);font-size:.82rem}
+.pill{flex:none;font-size:.82rem;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.pill.g{background:var(--goodbg);color:var(--good)}
+.pill.w{background:var(--warnbg);color:var(--warn)}
+.empty{color:var(--sub);margin:4px 0}
+.note{color:var(--sub);font-size:.85rem;margin-top:22px}
+#msg{margin:30px 0;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="home.html">← 回到首頁</a>
+<h1>我的進度</h1>
+<p class="hi" id="hi">讀取中…</p>
+<div id="msg" hidden></div>
+<div id="out" hidden>
+  <div class="stats" id="stats"></div>
+  <h2>最近 7 天每天做的題數</h2>
+  <div class="card"><div class="days" id="days"></div></div>
+  <h2>這週做了哪些科目</h2>
+  <div class="card" id="subj"></div>
+  <h2>進步了</h2>
+  <div class="card" id="imp"></div>
+  <h2>再加強一下</h2>
+  <div class="card" id="weak"></div>
+  <p class="note">只有你自己看得到這一頁。數字來自你交卷的測驗：「進步」是指這個單元以前常錯、這週錯變少；「再加強」是這週還在錯的單元。</p>
+</div>
+</main>
+<script>
+(function(){
+var SBU='https://gutffyfphtaqauzzyxyo.supabase.co',SBK='sb_publishable_h_1ZqwR68cVCz-x6tlKpPw_T-zyEzMN';
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function tok(){try{var t=localStorage.getItem('fc_st');return /^[0-9a-f]{48}$/.test(t||'')?t:null}catch(e){return null}}
+function say(t,link){var m=$('msg');m.hidden=false;m.textContent=t+' ';if(link){var a=el('a',null,link[0]);a.href=link[1];m.appendChild(a)}$('hi').textContent=''}
+function pct(o,t){return t>0?Math.round(o*100/t):null}
+function stat(v,l,d){var s=el('div','stat');s.appendChild(el('b',null,v));s.appendChild(el('span',null,l));if(d){s.appendChild(el('div','delta '+d[0],d[1]))}return s}
+function render(r){
+  $('hi').textContent=(r.name?r.name+'，':'')+'這是你最近的學習紀錄。';
+  var w=r.week||{},p=r.prev||{},a=pct(w.ok,w.total),pa=pct(p.ok,p.total);
+  var st=$('stats');
+  st.appendChild(stat(String(w.total||0),'本週題數',p.total!=null&&(w.total||0)!==(p.total||0)?[(w.total||0)>(p.total||0)?'up':'dn',(w.total||0)>(p.total||0)?'比上週多 '+((w.total||0)-(p.total||0)):'比上週少 '+((p.total||0)-(w.total||0))]:null));
+  st.appendChild(stat(a==null?'—':a+'%','答對率',a!=null&&pa!=null&&a!==pa?[a>pa?'up':'dn',(a>pa?'比上週高 ':'比上週低 ')+Math.abs(a-pa)+'%']:null));
+  st.appendChild(stat(String(r.streak||0),'連續天數',w.days?[ 'up','本週練習 '+w.days+' 天']:null));
+  var dy=r.days||[],mx=1;dy.forEach(function(d){mx=Math.max(mx,d.n||0)});
+  var D=$('days');dy.forEach(function(d){var c=el('div','day');if(d.n)c.appendChild(el('em',null,String(d.n)));var b=el('i',d.n?'':'z');b.style.height=Math.max(3,Math.round((d.n||0)*84/mx))+'px';c.appendChild(b);c.appendChild(el('small',null,d.d));D.appendChild(c)});
+  var S=$('subj');var ss=r.subjects||[];if(!ss.length)S.appendChild(el('p','empty','這週還沒有交卷的測驗。做一份測驗，這裡就會出現。'));
+  ss.forEach(function(x){var row=el('div','row');var t=el('div','t',x.subject);t.appendChild(el('small',null,x.quizzes+' 份測驗・'+x.total+' 題'));row.appendChild(t);var q=pct(x.ok,x.total);row.appendChild(el('span','pill '+(q>=80?'g':'w'),'答對 '+q+'%'));S.appendChild(row)});
+  var I=$('imp');var im=r.improved||[];if(!im.length)I.appendChild(el('p','empty','目前還沒有明顯進步的單元，多練習幾次就會看到。'));
+  im.forEach(function(x){var row=el('div','row');var t=el('div','t',x.unit);t.appendChild(el('small',null,x.subject));row.appendChild(t);row.appendChild(el('span','pill g','錯 '+x.before+' → '+x.now+' 題'));I.appendChild(row)});
+  var W=$('weak');var wk=r.weak||[];if(!wk.length)W.appendChild(el('p','empty',ss.length?'這週沒有特別需要加強的單元，繼續保持！':'做幾份測驗後，這裡會告訴你哪些單元還要再練。'));
+  wk.forEach(function(x){var row=el('div','row');var t=el('div','t',x.unit);t.appendChild(el('small',null,x.subject));row.appendChild(t);row.appendChild(el('span','pill w','這週錯 '+x.recent+' 題'));W.appendChild(row)});
+  $('out').hidden=false;
+}
+var t=tok();
+if(!t){say('請先用 PIN 碼登入。',['回首頁登入','home.html'])}
+else{
+  fetch(SBU+'/rest/v1/rpc/student_my_progress',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({p_token:t})})
+   .then(function(r){return r.json()}).then(function(j){
+     if(j&&j.ok)render(j);
+     else if(j&&j.why==='login')say('登入已過期，請重新登入。',['回首頁登入','home.html']);
+     else say('讀取失敗，請稍後再試。');
+   }).catch(function(){say('連線失敗，請檢查網路後再試。')});
+}
+})();
+</script>
+</body>
+</html>

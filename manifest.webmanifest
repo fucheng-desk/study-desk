@@ -3,12 +3,12 @@
  "short_name": "府城讀書桌",
  "description": "台南國中重點整理、線上測驗與錯題本",
  "lang": "zh-Hant",
- "start_url": "./index.html",
+ "start_url": "./home.html",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#050505",
- "theme_color": "#0c182d",
+ "background_color": "#F2EADF",
+ "theme_color": "#F2EADF",
  "icons": [
   {
    "src": "favicon-192.png",

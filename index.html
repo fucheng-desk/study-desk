@@ -1,4 +1,4 @@
-<head><script id="fcth0">try{var t=localStorage.getItem("fc_theme")||"warm";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"smoke":"warm";if(t!=="warm")document.documentElement.setAttribute("data-ftheme",t)}catch(e){}</script><script>(function(){try{var h=location.hash,r=document.referrer,o=location.origin;if(!h&&(!r||r.indexOf(o)!==0)&&!sessionStorage.getItem("fc_noredir")){location.replace("home.html")}}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="google-site-verification" content="rjjkce7EWxgu893J29qwIsd9653apvBzeGyV6NsiNZg" /><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0c182d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="府城讀書桌"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>府城讀書桌 學校版</title>
+<head><script id="fcth0">try{var t=localStorage.getItem("fc_theme")||"warm";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"smoke":"warm";if(t!=="warm")document.documentElement.setAttribute("data-ftheme",t)}catch(e){}</script><script>(function(){try{var h=location.hash,r=document.referrer,o=location.origin;if(!h&&(!r||r.indexOf(o)!==0)&&!sessionStorage.getItem("fc_noredir")){location.replace("home.html")}}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="google-site-verification" content="rjjkce7EWxgu893J29qwIsd9653apvBzeGyV6NsiNZg" /><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F2EADF"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="府城讀書桌"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>府城讀書桌 學校版</title>
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style id="fcss">
@@ -76,8 +76,133 @@ html,body{margin:0;min-height:100%;background:#050505;color:var(--ink);font:16px
     var rd=r.body.getReader(),ch=[],got=0;
     return (function pump(){return rd.read().then(function(o){
       if(o.done)return;
-      ch.push(o.value);got+=o.value.length;set(.9*got/n);return pump()})})().then(function(){
+      ch.push(o.value);got+=o.value.length;set(.9*got/n);try{var el=(Date.now()-t0)/1000;if(el>1.2&&got<n){var rem=Math.ceil((n-got)/(got/el));$('ldt').textContent=LBL[sec]+(rem>=2?'（約需 '+(rem>90?'1 分鐘以上':rem+' 秒')+'）':'')}}catch(e){}return pump()})})().then(function(){
       var all=new Uint8Array(got),p=0;ch.forEach(function(c){all.set(c,p);p+=c.length});return new TextDecoder().decode(all)})
   }).then(finish).catch(fail);
 })();
 </script>
+<style id="fcnight">/* 選單與外觀面板要蓋在會考專區重點整理面板之上 */
+html body #nm-p,html body #uimenu-p{z-index:2147483600}
+/* 題目裡的表格在手機上太寬時，改成表格本身左右滑動，不撐破版面 */
+html body #main .q table,html body #hkp table.wide-fix{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* 詳解在 iPhone 上被「漂亮換行」擠成窄欄，改回一般換行 */
+html body #main .q .exp,html body #main .q .fb{text-wrap:wrap}
+/* 輸入框字小於 16px 時 iPhone 會自動放大畫面，造成右邊被切掉 */
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]),html body textarea,html body select{font-size:16px!important}
+
+/* 歷屆題出處標籤和題型標籤之間留一點空隙，換行時各自完整一行 */
+html body #main .q .tag + div[style*="inline-block"]{margin-left:6px!important;vertical-align:top}</style><script id="fcnightjs">(function(){function c(){var t=document.documentElement.getAttribute('data-ftheme');var col=t==='smoke'?'#1F1B18':t==='fog'?'#12161C':'#F2EADF';document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute('content',col)})}c();try{new MutationObserver(c).observe(document.documentElement,{attributes:true,attributeFilter:['data-ftheme']})}catch(e){}})();
+/* 選項超過 5 個時，第 6 個以後的代號原本顯示 (undefined)，改成 (F)(G)… */
+(function(){var q=0;function fx(){q=0;document.querySelectorAll('button.opt').forEach(function(b){if(b.textContent.indexOf('(undefined)')<0)return;var m=(b.getAttribute('onclick')||'').match(/pick\(\d+,(\d+)\)/);if(!m)return;var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),t;while(t=w.nextNode()){if(t.nodeValue.indexOf('(undefined)')>=0){t.nodeValue=t.nodeValue.replace('(undefined)','('+String.fromCharCode(65+ +m[1])+')');break}}})}
+try{new MutationObserver(function(){if(!q){q=1;(window.requestAnimationFrame||setTimeout)(fx)}}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
+/* 歷屆題：題號單獨一行、出處標籤在下 → 改成標籤在上、題號接在題目前；x^2 改成上標 */
+(function(){var q=0;
+function badge(e){return e&&e.tagName==='DIV'&&/inline-block/.test(e.getAttribute('style')||'')}
+function fixNum(){document.querySelectorAll('#main .q > p').forEach(function(p){var b=p.firstElementChild;if(!b||b.tagName!=='B'||!/^\d+\.$/.test(p.textContent.trim()))return;var bd=p.nextElementSibling;if(!badge(bd))return;var tx=bd.nextElementSibling;p.parentNode.insertBefore(bd,p);if(tx&&tx.tagName==='DIV'&&!badge(tx)){tx.insertBefore(document.createTextNode(' '),tx.firstChild);tx.insertBefore(b,tx.firstChild);p.parentNode.removeChild(p)}})}
+function sup(t){return document.createElement('sup').appendChild(document.createTextNode(t)).parentNode}
+function fixCaret(){var w=document.createTreeWalker(document.getElementById('main')||document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode()){if(n.nodeValue.indexOf('^')>=0&&!(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('script,style,textarea,input')))L.push(n)}
+ L.forEach(function(n){var v=n.nodeValue,par=n.parentNode;if(!par)return;
+  var m=/^([\s\S]*?)\^(\d+|[a-z])([\s\S]*)$/.exec(v);
+  if(m){var f=document.createDocumentFragment();if(m[1])f.appendChild(document.createTextNode(m[1]));f.appendChild(sup(m[2]));if(m[3])f.appendChild(document.createTextNode(m[3]));par.replaceChild(f,n);return}
+  if(/\^$/.test(v)){var nx=n.nextSibling,t=nx;while(t&&t.nodeType===1&&t.firstChild)t=t.firstChild;if(t&&t.nodeType===3){var mm=/^(\d+|[a-z])/.exec(t.nodeValue);if(mm){t.nodeValue=t.nodeValue.slice(mm[1].length);n.nodeValue=v.slice(0,-1);par.insertBefore(sup(mm[1]),n.nextSibling)}}}})}
+function fixTag(){document.querySelectorAll('#main .q .tag').forEach(function(t){if(t.textContent.indexOf('（題庫：含歷屆基測、會考）')<0)return;t.textContent=t.textContent.replace('（題庫：含歷屆基測、會考）','').replace(/\s+/g,' ').trim()})}
+function run(){q=0;try{fixTag()}catch(e){}try{fixNum()}catch(e){}try{fixCaret()}catch(e){}}
+try{new MutationObserver(function(){if(!q){q=1;setTimeout(run,40)}}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
+(function(){var Z='​';
+var X={
+'學生':['生徒','학생','Student'],'會考生':['受験生','수험생','Exam student'],'學校':['学校','학교','School'],
+'個單元':['単元','개 단원','units'],'選一個科目':['科目を選んで','과목을 골라','Pick a subject and'],
+'每個科目都依課本版本、年級與學期整理':['各科目とも教科書の版・学年・学期ごとに整理して','모든 과목을 교과서 판본·학년·학기별로 정리해','Every subject is sorted by textbook edition, grade and term'],
+'七、八、九':['中1・中2・中3','중1·중2·중3','Grades 7–9'],'七、八年級':['中1・中2','중1·중2','Grades 7–8'],
+'國中線上測驗與錯題本：依各科、各年級的段考範圍出題，作答後立即看詳解，答錯的題目會自動收進錯題本，方便':['オンラインテストと間違いノート：科目・学年ごとに定期テストの範囲から出題し、答えたらすぐ解説が見られます。間違えた問題は自動で間違いノートに入り、','온라인 시험과 오답 노트: 과목·학년별 정기고사 범위에서 출제하고, 답하면 바로 해설을 볼 수 있어요. 틀린 문제는 오답 노트에 자동으로 모여','Online quizzes and a mistakes notebook: questions follow each subject and grade’s test scope, with explanations right after you answer. Wrong answers go into the notebook automatically'],
+'國中重點整理：依各科、各年級整理課本重點、易錯觀念與圖表，點開單元就能快速複習，適合段考前':['要点まとめ：科目・学年ごとに教科書の要点、間違えやすい考え方、図表を整理。単元を開けばすぐ復習でき、定期テスト前の','핵심 정리: 과목·학년별로 교과서 핵심, 헷갈리기 쉬운 개념, 도표를 정리했어요. 단원을 열면 바로 복습할 수 있어 정기고사 전','Key notes: textbook essentials, common mistakes and diagrams by subject and grade. Open a unit for a quick review, handy before'],
+'內容有問題或使用':['内容や使い方に','내용이나 사용법에','Questions about the content'],
+'如果內容刊載有問題，歡迎加入官方 LINE 詢問，會由專人一對一':['内容に問題があれば、公式 LINE からお問い合わせください。担当者が','내용에 문제가 있으면 공식 LINE으로 문의하세요. 담당자가','If something in the content looks wrong, ask us on our official LINE and a staff member will'],
+'如果 PIN 碼有問題，例如登入後顯示的不是自己的名字，或不是自己就讀的學校，請加入官方 LINE，或直接跟':['PIN に問題がある場合（ログイン後に自分の名前や学校が表示されないなど）は、公式 LINE から、または直接','PIN에 문제가 있으면(로그인 후 내 이름이나 학교가 아니면) 공식 LINE이나','If your PIN has a problem (for example, the name or school shown after login isn’t yours), message us on LINE or'],
+'如果 PIN 碼有問題，例如登入後顯示的不是自己的名字，或不是自己就讀的學校，請':['PIN に問題がある場合（ログイン後に自分の名前や学校が表示されないなど）は、公式 LINE から、または直接','PIN에 문제가 있으면(로그인 후 내 이름이나 학교가 아니면) 공식 LINE이나','If your PIN has a problem (for example, the name or school shown after login isn’t yours), message us on LINE or'],
+'💬 加入 LINE 官方帳號詢問':['💬 公式 LINE で質問する','💬 공식 LINE으로 문의하기','💬 Ask us on LINE'],
+'© 2026 府城讀書桌　版權所有':['© 2026 府城讀書桌　無断転載禁止','© 2026 府城讀書桌　모든 권리 보유','© 2026 府城讀書桌 · All rights reserved'],
+'本站內容與題庫未經授權，不得轉載、截圖散布、重':['本サイトの内容と問題を、許可なく転載・スクリーンショットで配布・複製・','이 사이트의 내용과 문제는 허가 없이 전재·캡처 배포·복제·','Site content and questions may not be reposted, shared as screenshots, copied'],
+'你已看過':['既読','읽음','read'],'個':['単元','개','units'],'複習清單':['復習リスト','복습 목록','Review list'],
+'範圍：':['範囲：','범위:','Scope:'],'細分：':['分野：','세부:','Topic:'],'▶ 繼續上次：':['▶ 前回の続き：','▶ 이어서 보기:','▶ Continue:'],
+'段考範圍請照學校老師公布的進度勾選。':['定期テストの範囲は、先生が発表した進度に合わせてチェックしてください。','정기고사 범위는 선생님이 알려 준 진도에 맞춰 체크하세요.','Tick the units your teacher announced for the test.'],
+'基測／會':['基測・会','기본학력·학력평가','Past national exam'],
+'難易度沒有人工標記，是在目前範圍內依題目來源（單元題、段考卷、歷屆／綜合題':['難易度は手作業で付けたものではなく、今の範囲の中で出典（単元問題・定期テスト・過去問／総合問題','난이도는 사람이 직접 매긴 것이 아니라, 현재 범위 안에서 출처(단원 문제·정기고사·역대/종합 문제','Difficulty is not hand-labelled: within the current scope, questions are ranked by source (unit, test paper, past/mixed'],
+'題幹長度、有無圖表和題型排序，分成基礎、中等、進階三':['問題文の長さ・図表の有無・形式で並べ、基礎・標準・発展の3','문제 길이·도표 유무·유형으로 정렬해 기초·중간·심화 3','question length, figures and type, then split into basic, medium and advanced'],
+'目前範圍和題型共有':['今の範囲と形式で','현재 범위와 유형으로','This scope and type have'],'題':['問','문제','questions'],
+'設定好題數和題型，按「出題」':['問題数と形式を決めて「出題する」を押すと','문제 수와 유형을 정하고 "출제"를 누르면','Set the number and type, then press “Start”'],
+'本次':['今回','이번','This time:'],'分':['点','점','points'],
+'時間':['日時','시간','Date'],'考試':['試験','시험','Quiz'],'分數':['点数','점수','Score'],'答對':['正解','정답','Correct'],'用時':['所要時間','걸린 시간','Time'],'限時':['制限時間','제한 시간','Limit'],'不限':['制限なし','제한 없음','None'],
+'用錯題重新':['間違えた問題で','오답으로 다시','Practise your mistakes'],
+'在錯題練習中答對交卷後，這些題目會從錯題本':['間違い練習で正解して提出すると、その問題は間違いノートから','오답 연습에서 맞히고 제출하면 그 문제는 오답 노트에서','Answer them correctly in a mistakes practice and submit, and they will be'],
+'會考專區題庫共收錄':['会考ゾーンの収録：','국가 학력평가 코너 수록:','Exam zone bank:'],
+'請先選擇':['先に科目を','먼저 과목을','Choose a subject'],
+'會考總覽':['会考の概要','국가 학력평가 개요','Exam overview'],'歷屆命題率':['過去の出題率','역대 출제율','Past question rates'],'文意答題技巧':['読解問題のコツ','독해 문제 요령','Reading tips'],'準備建議':['準備のアドバイス','준비 조언','Study advice'],'作文總覽':['作文の概要','작문 개요','Essay overview'],'歷屆作文題':['過去の作文題','역대 작문 문제','Past essay prompts'],'作文技巧':['作文のコツ','작문 요령','Essay tips'],
+'1200 單字':['1200 単語','1200 단어','1200 words'],'一字多義':['多義語','다의어','Multiple meanings'],'易混淆單字':['紛らわしい単語','헷갈리는 단어','Confusable words'],'片語動詞':['句動詞','구동사','Phrasal verbs'],'重點文法':['重要文法','핵심 문법','Key grammar'],'易混淆文法':['紛らわしい文法','헷갈리는 문법','Confusable grammar'],'時事閱讀':['時事読解','시사 독해','Current-affairs reading'],'英聽音檔':['リスニング音声','듣기 음원','Listening audio'],
+'各科趨勢':['分野別の傾向','분야별 추세','Trends by subject'],'各章重點':['章ごとの要点','장별 핵심','Key points by chapter'],
+'歷史':['歴史','역사','History'],'理化':['理科（物理・化学）','물리·화학','Physics & Chemistry'],'生物':['生物','생물','Biology'],'地科':['地学','지구과학','Earth science'],'地球科學':['地学','지구과학','Earth science'],'地理':['地理','지리','Geography'],'公民':['公民','공민','Civics'],
+'前往國中重點整理':['中学の要点まとめへ','중학 핵심 정리로','Go to key notes'],'前往國中線上測驗':['中学オンラインテストへ','중학 온라인 시험으로','Go to online quiz'],'前往會考專區':['会考ゾーンへ','국가 학력평가 코너로','Go to exam zone']
+};
+/* 被「不斷行」包起來的句尾：只有前一段是指定開頭時才翻 */
+var T={
+'開始':[['選一個科目'],['始めよう',' 시작하세요',' start']],
+'好了。':[['每個科目都依課本版本、年級與學期整理'],['あります。','두었어요.','.']],
+'年級':[['七、八、九'],[Z,Z,Z]],
+'反覆練習。':[['國中線上測驗與錯題本：依各科、各年級的段考範圍出題，作答後立即看詳解，答錯的題目會自動收進錯題本，方便'],['何度も練習できます。','반복해서 연습할 수 있어요.',' for repeated practice.']],
+'回頭檢查。':[['國中重點整理：依各科、各年級整理課本重點、易錯觀念與圖表，點開單元就能快速複習，適合段考前'],['見直しに便利です。','점검하기 좋아요.',' tests.']],
+'上有疑問？':[['內容有問題或使用'],['質問がありますか？','궁금한 점이 있나요?',' or how to use the site?']],
+'線上服務。':[['如果內容刊載有問題，歡迎加入官方 LINE 詢問，會由專人一對一'],['個別に対応します。','1:1로 답해 드려요.',' reply one-on-one.']],
+'老師反應。':[['如果 PIN 碼有問題，例如登入後顯示的不是自己的名字，或不是自己就讀的學校，請加入官方 LINE，或直接跟','如果 PIN 碼有問題，例如登入後顯示的不是自己的名字，或不是自己就讀的學校，請'],['先生に伝えてください。','선생님께 알려 주세요.',' tell your teacher.']],
+'製或改作':[['本站內容與題庫未經授權，不得轉載、截圖散布、重'],['改変することを禁じます。','변형할 수 없습니다.',' or adapted without permission.']],
+'考題：':[['基測／會'],['会考の問題：','고 문제:',' questions:']],
+'等份。':[['題幹長度、有無圖表和題型排序，分成基礎、中等、進階三'],['つに分けています。','단계로 나눴어요.',' thirds.']],
+'可抽。':[['題','目前範圍和題型共有'],['から出題できます。','를 뽑을 수 있어요.',' available.']],
+'開始。':[['設定好題數和題型，按「出題」'],['始まります。','시작돼요.',' to begin.']],
+'題本。':[[/已加入錯$/,/を間違い$/,/를 오답$/,/added to the$/],['ノートに追加しました。',' 노트에 넣었어요.',' mistakes notebook.']],
+'練習':[['用錯題重新'],['もう一度練習','연습하기',' again']],
+'移除。':[['在錯題練習中答對交卷後，這些題目會從錯題本'],['削除されます。','빠져요.',' removed from the notebook.']],
+'科目':[['請先選擇'],['選んでください',' 고르세요',' first']]
+};
+var R=[
+[/^早安，(.+)$/,['おはよう、$1','좋은 아침이에요, $1','Good morning, $1']],
+[/^午安，(.+)$/,['こんにちは、$1','안녕하세요, $1','Good afternoon, $1']],
+[/^晚安，(.+)$/,['こんばんは、$1','좋은 저녁이에요, $1','Good evening, $1']],
+[/^(.+)題庫共收錄$/,['$1の問題集：','$1 문제 은행:','$1 question bank:']],
+[/^(.+)共收錄$/,['$1の収録：','$1 수록:','$1 notes:']],
+[/^已選 (\d+)\/(\d+) 個單元（點開調整）$/,['$1/$2 単元を選択中（タップで調整）','$1/$2 단원 선택됨(눌러서 조정)','$1/$2 units selected (tap to adjust)']],
+[/^\/ (\d+) 題答對）　用時$/,['/ $1 問正解）　所要時間','/ $1문제 정답)　걸린 시간','/ $1 correct)　Time']],
+[/^答錯或沒作答的 (\d+) 題已加入錯$/,['間違えた・未回答の $1 問を間違い','틀리거나 안 푼 $1문제를 오답','$1 wrong or unanswered questions were added to the']],
+[/^(\d+) \/ (\d+) 題答對（已作答 (\d+) 題）$/,['$1 / $2 問正解（回答済み $3 問）','$1 / $2문제 정답(푼 문제 $3개)','$1 / $2 correct ($3 answered)']],
+[/^錯題本：共 (\d+) 題$/,['間違いノート：全 $1 問','오답 노트: 총 $1문제','Mistakes: $1 questions']],
+[/^共測驗 (\d+) 次，平均 ([\d.]+) 分$/,['受験 $1 回、平均 $2 点','시험 $1회, 평균 $2점','$1 quizzes, average $2 points']],
+[/^本次 ([\d.]+) 分$/,['今回 $1 点','이번 $1점','Score: $1']],
+[/^共測驗 (\d+) 次，平均$/,['受験 $1 回、平均','시험 $1회, 평균','$1 quizzes, average']],
+[/^([\d.]+) 分$/,['$1 点','$1점','$1 pts']],
+[/^(\d+) 年特色$/,['$1年の特徴','$1년 특징','Year $1 highlights']],
+[/^(.{1,4})怎麼讀$/,['$1の勉強法','$1 공부법','How to study $1']]
+];
+var LI={ja:0,ko:1,en:2};
+function prevText(n){var e=n.parentNode;while(e&&e.nodeType===1&&!(e.getAttribute('style')||'').match(/nowrap/)&&!(e.classList&&e.classList.contains('nob')))e=e.parentNode;if(!e||e.nodeType!==1)return null;
+ while(e&&e.nodeType===1&&e.parentNode&&(e.parentNode.getAttribute&&((e.parentNode.getAttribute('style')||'').match(/nowrap/)||e.parentNode.classList.contains('nob'))))e=e.parentNode;
+ var t='';for(var q=e.previousSibling;q;q=q.previousSibling){if(q.nodeName==='BR')break;t=(q.textContent||'')+t;if(t.length>400)break}return t.replace(/\s+$/,'').replace(/^\s+/,'')}
+window.__FCRX=function(k,lang,n){var i=LI[lang];if(i===undefined)return null;
+ if(n&&T[k]){var pt=prevText(n);if(pt!==null){var heads=T[k][0];for(var h=0;h<heads.length;h++){var hd=heads[h];
+   if(hd instanceof RegExp){if(hd.test(pt))return T[k][1][i];continue}
+   var tx=X[hd]&&X[hd][i];if(pt.slice(-hd.length)===hd||(tx&&pt.slice(-tx.length)===tx))return T[k][1][i]}}}
+ if(X[k])return X[k][i];
+ for(var j=0;j<R.length;j++){if(R[j][0].test(k))return k.replace(R[j][0],R[j][1][i])}
+ return null};
+})();
+/* 會考專區加密圖片／音檔：登入解鎖後，把 fe:名稱 換成在手機上解密的暫存網址 */
+(function(){var K=null,C={},q=0,BASE=location.pathname.indexOf('/hz/')>=0?'e/':'hz/e/';
+function get(n){if(!C[n])C[n]=fetch(BASE+n+'.bin').then(function(r){if(!r.ok)throw new Error('fe '+r.status);return r.arrayBuffer()}).then(function(b){return crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},K,new Uint8Array(b,12))}).then(function(p){return URL.createObjectURL(new Blob([p],n.indexOf('a_')===0?{type:'audio/mpeg'}:{}))});C[n].catch(function(){delete C[n]});return C[n]}
+function nm(v){var m=/^fe:([\w-]+)/.exec(v||'');return m&&m[1]}
+function scan(){q=0;if(!K)return;
+ document.querySelectorAll('[src^="fe:"]').forEach(function(el){var n=nm(el.getAttribute('src'));if(!n||el.__fe===n)return;el.__fe=n;get(n).then(function(u){if(el.getAttribute('src')==='fe:'+n)el.setAttribute('src',u)})});
+ document.querySelectorAll('img[data-fe]').forEach(function(el){var n=el.getAttribute('data-fe');if(!n||el.__fe===n)return;el.__fe=n;get(n).then(function(u){if(el.getAttribute('data-fe')===n)el.setAttribute('src',u)})});
+ document.querySelectorAll('[data-u^="fe:"]').forEach(function(el){var n=nm(el.getAttribute('data-u'));if(!n||el.__feu===n)return;el.__feu=n;get(n).then(function(u){if(el.getAttribute('data-u')==='fe:'+n)el.setAttribute('data-u',u)})});
+ document.querySelectorAll('[style*="#fe="]').forEach(function(el){var st=el.getAttribute('style');if(el.__fes===st)return;el.__fes=st;var ns=[],re=/url\((data:image\/gif;base64,[^#)]*)#fe=([\w-]+)\)/g,m,ms=[];while(m=re.exec(st)){ms.push(m[0]);ns.push(m[2])}if(!ns.length)return;
+  Promise.all(ns.map(get)).then(function(us){var s2=el.getAttribute('style');if(s2!==st)return;ms.forEach(function(x,i){s2=s2.split(x).join('url('+us[i]+')')});el.__fes=s2;el.setAttribute('style',s2)})});}
+function kick(){if(!q){q=1;setTimeout(scan,30)}}
+window.__fcIK=function(k){K=k;kick()};if(window.__fcIKq){K=window.__fcIKq;try{delete window.__fcIKq}catch(e){window.__fcIKq=null}}
+try{new MutationObserver(kick).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','data-u','data-fe']})}catch(e){}kick()})();</script>
