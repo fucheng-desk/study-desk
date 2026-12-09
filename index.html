@@ -54,7 +54,7 @@ html,body{margin:0;min-height:100%;background:#050505;color:var(--ink);font:16px
     try{css+=document.getElementById('fcld2').textContent.replace(/#ld\b/g,'#fcov')}catch(e){}
     var h=$('ld').outerHTML.replace('id="ld"','id="fcov"').replace(/id="ldt"/,'id="fcot"').replace(/id="ldp"/,'id="fcop"').replace(' class="fcst"','').replace(/(id="fcot">)[^<]*/,'$1正在登入');
     var js='(function(){var o=document.getElementById("fcov");if(!o)return;var t0=Date.now(),fin=false;function end(ok){if(fin)return;fin=true;clearInterval(iv);if(ok){o.classList.add("fcst");setTimeout(function(){o.classList.add("fcout");setTimeout(function(){o.remove()},200)},640)}else{o.classList.add("fcout");setTimeout(function(){o.remove()},200)}}'
-     +'var iv=setInterval(function(){var a=document.getElementById("app"),m=document.getElementById("gmsg");if(a&&window.__FCOK&&getComputedStyle(a).display!=="none")return end(true);if(m&&m.textContent&&m.textContent!=="登入中…"&&m.textContent!=="確認中…"&&m.textContent.indexOf("請輸入")<0&&(m.textContent.indexOf("請先到")<0||Date.now()-t0>4000))return end(false);if(Date.now()-t0>20000)end(false)},150)})();';
+     +'var iv=setInterval(function(){var a=document.getElementById("app"),m=document.getElementById("gmsg");if(a&&window.__FCOK&&getComputedStyle(a).display!=="none")return end(true);if(m&&m.textContent&&m.textContent!=="登入中…"&&m.textContent!=="確認中…"&&m.textContent.indexOf("請輸入")<0&&(m.textContent.indexOf("請先到")<0||(!window.__FCAUTO&&Date.now()-t0>4000)))return end(false);if(Date.now()-t0>(window.__FCAUTO?60000:20000))end(false)},150)})();';
     return '<style id="fcovcss">'+css+'</style>'+h+'<scr'+'ipt>'+js+'<\/scr'+'ipt>';
   }
   function finish(t){
