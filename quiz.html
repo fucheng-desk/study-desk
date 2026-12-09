@@ -1554,7 +1554,8 @@ var G={zh:'本網站由儒苑補習班-東安分校管轄',ja:'本サイトは�
     if(typeof finish!=='function'||window.__fchwWrap)return;window.__fchwWrap=1;clearInterval(wt);
     var f0=finish;finish=function(){var was=S.fin,r=f0.apply(this,arguments);
       try{if(!was&&S.fin&&S.res&&S.hwId&&S.sub===A.subject&&S.mode===A.mode&&tok()){var full=S.quiz.length>=(A.n||10)||S.quiz.length>=pool().length;
-        if(full)fetch(SBU+'/rest/v1/rpc/student_asg_report',{method:'POST',headers:{'apikey':SBK,'Content-Type':'application/json'},body:JSON.stringify({p_token:tok(),p_id:S.hwId,p_ok:S.res.ok,p_total:S.res.total})}).catch(function(){})}}catch(e){}
+        if(full){var wl=[],sn={};S.quiz.forEach(function(q,i){if(!q||q.ty=='k')return;if(S.ans[i]!==undefined&&S.ok[i])return;var t=String(q.q==null?'':q.q).replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim().slice(0,300);if(!t||sn[t])return;sn[t]=1;wl.push({t:String(q.t==null?'':q.t).slice(0,60),q:t})});}
+        if(full)fetch(SBU+'/rest/v1/rpc/student_asg_report',{method:'POST',headers:{'apikey':SBK,'Content-Type':'application/json'},body:JSON.stringify({p_token:tok(),p_id:S.hwId,p_ok:S.res.ok,p_total:S.res.total,p_wrong:wl})}).catch(function(){})}}catch(e){}
       return r};
   },300);
   var tries=0,t=setInterval(function(){
