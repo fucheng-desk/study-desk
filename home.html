@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="hub-css">
+<!doctype html><html lang="zh-Hant"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(){try{var t=localStorage.getItem('fc_theme')||'warm',h=document.documentElement;if(t==='system')return;h.setAttribute('data-theme',t==='smoke'||t==='fog'?'dark':'light');if(t!=='warm')h.setAttribute('data-ftheme',t)}catch(e){}})()</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="hub-css">
 body.in .pub{display:none}
 body.in.showhelp .pub.help{display:block}
 body:not(.in) .hub{display:none}
@@ -575,7 +575,7 @@ $('cancel').onclick=close;
 $('modal').addEventListener('click',function(e){if(e.target===$('modal'))close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 $('pshow').onclick=function(){var p=$('pin'),h=p.type==='password';p.type=h?'text':'password';this.textContent=h?'隱藏':'顯示';this.setAttribute('aria-label',(h?'隱藏':'顯示')+' PIN 碼')};
-$('pin').addEventListener('input',function(e){try{if(this.value.length===7&&(!e.inputType||e.inputType==='insertReplacementText')){if($('lform').requestSubmit)$('lform').requestSubmit();else $('go').click()}}catch(x){}});
+/* 瀏覽器自動填入 PIN 後不會自動登入，要按「登入」 */
 $('lform').addEventListener('submit',async function(e){e.preventDefault();if(await doLogin($('pin').value)){setTimeout(function(){$('pin').value='';$('pin').type='password';$('pshow').textContent='顯示'},400);close()}});
 $('logout').onclick=function(){user=null;pin='';lset(KEY,null);stOut();paint()};
 document.querySelectorAll('[data-open="help"]').forEach(function(a){a.addEventListener('click',function(){var d=document.querySelector('#help details');if(d)d.open=true})});
