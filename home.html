@@ -184,7 +184,7 @@ p{margin:0;text-wrap:pretty}
 .msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}.msg.info{color:var(--ink)}
 .box .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 
-#progdoor,.door.lone{grid-column:1/-1}
+.door.lone{grid-column:1/-1}
 @media (max-width:760px){.door.lone{grid-column:auto}}
 @media (max-width:760px){
   .hero{grid-template-columns:minmax(0,1fr);gap:20px}
@@ -326,17 +326,17 @@ p{margin:0;text-wrap:pretty}
           <p>這週做了幾題、哪些單元進步了、哪些還要再加強。</p>
           <div class="go"><a class="btn y" href="progress.html">看我的進度</a></div>
         </article>
-        <article class="door d3" data-lv="jr">
-          <span class="tag">九年級</span>
-          <h3><span class="ic" aria-hidden="true">考</span>會考專區</h3>
-          <p>五科會考重點整理、答題技巧和備考建議，不分課本版本。</p>
-          <div class="go"><a class="btn y" data-site="hz" data-lv="jr">進入會考專區</a></div>
-        </article>
         <article class="door d6" data-lv="jr">
           <span class="tag">九年級</span>
           <h3><span class="ic" aria-hidden="true">題</span>會考線上測驗</h3>
           <p>直接練歷屆會考題，交卷後看解析。</p>
           <div class="go"><a class="btn y" data-site="hz" data-go="quiz" data-lv="jr">進入會考線上測驗</a></div>
+        </article>
+        <article class="door d3" data-lv="jr">
+          <span class="tag">九年級</span>
+          <h3><span class="ic" aria-hidden="true">考</span>會考專區</h3>
+          <p>五科會考重點整理、答題技巧和備考建議，不分課本版本。</p>
+          <div class="go"><a class="btn y" data-site="hz" data-lv="jr">進入會考專區</a></div>
         </article>
         <article class="door d4">
           <span class="tag">第一次來</span>
@@ -1106,10 +1106,10 @@ var G={zh:'本網站由儒苑補習班-東安分校管轄',ja:'本サイトは�
 })();</script><script>(function(){var D=document.querySelector('#hub .doors');if(!D)return;
 function vis(e){return !e.hidden&&getComputedStyle(e).display!=='none'}
 function fix(){var L=[].filter.call(D.children,vis),col=0;L.forEach(function(e){e.classList.remove('lone')});
- L.forEach(function(e,i){var full=e.id==='progdoor'||e.classList.contains('d3'),nx=L[i+1];
+ L.forEach(function(e,i){var full=e.classList.contains('d3'),nx=L[i+1];
   if(full){col=0;return}
   col=(col+1)%2;
-  if(col===1&&(!nx||nx.id==='progdoor'||nx.classList.contains('d3'))){e.classList.add('lone');col=0}})}
+  if(col===1&&(!nx||nx.classList.contains('d3'))){e.classList.add('lone');col=0}})}
 var t=0;function q(){clearTimeout(t);t=setTimeout(fix,30)}
 try{new MutationObserver(q).observe(D,{attributes:true,subtree:true,attributeFilter:['hidden','style']})}catch(e){}
 window.addEventListener('resize',q);document.addEventListener('DOMContentLoaded',q);setTimeout(fix,300);setTimeout(fix,1500)})();</script>
