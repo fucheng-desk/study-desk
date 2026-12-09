@@ -181,8 +181,11 @@ function vFl(box){rpc('dash_flags',{p_open:!showAll}).then(function(r){if(!r.ok)
  del.addEventListener('click',function(){var items=Object.keys(flSel).map(function(k){var f=flSel[k];return {student_id:f.student_id,qkey:f.qkey}});if(!items.length)return;
   if(!confirm('永久刪除所選的 '+items.length+' 筆「不會」紀錄？刪除後無法還原。'))return;
   del.disabled=true;rpc('staff_flags_delete',{p_items:items}).then(function(a){if(!a||a.ok===false){alert('刪除失敗：'+((a&&a.err)||'請再試一次'));upd();return}flSel={};scrMain()}).catch(function(){alert('網路不穩，沒有刪除成功。');upd()})});
- var c=h('div',{cls:'card'},[h('div',{cls:'row'},[h('button',{on:{click:function(){showAll=!showAll;flSel={};scrMain()}}},showAll?'只看未處理':'含已處理'),h('span',{cls:'sub'},'學生按「不會」的題目')]),
-  h('div',{cls:'row'},[alt,del,cnt])]);
+ var G='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px',B='width:100%;min-width:0;white-space:nowrap';
+ alt.style.cssText=B;del.style.cssText=B+';'+(del.getAttribute('style')||'');
+ var c=h('div',{cls:'card'},[h('p',{cls:'sub',style:'margin:0 0 10px'},'學生按「不會」的題目，預設只顯示還沒處理的。'),
+  h('div',{style:G},[h('button',{style:B,on:{click:function(){showAll=!showAll;flSel={};scrMain()}}},showAll?'只看未處理':'含已處理'),alt]),
+  h('div',{style:G},[del,cnt])]);
  if(!rows.length)c.appendChild(h('p',{cls:'sub'},'目前沒有。'));
  rows.forEach(function(f){var k=keyOf(f),cb=chk(!!flSel[k],function(on){if(on)flSel[k]=f;else delete flSel[k];upd()});boxes.push({k:k,c:cb});
   c.appendChild(h('div',{style:'display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--line);padding-top:8px;margin-top:8px'},[cb,
@@ -197,7 +200,7 @@ function vUnAll(box){rpc('dash_units',{p_days:days}).then(function(r){if(!r.ok)r
   if(!confirm('清除所選的 '+items.length+' 個弱點單元？這些單元的錯題次數會從現在起重新計算。學生自己的成績紀錄和錯題本不受影響，之後可以按「恢復已清除」。'))return;
   clr.disabled=true;rpc('dash_units_clear',{p_items:items}).then(function(a){if(!a||a.ok===false){alert('清除失敗：'+((a&&a.err)||'請再試一次'));upd();return}unSel={};scrMain()}).catch(function(){alert('網路不穩，沒有清除成功。');upd()})});
  var rst=h('button',{on:{click:function(){if(!confirm('恢復所有已清除的弱點單元？'))return;rpc('dash_units_restore').then(function(a){if(!a||a.ok===false){alert('恢復失敗');return}alert('已恢復 '+(a.n||0)+' 筆');unSel={};scrMain()})}}},'恢復已清除');
- var c=h('div',{cls:'card'},[h('div',{cls:'row'},[daysSel(),h('span',{cls:'sub'},'錯題次數最多的單元（含你範圍內全部學生）')]),h('div',{cls:'row'},[alt,clr,rst,cnt])]);
+ var c=h('div',{cls:'card'},[h('div',{cls:'row'},[daysSel(),h('span',{cls:'sub'},'錯題次數最多的單元（含你範圍內全部學生）')]),h('div',{style:'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px'},[alt,rst]),h('div',{style:'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px'},[clr,cnt])]);
  if(!rows.length)c.appendChild(h('p',{cls:'sub'},'目前沒有資料。'));else{var tb=h('table',null,[h('tr',null,['選','單元','科目','錯題次數','學生數'].map(function(x){return h('th',null,x)}))]);rows.forEach(function(u){var k=keyOf(u),cb=chk(!!unSel[k],function(on){if(on)unSel[k]=u;else delete unSel[k];upd()});boxes.push({k:k,c:cb});tb.appendChild(h('tr',null,[h('td',null,cb),h('td',null,u.unit),h('td',null,u.subject),h('td',null,u.n),h('td',null,u.students)]))});c.appendChild(h('div',{cls:'tw'},tb))}
  upd();box.appendChild(c)}).catch(softOut)}
 var unMode='all',unCls='';
@@ -216,15 +219,19 @@ function vUnClass(box){rpc('dash_class_list').then(function(r){if(!r.ok)return f
   rows.forEach(function(u,i){tb.appendChild(h('tr',null,[h('td',null,String(i+1)),h('td',null,[h('div',null,u.unit),h('div',{style:'height:5px;border-radius:3px;margin-top:4px;background:var(--bad);opacity:.55;width:'+Math.max(6,Math.round(u.n*100/mx))+'%'})]),h('td',null,u.subject),h('td',null,u.n),h('td',null,u.students+' / '+a.size)]))});
   c.appendChild(h('div',{cls:'tw'},tb))}).catch(softOut)}).catch(softOut)}
 var rvSt='',rvSub='',KN={notes:'重點整理',quiz:'題目（逐題）'};
+var rvSc='hj',rvG='7',rvT='上';
 function openPv(page){var w=null;try{w=window.open('about:blank','_blank')}catch(e){}
  function bad(m){if(w)try{w.close()}catch(e){}alert(m)}
  rpc('staff_preview_start').then(function(r){
   if(!r||!r.ok)return bad('開啟預覽失敗：'+((r&&r.err)||'請重新登入'));
-  try{localStorage.setItem('fc_st',r.token);localStorage.setItem('fc_pv','1')}catch(e){return bad('這個瀏覽器不能儲存登入資料，無法開啟預覽。')}
+  try{localStorage.setItem('fc_st',r.token);localStorage.setItem('fc_pv','1');localStorage.setItem('fc_pvk',String(Date.now()));if(page.indexOf('hz/')!==0)localStorage.setItem('fc_rvsel',JSON.stringify({sc:rvSc,g:rvG,t:rvT}));else localStorage.removeItem('fc_rvsel')}catch(e){return bad('這個瀏覽器不能儲存登入資料，無法開啟預覽。')}
   if(w)w.location.href=page;else location.href=page}).catch(function(){bad('開啟預覽失敗，請重新整理頁面。')})}
 function vRv(box){
+ var sS=mkSel(SCP().filter(function(x){return x[0]}),rvSc),gS=mkSel([['7','七年級'],['8','八年級'],['9','九年級']],rvG),tS=mkSel([['上','上學期'],['下','下學期']],rvT);
+ sS.addEventListener('change',function(){rvSc=sS.value});gS.addEventListener('change',function(){rvG=gS.value});tS.addEventListener('change',function(){rvT=tS.value});
  box.appendChild(h('div',{cls:'card'},[h('h3',null,'審查內容'),
-  h('p',{cls:'sub'},'打開學生頁面的預覽，選好版本（或會考專區）、科目、年級，再按畫面左下角的「審查」。重點整理以單元為單位標記；題目可以展開單元，一題一題看題幹、選項、答案和解析再標記「已審」或「有問題」。會考專區的重點整理、題目和總覽頁也都能審。預覽不會留下成績，也不會出現在學生名單。'),
+  h('p',{cls:'sub'},'先在下面選好版本、年級、學期，再開預覽，預覽會直接切到那個範圍（會考專區不用選）；在預覽裡也能再改。選好科目後，按畫面左下角的「審查」。重點整理以單元為單位標記；題目可以展開單元，一題一題看題幹、選項、答案和解析再標記「已審」或「有問題」。會考專區的重點整理、題目和總覽頁也都能審。預覽不會留下成績，也不會出現在學生名單。'),
+  h('div',{cls:'row'},[h('span',{cls:'sub'},'版本'),sS,h('span',{cls:'sub'},'年級'),gS,tS]),
   h('div',{cls:'row'},[h('button',{cls:'pri',on:{click:function(){openPv('notes.html')}}},'開啟重點整理預覽'),h('button',{cls:'pri',on:{click:function(){openPv('quiz.html')}}},'開啟題目預覽'),h('button',{cls:'pri',on:{click:function(){openPv('hz/index.html')}}},'開啟會考專區預覽')]),
   h('p',{cls:'sub'},'提醒：預覽會取代這個瀏覽器目前的學生登入，用完請在預覽頁面按「結束預覽」。'+(ME.role==='teacher'&&ME.subjects&&ME.subjects.length?'你可以審查的科目：'+ME.subjects.join('、')+'（全部年級）。':''))]));
  rpc('review_list',{p_status:rvSt||null,p_subject:rvSub||null}).then(function(r){
@@ -399,7 +406,8 @@ function parentLink(s){var ov=h('div',{style:'position:fixed;inset:0;background:
 var ORGS=[],cOrg='',sOrg='';
 function loadOrgs(){return rpc('admin_orgs_list').then(function(r){ORGS=(r&&r.ok&&r.rows)||[];return ORGS})}
 function orgName(id){var o=ORGS.filter(function(x){return x.id===id})[0];return o?o.name:'未指定補習班'}
-function orgSel(cur,withAll){var p=(withAll?[['','全部補習班']]:[]).concat(ORGS.map(function(o){return [o.id,o.name+(o.active===false?'（停用）':'')]}));return mkSel(p,cur)}
+var NIL='00000000-0000-0000-0000-000000000000';
+function orgSel(cur,withAll,withNone){var p=(withAll?[['','全部補習班']]:[]).concat(ORGS.map(function(o){return [o.id,o.name+(o.active===false?'（停用）':'')]}));if(withNone)p.push([NIL,'不屬於任何補習班']);return mkSel(p,cur)}
 function grChips(cur){var cbs=['7','8','9'].map(function(g){var cb=h('input',{type:'checkbox'});cb.value=g;if((cur||[]).indexOf(g)>=0)cb.checked=true;return cb});
  var el=h('div',{cls:'chips'},cbs.map(function(cb){return h('label',{cls:'chip'},[cb,cb.value+' 年級'])}));el.val=function(){return cbs.filter(function(b){return b.checked}).map(function(b){return b.value})};return el}
 function adO(box){loadOrgs().then(function(rows){
@@ -456,14 +464,14 @@ function adW(box){var c=h('div',{cls:'card'},[h('h3',null,'浮水印查詢'),h('
   r.rows.forEach(function(s){out.appendChild(h('div',{cls:'sitem'+(s.active?'':' off')},[h('div',{cls:'shead'},[h('b',null,s.name),h('span',{cls:'pill'+(s.active?'':' bad')},s.active?'啟用':'停用')]),h('div',{cls:'sub'},schName(s.school)+'・'+(s.grade?s.grade+'年級':'未指定')+'・代碼 '+s.wm)]))})}).catch(function(){out.appendChild(h('p',{cls:'sub'},'查詢失敗，請重新整理再試'))})}
  inp.addEventListener('keydown',function(e){if(e.key==='Enter')go()});
  c.appendChild(inp);c.appendChild(h('div',{cls:'row',style:'margin-top:8px'},h('button',{cls:'pri',on:{click:go}},'查詢')));c.appendChild(out);box.appendChild(c)}
-function adS(box){var AD=ME.role==='admin';(AD?loadOrgs():Promise.resolve()).then(function(){return rpc('admin_students_full',{p_org:AD?sOrg||null:null})}).then(function(r){if(!r.ok)return fail(box,r);var rows=r.rows,sel={};var ao=AD?orgSel(sOrg||(ORGS[0]&&ORGS[0].id),false):null;
+function adS(box){var AD=ME.role==='admin';(AD?loadOrgs():Promise.resolve()).then(function(){return rpc('admin_students_full',{p_org:AD?sOrg||null:null})}).then(function(r){if(!r.ok)return fail(box,r);var rows=r.rows,sel={};var ao=AD?orgSel(sOrg||(ORGS[0]&&ORGS[0].id),false,true):null;
  var ac=h('div',{cls:'card'},h('h3',null,'新增學生'));var sc=mkSel(SCP(),'hj'),gr=mkSel([['7','7年級'],['8','8年級'],['9','9年級'],['','未指定']],'7'),ta=h('textarea',{rows:'4',placeholder:'一行一位學生姓名。可以一次貼很多行（最多 300 位）',style:'width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)'});
  var go=h('button',{cls:'pri',on:{click:function(){var ns=ta.value.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean);if(!ns.length)return;if(ns.length>300)return alert('一次最多 300 位');go.disabled=true;
   rpc('admin_student_add',{p_rows:ns.map(function(n){return {name:n,school:sc.value,grade:gr.value}}),p_org:ao?ao.value:null}).then(function(x){go.disabled=false;if(!x.ok)return alert('新增失敗：'+(x.err==='bad'?'第 '+x.row+' 行資料有問題（姓名不能空白）':x.err));showPins('新增完成：'+x.rows.length+' 位學生',x.rows)}).catch(function(){go.disabled=false;alert('新增失敗，請重新整理再試')})}}},'新增並產生 PIN');
  if(ao)ac.appendChild(h('div',{cls:'row'},[h('span',{cls:'sub'},'補習班'),ao]));ac.appendChild(h('div',{cls:'row'},[h('span',{cls:'sub'},'學校'),sc,h('span',{cls:'sub'},'年級'),gr]));ac.appendChild(ta);ac.appendChild(h('div',{cls:'row'},go));box.appendChild(ac);
  var lc=h('div',{cls:'card'}),body=h('div');
  var qi=h('input',{placeholder:'搜尋姓名',value:sq,style:'width:100%'}),fs=mkSel([['all','全部狀態'],['on','啟用中'],['off','已停用']],sf),fg=mkSel([['','全部年級'],['7','7年級'],['8','8年級'],['9','9年級']],sg);
- lc.appendChild(h('h3',null,'學生清單'));if(AD){var fo=orgSel(sOrg,true);fo.addEventListener('change',function(){sOrg=fo.value;scrMain()});lc.appendChild(h('div',{cls:'row'},[h('span',{cls:'sub'},'補習班'),fo]))}lc.appendChild(h('div',{cls:'row'},qi));fs.style.flex='1';fg.style.flex='1';lc.appendChild(h('div',{cls:'row'},[fs,fg]));lc.appendChild(body);box.appendChild(lc);
+ lc.appendChild(h('h3',null,'學生清單'));if(AD){var fo=orgSel(sOrg,true,true);fo.addEventListener('change',function(){sOrg=fo.value;scrMain()});lc.appendChild(h('div',{cls:'row'},[h('span',{cls:'sub'},'補習班'),fo]))}lc.appendChild(h('div',{cls:'row'},qi));fs.style.flex='1';fg.style.flex='1';lc.appendChild(h('div',{cls:'row'},[fs,fg]));lc.appendChild(body);box.appendChild(lc);
  function draw(){sq=qi.value.trim();sf=fs.value;sg=fg.value;body.textContent='';
   var L=rows.filter(function(s){return (!sq||s.name.indexOf(sq)>=0)&&(sf==='all'||(sf==='on')===s.active)&&(!sg||s.grade===sg)});
   body.appendChild(h('p',{cls:'sub'},'共 '+L.length+' 位'+(L.length!==rows.length?'（全部 '+rows.length+' 位）':'')));
@@ -477,29 +485,34 @@ function adS(box){var AD=ME.role==='admin';(AD?loadOrgs():Promise.resolve()).the
    function one(){if(i>=ids.length)return Promise.resolve();var id=ids[i++];var p=kind==='del'?rpc('admin_student_remove',{p_id:id}):rpc('admin_student_set_active',{p_id:id,p_active:kind==='on'});
     return p.then(function(x){if(x.ok===false)fail++;done++;cnt.textContent='處理中 '+done+'／'+ids.length}).catch(function(){fail++;done++}).then(one)}
    Promise.all([one(),one(),one(),one()]).then(function(){if(fail)alert('完成，但有 '+fail+' 位處理失敗，請重新整理後確認。');scrMain()})}
+  function bulkOrg(){var ids=Object.keys(sel);if(!ids.length)return;ph.textContent='';
+   var os=orgSel(ORGS[0]?ORGS[0].id:NIL,false,true),ok=h('button',{cls:'pri',on:{click:function(){var nn=os.options[os.selectedIndex].text;
+    if(!confirm('把所選的 '+ids.length+' 位學生換到「'+nn+'」？\n他們會從原本補習班的班級移出；成績、作業完成紀錄和 PIN 會保留。'))return;ok.disabled=true;
+    rpc('admin_students_move_org',{p_ids:ids,p_org:os.value}).then(function(x){if(!x||x.ok===false){ok.disabled=false;return alert('換補習班失敗：'+({forbidden:'沒有權限',noorg:'找不到那間補習班',toomany:'一次最多 500 位',empty:'沒有選學生'}[x&&x.err]||(x&&x.err)||'請再試一次'))}alert('已把 '+x.n+' 位學生換到「'+nn+'」'+(x.n<ids.length?'（另外 '+(ids.length-x.n)+' 位本來就在那裡）':'')+'。');sel={};scrMain()}).catch(function(){ok.disabled=false;alert('網路不穩，沒有完成。')})}}},'確定更換');
+   ph.appendChild(h('div',{cls:'card',style:'margin-top:8px'},[h('b',null,'把所選的 '+ids.length+' 位學生換到'),h('div',{cls:'row'},[os]),h('p',{cls:'sub'},'選「不屬於任何補習班」，學生就只有平台管理員看得到。'),h('div',{cls:'row'},[ok,h('button',{on:{click:function(){ph.textContent=''}}},'取消')])]))}
   function bulkPins(){var ids=Object.keys(sel);if(!ids.length)return;if(!confirm('查看所選 '+ids.length+' 位學生的 PIN？每位學生的查看都會留下紀錄。'))return;
    var out=[],miss=[],i=0,done=0;bb.querySelectorAll('button').forEach(function(b){b.disabled=true});cnt.textContent='讀取中 0／'+ids.length;
    function one(){if(i>=ids.length)return Promise.resolve();var s0=rows.filter(function(x){return x.id===ids[i]})[0];i++;
     return rpc('admin_student_show_pin',{p_id:s0.id}).then(function(x){if(x.ok)out.push({name:s0.name,school:s0.school,grade:s0.grade,pin:x.pin,wm:s0.wm});else miss.push(s0.name)}).catch(function(){miss.push(s0.name)}).then(function(){done++;cnt.textContent='讀取中 '+done+'／'+ids.length}).then(one)}
    Promise.all([one(),one(),one(),one()]).then(function(){out.sort(function(a,b){return a.name<b.name?-1:a.name>b.name?1:0});if(miss.length)alert('有 '+miss.length+' 位讀取失敗或沒有保存 PIN：'+miss.slice(0,5).join('、')+(miss.length>5?'…':''));if(!out.length)return scrMain();showPins('所選 '+out.length+' 位學生的 PIN',out)})}
   var bb=h('div',{cls:'bbar'},[h('button',{cls:'sm',on:{click:function(){L.forEach(function(x){sel[x.id]=true});draw()}}},'全選目前清單'),h('button',{cls:'sm',on:{click:function(){sel={};draw()}}},'取消全選'),cnt,
-   h('div',{cls:'row sact'},[h('button',{cls:'sm bk',on:{click:function(){bulk('off')}}},'停用所選'),h('button',{cls:'sm bk',on:{click:function(){bulk('on')}}},'啟用所選'),h('button',{cls:'sm bk',on:{click:function(){bulkPins()}}},'查看所選 PIN'),h('button',{cls:'sm bk dng',on:{click:function(){bulk('del')}}},'永久刪除所選')])]);
-  body.appendChild(bb);upd();
+   h('div',{cls:'row sact'},[h('button',{cls:'sm bk',on:{click:function(){bulk('off')}}},'停用所選'),h('button',{cls:'sm bk',on:{click:function(){bulk('on')}}},'啟用所選'),h('button',{cls:'sm bk',on:{click:function(){bulkPins()}}},'查看所選 PIN'),h('button',{cls:'sm bk dng',on:{click:function(){bulk('del')}}},'永久刪除所選')]),AD?h('div',{cls:'row sact',style:'width:100%'},[h('button',{cls:'sm bk',on:{click:bulkOrg}},'更換補習班')]):null]);
+  body.appendChild(bb);var ph=h('div');body.appendChild(ph);upd();
   function cbx(s){var c=h('input',{type:'checkbox'});c.checked=!!sel[s.id];c.addEventListener('change',function(){if(c.checked)sel[s.id]=true;else delete sel[s.id];upd()});return c}
   L.forEach(function(s){lst.appendChild(h('div',{cls:'sitem'+(s.active?'':' off')},[
    h('div',{cls:'shead'},[h('label',{cls:'selw'},[cbx(s),h('b',null,s.name)]),h('span',{cls:'hr2'},[s.is_test?h('span',{cls:'pill'},'測試'):null,s.active?h('span',{cls:'pill'},'啟用'):h('span',{cls:'pill bad'},'停用')])]),
-   h('div',{cls:'sub'},[AD&&!sOrg?(s.org_name||'')+'・':'',schName(s.school),'・',s.grade?s.grade+'年級':'未指定年級',(s.classes||[]).length?'・'+s.classes.join('、'):'','・最近登入 '+dt(s.last_login)].join('')),
+   h('div',{cls:'sub'},[AD&&!sOrg?(s.org_name||'無補習班')+'・':'',schName(s.school),'・',s.grade?s.grade+'年級':'未指定年級',(s.classes||[]).length?'・'+s.classes.join('、'):'','・最近登入 '+dt(s.last_login)].join('')),
    h('div',{cls:'row sact swrap'},[h('button',{cls:'sm',on:{click:function(){editS(s)}}},'編輯'),h('button',{cls:'sm',on:{click:function(){var to=!s.is_test;if(!confirm(to?'把 '+s.name+' 設為測試帳號？之後他做的測驗和「不會」紀錄，可以在老師端的成績頁勾選刪除或一鍵清空。':'取消 '+s.name+' 的測試帳號？取消後就不能用「刪除測試紀錄」刪他的成績了。'))return;rpc('admin_student_set_test',{p_id:s.id,p_test:to}).then(function(x){if(x.ok===false)alert('失敗：'+x.err);scrMain()})}}},s.is_test?'取消測試':'設為測試'),h('button',{cls:'sm',on:{click:function(){rpc('admin_student_show_pin',{p_id:s.id}).then(function(x){if(x.ok)return showPins('PIN：'+s.name,[{name:s.name,school:s.school,grade:s.grade,pin:x.pin,wm:s.wm}]);alert(x.err==='nopin'?'這位學生的 PIN 不是由這個系統保存的，無法查看。請按「重設 PIN」產生新的。':'查看失敗：'+x.err)})}}},'查看'),h('button',{cls:'sm',on:{click:function(){parentLink(s)}}},'家長連結'),h('button',{cls:'sm',on:{click:function(){if(!confirm('幫 '+s.name+' 重設 PIN？舊的 PIN 會立刻失效，他會被登出。'))return;rpc('admin_student_reset_pin',{p_id:s.id}).then(function(x){if(!x.ok)return alert('重設失敗：'+x.err);showPins('新的 PIN：'+s.name,[{name:s.name,school:s.school,grade:s.grade,pin:x.pin,wm:s.wm}])})}}},'重設'),
     h('button',{cls:'sm',on:{click:function(){if(s.active&&!confirm('停用 '+s.name+'？他會被登出，也不能再登入。之後可以重新啟用。'))return;rpc('admin_student_set_active',{p_id:s.id,p_active:!s.active}).then(function(x){if(x.ok===false)alert('失敗：'+x.err);scrMain()})}}},s.active?'停用':'啟用'),h('button',{cls:'sm',on:{click:function(){if(!confirm('永久刪除 '+s.name+'？他的帳號、成績和作答紀錄會從資料庫清除，無法還原。'))return;rpc('admin_student_remove',{p_id:s.id}).then(function(x){if(x.ok===false)alert('刪除失敗：'+x.err);scrMain()})}}},'刪除')])]))});
   body.appendChild(lst)}
  qi.addEventListener('input',draw);fs.addEventListener('change',draw);fg.addEventListener('change',draw);draw();
  function editS(s){clear();var ec=h('div',{cls:'card'},h('h3',null,'編輯學生'));var nm=h('input',{value:s.name,maxlength:'40'}),sc2=mkSel(SCP(),s.school),g2=mkSel([['7','7年級'],['8','8年級'],['9','9年級'],['','未指定']],s.grade);
   ec.appendChild(h('div',{cls:'row'},[nm,sc2,g2]));
-  var os2=AD?orgSel(s.org_id,false):null;if(os2){ec.appendChild(h('div',{cls:'row'},[h('span',{cls:'sub'},'補習班'),os2]));ec.appendChild(h('p',{cls:'sub'},'換補習班時，他會從原本補習班的班級移出（要到新補習班的「班級」重新加入）。成績、作業完成紀錄和 PIN 會保留。'))}
+  var os2=AD?orgSel(s.org_id||NIL,false,true):null;if(os2){ec.appendChild(h('div',{cls:'row'},[h('span',{cls:'sub'},'補習班'),os2]));ec.appendChild(h('p',{cls:'sub'},'換補習班時，他會從原本補習班的班級移出（要到新補習班的「班級」重新加入）。成績、作業完成紀錄和 PIN 會保留。'))}
   function saveS(){return rpc('admin_student_update',{p_id:s.id,p_name:nm.value.trim(),p_school:sc2.value,p_grade:g2.value}).then(function(x){if(x.ok===false){alert('儲存失敗：'+x.err);return false}return true})}
   ec.appendChild(h('div',{cls:'row'},[h('button',{cls:'pri',on:{click:function(){if(!nm.value.trim())return;
-    if(os2&&os2.value&&os2.value!==s.org_id){var nn=os2.options[os2.selectedIndex].text;if(!confirm('把 '+s.name+' 換到「'+nn+'」？他會從現在的班級移出。'))return;
-      saveS().then(function(ok){if(!ok)return scrMain();return rpc('admin_student_move_org',{p_id:s.id,p_org:os2.value}).then(function(y){if(y.ok===false)alert('換補習班失敗：'+({forbidden:'沒有權限',noorg:'找不到那間補習班',same:'已經在那間補習班'}[y.err]||y.err));scrMain()})});return}
+    if(os2&&os2.value&&os2.value!==(s.org_id||NIL)){var nn=os2.options[os2.selectedIndex].text;if(!confirm('把 '+s.name+' 換到「'+nn+'」？他會從現在的班級移出。'))return;
+      saveS().then(function(ok){if(!ok)return scrMain();return rpc('admin_students_move_org',{p_ids:[s.id],p_org:os2.value}).then(function(y){if(y.ok===false)alert('換補習班失敗：'+({forbidden:'沒有權限',noorg:'找不到那間補習班'}[y.err]||y.err));scrMain()})});return}
     saveS().then(scrMain)}}},'儲存'),h('button',{on:{click:scrMain}},'取消')]));app.appendChild(ec)}
  }).catch(softOut)}
 function adC(box){var AD=ME.role==='admin';(AD?loadOrgs():Promise.resolve([])).then(function(){if(AD&&!cOrg&&ORGS[0])cOrg=ORGS[0].id;return rpc('class_list',{p_org:AD?cOrg||null:null})}).then(function(r){if(!r.ok)return fail(box,r);
