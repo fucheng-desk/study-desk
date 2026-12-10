@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>府城讀書桌 內容審查</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#F2EADF;--card:#FFFDF8;--ink:#352F2B;--sub:#7A6F63;--line:#E4DACB;--gold:#CDB27E;--bad:#B3261E;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;margin:4px 0 18px}.top b{font-size:22px;letter-spacing:.04em}.top span{color:var(--sub);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px 22px;box-shadow:0 1px 2px rgba(38,38,38,.05),0 10px 24px -16px rgba(38,38,38,.18)}
+h1{font-size:20px;margin:0 0 4px}.sub{color:var(--sub);font-size:14px;margin:0 0 14px}
+.lab{font-size:13px;font-weight:600;color:var(--sub);margin:14px 0 6px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{flex:1;min-height:44px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}.seg button.on{background:var(--ink);color:var(--card);font-weight:600}
+.subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.subs button{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.subs button.on{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:600}.subs button.off{opacity:.38;border-style:dashed;cursor:not-allowed}
+.hint{margin:14px 0 16px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--gold) 18%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--card));font-size:14px}
+.hint.warn{background:color-mix(in srgb,var(--bad) 10%,var(--card));border-color:color-mix(in srgb,var(--bad) 40%,var(--card));color:var(--bad)}
+.go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pri{min-height:50px;border-radius:14px;border:0;background:var(--ink);color:var(--card);font:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:8px}
+.hz{display:block;width:100%;min-height:48px;margin-top:10px;border-radius:14px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.how{margin:16px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--sub)}.how ol{margin:6px 0 0;padding-left:1.3em}
+.msg{text-align:center;padding:30px 0;color:var(--sub)}
+</style></head><body><div class="wrap">
+<div class="top"><b>府城讀書桌</b><span>內容審查</span></div>
+<div class="card" id="app"><div class="msg">確認審查連結中…</div></div>
+</div>
+<script>
+(function(){
+var U='https://gutffyfphtaqauzzyxyo.supabase.co',K='sb_publishable_h_1ZqwR68cVCz-x6tlKpPw_T-zyEzMN';
+var PM={"翰林|國文|7|上":"hj","康軒|數學|7|上":"hj","康軒|英文|7|上":"hj","康軒|生物|7|上":"hj","翰林|地理|7|上":"hj","翰林|歷史|7|上":"hj","翰林|公民|7|上":"hj","康軒|國文|8|上":"hj","翰林|數學|8|上":"hj","康軒|英文|8|上":"hj","翰林|理化|8|上":"hj","翰林|地理|8|上":"hj","翰林|歷史|8|上":"hj","翰林|公民|8|上":"hj","翰林|國文|9|上":"hj","南一|數學|9|上":"hj","康軒|英文|9|上":"hj","康軒|理化|9|上":"hj","康軒|地科|9|上":"hj","翰林|地理|9|上":"hj","翰林|歷史|9|上":"hj","翰林|公民|9|上":"hj","翰林|數學|7|上":"md","翰林|英文|7|上":"md","翰林|生物|7|上":"md","康軒|地理|7|上":"md","康軒|歷史|7|上":"md","康軒|公民|7|上":"md","康軒|數學|8|上":"md","翰林|英文|8|上":"md","康軒|數學|9|上":"md","康軒|地理|9|上":"md","康軒|歷史|9|上":"md","康軒|公民|9|上":"md","南一|數學|7|上":"zx","南一|國文|8|上":"zx","康軒|理化|8|上":"zx","南一|國文|9|上":"zx","翰林|國文|8|上":"dg","翰林|數學|9|上":"dg","翰林|理化|9|上":"dg","翰林|地科|9|上":"dg"},GN={'7':'七年級','8':'八年級','9':'九年級'},ALL=['國文','英文','數學','生物','理化','地科','地理','歷史','公民'];
+var app=document.getElementById('app');
+function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+var key=(location.hash||'').replace(/^#/,'');
+if(/^[0-9a-f]{48}$/.test(key)){ls('fc_rvkey',key);try{history.replaceState(null,'',location.pathname)}catch(e){}}else key=ls('fc_rvkey')||'';
+function bad(t){app.textContent='';app.appendChild(E('h1',null,'無法開啟'));app.appendChild(E('p','sub',t))}
+if(!/^[0-9a-f]{48}$/.test(key)){bad('這個網址不完整。請用管理員傳給你的審查連結重新打開。');return}
+fetch(U+'/rest/v1/rpc/review_link_start',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_key:key})})
+ .then(function(r){return r.json()}).then(function(a){
+  if(!a||!a.ok){ls('fc_rvkey',null);bad('這個審查連結已經停用或不正確。請向管理員索取新的連結。');return}
+  ls('fc_st',a.token);ls('fc_pv','1');ls('fc_pvhome','review.html');
+  draw(a)}).catch(function(){bad('連線失敗，請檢查網路後重新整理。')});
+function draw(a){
+  var subs=ALL.filter(function(s){return (a.subjects||[]).some(function(k){return k===s||(k==='自然'&&/生物|理化|地科/.test(s))||(k==='社會'&&/地理|歷史|公民/.test(s))})});
+  if(!subs.length)subs=ALL.slice();
+  var P='翰林',G='7',S=subs[0];
+  (function(){var gs=['7','8','9'],ps=['翰林','康軒','南一'];for(var a2=0;a2<gs.length;a2++)for(var b2=0;b2<ps.length;b2++)for(var c2=0;c2<subs.length;c2++)if(PM[ps[b2]+'|'+subs[c2]+'|'+gs[a2]+'|上']){P=ps[b2];G=gs[a2];S=subs[c2];return}})();
+  app.textContent='';
+  app.appendChild(E('h1',null,a.name+'，您好'));
+  app.appendChild(E('p','sub','可以審查的科目：'+(a.subjects||[]).join('、')+'。選好出版社、年級和科目，再開啟重點整理或題目。'));
+  function seg(items,cur,cb){var w=E('div','seg');items.forEach(function(it){var b=E('button',it[0]===cur?'on':'',it[1]);b.type='button';b.onclick=function(){[].forEach.call(w.children,function(x){x.className=''});b.className='on';cb(it[0])};w.appendChild(b)});return w}
+  var sb=E('div','subs'),hint=E('div','hint');
+  function find(){return PM[P+'|'+S+'|'+G+'|上']||''}
+  function paint(){sb.textContent='';subs.forEach(function(s){var ok=!!PM[P+'|'+s+'|'+G+'|上'],b=E('button',(s===S?'on':'')+(ok?'':' off'),s);b.type='button';if(!ok)b.disabled=true;b.onclick=function(){S=s;paint()};sb.appendChild(b)});
+    var sc=find();hint.className='hint'+(sc?'':' warn');hint.textContent=sc?'會開啟：'+P+'版・'+GN[G]+'・'+S:P+'版沒有'+GN[G]+S+'，請換一個組合。'}
+  app.appendChild(E('div','lab','出版社'));app.appendChild(seg([['翰林','翰林'],['康軒','康軒'],['南一','南一']],P,function(v){P=v;paint()}));
+  app.appendChild(E('div','lab','年級'));app.appendChild(seg([['7','七年級'],['8','八年級'],['9','九年級']],G,function(v){G=v;paint()}));
+  app.appendChild(E('div','lab','科目'));app.appendChild(sb);app.appendChild(hint);paint();
+  function open(page){var sc=find();if(page!=='hz/index.html'&&!sc){alert('這個組合沒有內容，請換一個。');return}
+    ls('fc_pvk',String(Date.now()));if(page!=='hz/index.html')ls('fc_rvsel',JSON.stringify({sc:sc,g:G,t:'上',sub:S}));location.href=page}
+  var g=E('div','go'),b1=E('button','pri','開啟重點整理'),b2=E('button','pri','開啟題目');b1.type=b2.type='button';b1.onclick=function(){open('notes.html')};b2.onclick=function(){open('quiz.html')};g.appendChild(b1);g.appendChild(b2);app.appendChild(g);
+  var b3=E('button','hz','開啟會考專區（不分出版社）');b3.type='button';b3.onclick=function(){open('hz/index.html')};app.appendChild(b3);
+  var how=E('div','how');how.appendChild(E('b',null,'怎麼審'));var ol=E('ol');['打開後，按畫面左下角的「審查」。','重點整理以單元為單位標記；題目可以展開單元，一題一題看題幹、選項、答案和解析，再標「已審」或「有問題」（有問題請寫備註）。','預覽頁上方可以換出版社；要換年級、科目或回到這裡，按審查面板裡的「結束預覽」。','只有上面列出的科目可以標記，其他科目只能看。'].forEach(function(t){ol.appendChild(E('li',null,t))});how.appendChild(ol);app.appendChild(how);
+}
+})();
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+  "name": "府城讀書桌 老師端",
+  "short_name": "讀書桌老師",
+  "start_url": "teacher.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2EADF",
+  "theme_color": "#F2EADF",
+  "icons": [
+    { "src": "favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
