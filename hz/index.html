@@ -1627,7 +1627,7 @@ var G={zh:'本網站由儒苑補習班-東安分校管轄',ja:'本サイトは�
       render(c);sheet.style.display='block'}).catch(function(){render(c);sheet.style.display='block'})}
   function endPv(){
     var t=tok();try{localStorage.removeItem('fc_pv')}catch(e){}
-    var go=function(){try{localStorage.removeItem('fc_st')}catch(e){}try{sessionStorage.setItem('fc_out','1')}catch(e){}location.href='teacher.html'};
+    var go=function(){try{localStorage.removeItem('fc_st')}catch(e){}try{sessionStorage.setItem('fc_out','1')}catch(e){}var hm='teacher.html';try{hm=localStorage.getItem('fc_pvhome')||'teacher.html'}catch(e){}location.href=hm};
     if(t)rpc('student_logout',{p_token:t}).then(go,go);else go()}
   pill.addEventListener('click',function(){sheet.style.display==='block'?(sheet.style.display='none'):open()});
 
