@@ -664,7 +664,7 @@ try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];i
   if(bad){localStorage.removeItem(k);slog('repair',k)}}}catch(e){}})();
 // ---------- 解鎖：用 PIN 衍生的金鑰解開內容 ----------
 var unlocked=false,busy=false,FF=null;
-function ldff(){return FF||(FF=new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js';s.integrity='sha384-DT0Ls0mO7JmjTnT+oBuMhEJzYJO1zUqzuuMXNdnOmOQRIpN2BgSjvBV/j50NngIT';s.crossOrigin='anonymous';s.integrity='sha384-DT0Ls0mO7JmjTnT+oBuMhEJzYJO1zUqzuuMXNdnOmOQRIpN2BgSjvBV/j50NngIT';s.crossOrigin='anonymous';MINE.add(s);s.onload=function(){ok(window.fflate)};s.onerror=no;document.head.appendChild(s)}))}
+function ldff(){return FF||(FF=new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js';s.integrity='sha384-DT0Ls0mO7JmjTnT+oBuMhEJzYJO1zUqzuuMXNdnOmOQRIpN2BgSjvBV/j50NngIT';s.crossOrigin='anonymous';MINE.add(s);s.onload=function(){ok(window.fflate)};s.onerror=no;document.head.appendChild(s)}))}
 async function gunz(b){if(typeof DecompressionStream=='function'){try{var st=new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'));return new Uint8Array(await new Response(st).arrayBuffer())}catch(e){}}var f=await ldff();return f.gunzipSync(b)}
 async function getf(u,re){var r=await fetch(u,re?{cache:'reload'}:undefined);if(!r.ok)throw 0;return await r.text()}
 async function decp(key,txt){var parts=String(txt).trim().split('.');return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(parts[1])},key,u8(parts[2])))}
@@ -1605,7 +1605,7 @@ var G={zh:'本網站由儒苑補習班-東安分校管轄',ja:'本サイトは�
       render(c);sheet.style.display='block'}).catch(function(){render(c);sheet.style.display='block'})}
   function endPv(){
     var t=tok();try{localStorage.removeItem('fc_pv')}catch(e){}
-    var go=function(){try{localStorage.removeItem('fc_st')}catch(e){}try{sessionStorage.setItem('fc_out','1')}catch(e){}location.href='teacher.html'};
+    var go=function(){try{localStorage.removeItem('fc_st')}catch(e){}try{sessionStorage.setItem('fc_out','1')}catch(e){}var hm='teacher.html';try{hm=localStorage.getItem('fc_pvhome')||'teacher.html'}catch(e){}location.href=hm};
     if(t)rpc('student_logout',{p_token:t}).then(go,go);else go()}
   pill.addEventListener('click',function(){sheet.style.display==='block'?(sheet.style.display='none'):open()});
 

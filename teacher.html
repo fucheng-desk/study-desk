@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="robots" content="noindex,nofollow"><title>府城讀書桌 老師端</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="teacher.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="讀書桌老師"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>府城讀書桌 老師端</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>html[data-th] .pendbar{background:#4a3417;color:#ffd9a0;border-color:#a8742e}html[data-th] .pdot{background:#e0654b}tr.tap{cursor:pointer;-webkit-tap-highlight-color:rgba(205,178,126,.35)}tr.tap td{padding-top:14px;padding-bottom:14px;vertical-align:middle}tr.tap:hover td,tr.tap:active td{background:rgba(205,178,126,.18)}tr.tap td.nm3 a{display:inline-block;padding:4px 0;font-weight:600}.sact.swrap{flex-wrap:wrap}.sact.swrap button{flex:1 1 28%;padding:9px 4px;font-size:14px}.adpage select{height:44px;appearance:none;-webkit-appearance:none;padding:0 34px 0 12px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238a7a66' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;text-overflow:ellipsis;min-width:120px}.adpage input[type=text],.adpage input[type=search],.adpage input:not([type]),.adpage textarea{min-height:44px;padding:10px 12px;border-radius:12px;box-sizing:border-box}.adpage textarea{width:100%;line-height:1.5}.adpage .row>label,.adpage .row>span.sub{color:var(--sub);font-size:13px}.tabs button.on{scroll-margin:0 40px}.fld input[type=text]{width:100%;box-sizing:border-box}.pendbar{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;margin:8px 0 0;padding:11px 14px;border-radius:14px;border:1px solid #e0a35a;background:#fff1da;color:#6b3f08;font:inherit;font-size:15px;text-align:left;cursor:pointer}.pendbar span{font-size:13px;text-decoration:underline;white-space:nowrap}.pdot{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:999px;background:#c8472f;color:#fff;font-size:12px;line-height:18px;text-align:center}
 :root{--bg:#F6F1E8;--card:#FEFBF5;--ink:#352F2B;--sub:#7A6E64;--line:#E5DBCF;--gold:#CDB27E;--esp:#3B2F28;--bad:#B5524A;--ok:#5C8A5E}
 html[data-th="smoke"]{--bg:#1F1B18;--card:#2A2420;--ink:#F1E9DC;--sub:#B7AA9A;--line:#3B332D;--esp:#E9DFCF;--bad:#E58B82;--ok:#8FBF91;color-scheme:dark}
@@ -72,7 +72,7 @@ header .brand small{display:block;font:500 .78rem/1.2 "Noto Sans TC",sans-serif;
   document.addEventListener('click',function(ev){if(!p.hidden&&!p.contains(ev.target)){p.hidden=true;b.setAttribute('aria-expanded','false')}});
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape')p.hidden=true})};
  try{var e=document.documentElement;}catch(_){}})();
-var U='https://gutffyfphtaqauzzyxyo.supabase.co',K='sb_publishable_h_1ZqwR68cVCz-x6tlKpPw_T-zyEzMN',SS=sessionStorage,app=document.getElementById('app');
+var U='https://gutffyfphtaqauzzyxyo.supabase.co',K='sb_publishable_h_1ZqwR68cVCz-x6tlKpPw_T-zyEzMN',APP=(function(){try{return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){return false}})(),SS=(function(){try{return APP?localStorage:sessionStorage}catch(e){return sessionStorage}})(),app=document.getElementById('app');
 function h(t,a,c){var e=document.createElement(t);if(a)for(var k in a){if(k==='on')for(var n in a.on)e.addEventListener(n,a.on[n]);else if(k==='cls')e.className=a[k];else e.setAttribute(k,a[k])}
  (c==null?[]:[].concat(c)).forEach(function(x){if(x==null)return;e.appendChild(typeof x==='object'?x:document.createTextNode(String(x)))});return e}
 function clear(){app.textContent=''}
@@ -85,7 +85,7 @@ function curR(){try{var o=JSON.parse(SS.getItem('fc_t')||'null');return o&&o.r||
 function doRefresh(){if(refP)return refP;var r=curR();if(!r)return Promise.resolve(false);refP=refresh(r).then(function(ok){refP=null;return ok});return refP}
 function softOut(e){if(e&&e.message==='net'){var t=document.getElementById('nettoast');if(!t){t=document.createElement('div');t.id='nettoast';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3b2e24;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:99999';document.body.appendChild(t)}t.textContent='網路不穩，請再試一次';setTimeout(function(){try{t.remove()}catch(x){}},3000);return}logout()}
 var LAST=Date.now();['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){document.addEventListener(ev,function(){LAST=Date.now()},{passive:true,capture:true})});
-function keepAlive(){if(!tk)return;if(Date.now()-LAST>8*3600000){logout();return}var o=null;try{o=JSON.parse(SS.getItem('fc_t')||'null')}catch(e){}if(o&&o.x-Date.now()<10*60000)doRefresh()}
+function keepAlive(){if(!tk)return;if(!APP&&Date.now()-LAST>8*3600000){logout();return}var o=null;try{o=JSON.parse(SS.getItem('fc_t')||'null')}catch(e){}if(o&&o.x-Date.now()<10*60000)doRefresh()}
 setInterval(keepAlive,5*60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)keepAlive()});window.addEventListener('online',keepAlive);
 function rpc(n,b){function call(){return fetch(U+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+tk,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).catch(function(){throw new Error('net')})}
  function dead(){try{SS.removeItem('fc_t')}catch(e){}tk=null;throw new Error('expired')}
@@ -240,7 +240,7 @@ function openPv(page){var isHz=page.indexOf('hz/')===0,sc=rvFind();if(!isHz&&!sc
  function bad(m){if(w)try{w.close()}catch(e){}alert(m)}
  rpc('staff_preview_start').then(function(r){
   if(!r||!r.ok)return bad('開啟預覽失敗：'+((r&&r.err)||'請重新登入'));
-  try{localStorage.setItem('fc_st',r.token);localStorage.setItem('fc_pv','1');localStorage.setItem('fc_pvk',String(Date.now()));if(page.indexOf('hz/')!==0)localStorage.setItem('fc_rvsel',JSON.stringify({sc:sc,g:rvG,t:'上',sub:rvSb}));else localStorage.removeItem('fc_rvsel')}catch(e){return bad('這個瀏覽器不能儲存登入資料，無法開啟預覽。')}
+  try{localStorage.setItem('fc_st',r.token);localStorage.setItem('fc_pv','1');localStorage.setItem('fc_pvk',String(Date.now()));localStorage.removeItem('fc_pvhome');if(page.indexOf('hz/')!==0)localStorage.setItem('fc_rvsel',JSON.stringify({sc:sc,g:rvG,t:'上',sub:rvSb}));else localStorage.removeItem('fc_rvsel')}catch(e){return bad('這個瀏覽器不能儲存登入資料，無法開啟預覽。')}
   if(w)w.location.href=page;else location.href=page}).catch(function(){bad('開啟預覽失敗，請重新整理頁面。')})}
 function vRv(box){
  var SUBJ=['國文','英文','數學','生物','理化','地科','地理','歷史','公民'],GN={'7':'七年級','8':'八年級','9':'九年級'};
@@ -262,6 +262,7 @@ function vRv(box){
   h('button',{cls:'rvhz',type:'button',on:{click:function(){openPv('hz/index.html')}}},[h('span',null,'開啟會考專區'),h('small',null,'不分出版社')]),
   how,
   h('p',{cls:'sub rvnote'},'預覽會取代這個瀏覽器目前的學生登入，用完請在預覽頁按「結束預覽」。'+(ME.role==='teacher'&&ME.subjects&&ME.subjects.length?'你可以審查的科目：'+ME.subjects.join('、')+'（全部年級）。':''))]));
+ if(ME.role==='admin')rvLinks(box);
  rpc('review_list',{p_status:rvSt||null,p_subject:rvSub||null}).then(function(r){
   if(!r.ok)return fail(box,r);
   var CAN=!!r.can_mark,sm=r.summary||[],rows=r.rows||[],subs={};sm.forEach(function(x){subs[x.subject]=1});
@@ -297,10 +298,10 @@ function showPins(title,rows){clear();var c=h('div',{cls:'card'},[h('h3',null,ti
  c.appendChild(h('div',{cls:'tw'},tb));
  var cp=h('button',{cls:'pri',on:{click:function(){copyTxt(rows.map(function(s){return s.name+'\t'+s.pin}).join('\n'),cp)}}},'複製全部');
  c.appendChild(h('div',{cls:'row'},[cp,h('button',{on:{click:function(){dlCsv([['姓名','學校','年級','PIN 碼','浮水印代碼']].concat(rows.map(function(s){return [s.name,schName(s.school),s.grade,s.pin,s.wm||'']})),'pin-list.csv')}}},'下載 CSV'),h('button',{on:{click:function(){adTab='s';scrMain()}}},'回學生清單')]));app.appendChild(c)}
-function vAd(box){box.classList.add('adpage');var R=ME.role,L=R==='admin'?[['o','補習班'],['t','老師帳號'],['s','學生帳號'],['c','班級'],['w','浮水印查詢'],['l','操作紀錄'],['k','安全與備份']]:R==='org_admin'?[['s','學生帳號'],['c','班級']]:[['s','學生帳號']];
+function vAd(box){box.classList.add('adpage');var R=ME.role,L=R==='admin'?[['o','補習班'],['t','老師帳號'],['s','學生帳號'],['c','班級'],['w','浮水印查詢'],['l','操作紀錄'],['k','安全與備份'],['n','手機通知']]:R==='org_admin'?[['s','學生帳號'],['c','班級']]:[['s','學生帳號']];
  if(!L.some(function(t){return t[0]===adTab}))adTab=L[0][0];
  box.appendChild(h('div',{cls:'tabs sub'},L.map(function(t){return h('button',{cls:adTab===t[0]?'on':'',on:{click:function(){adTab=t[0];scrMain()}}},dot(t[1],t[0]==='t'))})));
- var inner=h('div');box.appendChild(inner);({o:adO,t:adT,s:adS,w:adW,c:adC,l:adL,k:adK})[adTab](inner)}
+ var inner=h('div');box.appendChild(inner);({o:adO,t:adT,s:adS,w:adW,c:adC,l:adL,k:adK,n:adN})[adTab](inner)}
 
 var SUBS_A=[['國文',[]],['數學',[]],['英文',[]],['自然',['生物']],['社會',['地理','歷史','公民']]];
 function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
@@ -399,6 +400,71 @@ function adL(box){var c=h('div',{cls:'card'},[h('h3',null,'操作紀錄'),h('p',
    tb.appendChild(h('tr',null,[h('td',{cls:'nm'},dt(x.ts)),h('td',{style:'white-space:nowrap'},x.actor_name),h('td',{style:'white-space:nowrap'},x.action),h('td',{style:'overflow-wrap:anywhere'},[x.target,ex?h('div',{cls:'sub'},ex):null])]));last=x.id});
    if(!rows.length&&last===null)c.appendChild(h('p',{cls:'sub'},'目前還沒有紀錄。'));more.style.display=rows.length>=100?'':'none'}).catch(softOut)}
  c.appendChild(h('div',{cls:'tw'},tb));more.addEventListener('click',load);c.appendChild(more);load()}
+/* ===== 免登入審查連結（只有平台管理員） ===== */
+function rvLinks(box){
+ var SUBJ=['國文','英文','數學','生物','理化','地科','地理','歷史','公民'];
+ var c=h('div',{cls:'card rvcard'},[h('h3',null,'免登入審查連結'),h('p',{cls:'sub'},'給沒有老師端帳號的審查老師用：每位老師一個專屬連結，打開就能預覽並標記「已審／有問題」，不用 Google 登入。只能標記你勾選的科目。任何拿到連結的人都能審，請只給老師本人；不用了就停用或刪除。')]);box.appendChild(c);
+ var list=h('div'),form=h('div',{style:'margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)'});c.appendChild(list);c.appendChild(form);
+ function urlOf(k){return location.href.replace(/[#?].*$/,'').replace(/[^\/]*$/,'')+'review.html#'+k}
+ function showLink(box2,k){box2.textContent='';var ip=h('input',{value:urlOf(k),readonly:'readonly',style:'width:100%;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)'});
+  var cb=h('button',{cls:'pri',type:'button'},'複製連結');cb.addEventListener('click',function(){try{navigator.clipboard.writeText(ip.value).then(function(){cb.textContent='已複製';setTimeout(function(){cb.textContent='複製連結'},1500)},function(){ip.select()})}catch(e){ip.select()}});
+  box2.appendChild(ip);box2.appendChild(h('div',{cls:'row',style:'margin-top:8px'},[cb]));box2.appendChild(h('p',{cls:'sub'},'用 LINE 傳給老師。老師在手機或電腦打開都可以。'))}
+ function load(){list.textContent='讀取中…';rpc('review_link_list').then(function(r){list.textContent='';if(!r.ok)return list.appendChild(h('p',{cls:'sub'},'讀取失敗（第十九段 SQL 執行了嗎？）'));
+  if(!r.rows.length)list.appendChild(h('p',{cls:'sub'},'還沒有審查連結。'));
+  r.rows.forEach(function(x){var w=h('div',{style:'padding:10px 0;border-top:1px solid var(--line)'}),out=h('div');
+   w.appendChild(h('div',null,[h('b',null,x.name),h('span',{cls:'sub'},'　'+(x.subjects||[]).join('、')+(x.active?'':'　（已停用）'))]));
+   w.appendChild(h('p',{cls:'sub',style:'margin:2px 0 6px'},'建立 '+dt(x.created_at)+'・最近使用 '+dt(x.last_used)+'・已標記 '+x.n+' 項'));
+   var b1=h('button',{type:'button'},'顯示連結'),b2=h('button',{type:'button'},x.active?'停用':'啟用'),b3=h('button',{type:'button'},'刪除');
+   b1.addEventListener('click',function(){rpc('review_link_show',{p_id:x.id}).then(function(s){if(s.ok)showLink(out,s.key);else out.textContent='無法顯示。'}).catch(softOut)});
+   b2.addEventListener('click',function(){rpc('review_link_set',{p_id:x.id,p_name:x.name,p_subjects:x.subjects,p_active:!x.active}).then(function(s){if(s.ok)load();else alert('沒有成功，請再試一次。')}).catch(softOut)});
+   b3.addEventListener('click',function(){if(!confirm('刪除「'+x.name+'」的審查連結？刪除後連結立刻失效（已經標記的審查結果會保留）。'))return;rpc('review_link_delete',{p_id:x.id}).then(function(s){if(s.ok)load()}).catch(softOut)});
+   w.appendChild(h('div',{cls:'row'},[b1,b2,b3]));w.appendChild(out);list.appendChild(w)})}).catch(softOut)}
+ var nm=h('input',{placeholder:'老師名字，例如：王老師',maxlength:'30',style:'width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)'}),pick={},sb=h('div',{cls:'rvsubs',style:'margin-top:8px'}),res=h('div');
+ SUBJ.forEach(function(s){var b=h('button',{type:'button'},s);b.addEventListener('click',function(){pick[s]=!pick[s];b.className=pick[s]?'on':''});sb.appendChild(b)});
+ var go=h('button',{cls:'pri',type:'button',style:'margin-top:12px'},'產生審查連結');
+ go.addEventListener('click',function(){var ss=SUBJ.filter(function(s){return pick[s]});if(!nm.value.trim())return alert('請輸入老師名字');if(!ss.length)return alert('請至少選一個科目');
+  go.disabled=true;rpc('review_link_create',{p_name:nm.value.trim(),p_subjects:ss}).then(function(r){go.disabled=false;if(!r.ok){alert(r.err==='too_many'?'連結太多了，請先刪掉不用的。':'沒有成功，請再試一次。');return}
+   nm.value='';pick={};[].forEach.call(sb.children,function(b){b.className=''});showLink(res,r.key);load()}).catch(function(e){go.disabled=false;softOut(e)})});
+ form.appendChild(h('div',{cls:'rvl'},'新增審查連結'));form.appendChild(nm);form.appendChild(h('div',{cls:'rvl',style:'margin-top:12px'},'可以審查的科目（可複選）'));form.appendChild(sb);form.appendChild(go);form.appendChild(res);
+ load()}
+/* ===== 手機通知 ===== */
+function adN(box){
+ var c=h('div',{cls:'card'},[h('h3',null,'手機通知'),h('p',{cls:'sub'},'有老師送出申請、學生登入失敗異常偏高、超過 7 天沒備份、學生按「不會」時，這支手機會跳出通知。每支手機（或電腦）要各自開啟一次。')]);box.appendChild(c);
+ var st=h('p',null,'檢查中…'),pf=h('div'),acts=h('div',{cls:'row'}),msg=h('p',{cls:'sub'});[st,pf,acts,msg].forEach(function(x){c.appendChild(x)});
+ var ua=navigator.userAgent,ios=/iP(hone|ad|od)/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+ var ok=('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window);
+ var KINDS=[['teacher','老師送出申請（馬上通知）'],['login','學生登入失敗異常偏高'],['backup','超過 7 天沒備份（晚上 8 點提醒）'],['flag','學生按「不會」（每 5 分鐘合併成一則）']];
+ var prefs={teacher:true,login:true,backup:true,flag:true},sub=null;
+ function say(t,bad){msg.textContent=t;msg.style.color=bad?'var(--bad,#b3261e)':''}
+ function b64u(s){var p='===='.slice((s.length%4)||4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+ function reg(){return navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready})}
+ function btn(txt,cls,fn){var b=h('button',{cls:cls||''},txt);b.addEventListener('click',fn);return b}
+ function save(){return rpc('push_sub_save',{p_sub:sub.toJSON(),p_prefs:prefs,p_ua:ua.slice(0,120)})}
+ function paint(on){st.textContent='';pf.textContent='';acts.textContent='';
+  if(on){st.appendChild(h('b',{style:'color:var(--ok,#2a7d4f)'},'這支裝置已開啟通知'));
+   pf.appendChild(h('p',{cls:'sub',style:'margin:8px 0 4px'},'要通知哪些事：'));
+   KINDS.forEach(function(k){var cb=h('input',{type:'checkbox'});cb.checked=prefs[k[0]]!==false;cb.addEventListener('change',function(){prefs[k[0]]=cb.checked;save().then(function(r){say(r.ok?'已儲存。':'儲存失敗，請再試一次。',!r.ok)}).catch(softOut)});
+    pf.appendChild(h('label',{style:'display:flex;gap:8px;align-items:center;min-height:40px'},[cb,h('span',null,k[1])]))});
+   acts.appendChild(btn('送一則測試通知','pri',function(){say('送出中…');rpc('push_test').then(function(r){say(r.ok?'已送出，幾秒內這支裝置應該會收到。沒收到的話，看看手機的「勿擾模式」或通知設定。':r.err==='wait'?'剛剛送過了，等 20 秒再試。':'送出失敗。',!r.ok)}).catch(softOut)}));
+   acts.appendChild(btn('關閉這支裝置的通知','',function(){var ep=sub&&sub.endpoint;(sub?sub.unsubscribe():Promise.resolve()).catch(function(){}).then(function(){return ep?rpc('push_sub_delete',{p_endpoint:ep}):null}).then(function(){sub=null;paint(false);say('已關閉。')}).catch(softOut)}));
+  }else{st.appendChild(h('b',null,'這支裝置還沒開啟通知'));acts.appendChild(btn('開啟通知','pri',turnOn))}}
+ function turnOn(){say('');
+  Notification.requestPermission().then(function(pm){
+   if(pm!=='granted'){say(pm==='denied'?'通知被封鎖了。請到手機的「設定 → 通知」找到「讀書桌老師」（或瀏覽器），把通知打開後再試。':'沒有允許通知，請再按一次並選「允許」。',true);return}
+   say('設定中…');
+   return Promise.all([reg(),rpc('push_public_key')]).then(function(a){var r=a[0],k=a[1];
+    if(!k.ok||!k.key){say('通知服務還沒設定完成（要先部署 fc-push 並執行第十七段 SQL）。',true);return}
+    return r.pushManager.getSubscription().then(function(old){return old||Promise.race([r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k.key)}),new Promise(function(_,no){setTimeout(function(){no(new Error('連不到手機的通知服務，請確認網路後再試'))},20000)})])}).then(function(s){sub=s;return save()}).then(function(x){if(x&&x.ok){paint(true);say('開啟了。可以按「送一則測試通知」試試看。')}else say(x&&x.err==='too_many'?'同一個帳號最多 10 支裝置，請先關掉不用的。':'開啟失敗，請再試一次。',true)})})
+  }).catch(function(e){say('開啟失敗：'+String(e&&e.message||e).slice(0,80),true)})}
+ if(ios&&!standalone){st.textContent='';st.appendChild(h('b',null,'iPhone／iPad 要先把老師端加到主畫面'));
+  pf.appendChild(h('ol',{cls:'steps'},[h('li',null,'用 Safari 打開老師端（就是這一頁）。'),h('li',null,'按下方的「分享」按鈕（方框加向上箭頭），選「加入主畫面」。'),h('li',null,'從主畫面的「讀書桌老師」圖示打開，登入後回到「管理 → 手機通知」，再按「開啟通知」。')]));
+  pf.appendChild(h('p',{cls:'sub'},'需要 iOS 16.4 以上。'));return}
+ if(!ok){st.textContent='這個瀏覽器不支援網站通知。請改用手機的 Chrome，或 iPhone 加到主畫面後開啟。';return}
+ if(Notification.permission==='denied'){paint(false);say('通知已被封鎖，請先到手機或瀏覽器的通知設定打開。',true);return}
+ reg().then(function(r){return r.pushManager.getSubscription()}).then(function(s){if(!s){paint(false);return}sub=s;
+  return rpc('push_sub_get',{p_endpoint:s.endpoint}).then(function(r){if(r.ok&&r.found){if(r.prefs)prefs=r.prefs;paint(true)}else paint(false)})}).catch(function(){paint(false)});
+}
 /* ===== 安全與備份 ===== */
 function adK(box){
  var ca=h('div',{cls:'card'},[h('h3',null,'登入異常'),h('p',{cls:'sub'},'學生用 PIN 登入失敗的次數（系統只保留最近 24 小時）。失敗很多可能是有人在亂猜 PIN，同一個來源連續失敗 30 次會被自動鎖住 10 分鐘。')]);box.appendChild(ca);
