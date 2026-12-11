@@ -237,30 +237,30 @@ function vUnClass(box){rpc('dash_class_list').then(function(r){if(!r.ok)return f
   rows.forEach(function(u,i){tb.appendChild(h('tr',null,[h('td',null,String(i+1)),h('td',null,[h('div',null,u.unit),h('div',{style:'height:5px;border-radius:3px;margin-top:4px;background:var(--bad);opacity:.55;width:'+Math.max(6,Math.round(u.n*100/mx))+'%'})]),h('td',null,u.subject),h('td',null,u.n),h('td',null,u.students+' / '+a.size)]))});
   c.appendChild(h('div',{cls:'tw'},tb))}).catch(softOut)}).catch(softOut)}
 var rvSt='',rvSub='',KN={notes:'重點整理',quiz:'題目（逐題）'};
-var PM={"翰林|國文|7|上":"hj","康軒|數學|7|上":"hj","康軒|英文|7|上":"hj","康軒|生物|7|上":"hj","翰林|地理|7|上":"hj","翰林|歷史|7|上":"hj","翰林|公民|7|上":"hj","康軒|國文|8|上":"hj","翰林|數學|8|上":"hj","康軒|英文|8|上":"hj","翰林|理化|8|上":"hj","翰林|地理|8|上":"hj","翰林|歷史|8|上":"hj","翰林|公民|8|上":"hj","翰林|國文|9|上":"hj","南一|數學|9|上":"hj","康軒|英文|9|上":"hj","康軒|理化|9|上":"hj","康軒|地科|9|上":"hj","翰林|地理|9|上":"hj","翰林|歷史|9|上":"hj","翰林|公民|9|上":"hj","翰林|數學|7|上":"md","翰林|英文|7|上":"md","翰林|生物|7|上":"md","康軒|地理|7|上":"md","康軒|歷史|7|上":"md","康軒|公民|7|上":"md","康軒|數學|8|上":"md","翰林|英文|8|上":"md","康軒|數學|9|上":"md","康軒|地理|9|上":"md","康軒|歷史|9|上":"md","康軒|公民|9|上":"md","南一|數學|7|上":"zx","南一|國文|8|上":"zx","康軒|理化|8|上":"zx","南一|國文|9|上":"zx","翰林|國文|8|上":"dg","翰林|數學|9|上":"dg","翰林|理化|9|上":"dg","翰林|地科|9|上":"dg"};var rvP='翰林',rvSb='國文',rvG='7';
-function rvFind(){return PM[rvP+'|'+rvSb+'|'+rvG+'|上']||''}
-function openPv(page){var isHz=page.indexOf('hz/')===0,sc=rvFind();if(!isHz&&!sc)return alert(rvP+'版沒有「'+rvSb+'」'+rvG+'年級的內容，請換一個組合。');var w=null;try{w=window.open('about:blank','_blank')}catch(e){}
+var PM={"康軒|數學|7|下":"hj","翰林|國文|7|上":"hj","康軒|數學|7|上":"hj","康軒|英文|7|上":"hj","康軒|生物|7|上":"hj","翰林|地理|7|上":"hj","翰林|歷史|7|上":"hj","翰林|公民|7|上":"hj","康軒|國文|8|上":"hj","翰林|數學|8|上":"hj","康軒|英文|8|上":"hj","翰林|理化|8|上":"hj","翰林|地理|8|上":"hj","翰林|歷史|8|上":"hj","翰林|公民|8|上":"hj","翰林|國文|9|上":"hj","南一|數學|9|上":"hj","康軒|英文|9|上":"hj","康軒|理化|9|上":"hj","康軒|地科|9|上":"hj","翰林|地理|9|上":"hj","翰林|歷史|9|上":"hj","翰林|公民|9|上":"hj","翰林|數學|7|上":"md","翰林|英文|7|上":"md","翰林|生物|7|上":"md","康軒|地理|7|上":"md","康軒|歷史|7|上":"md","康軒|公民|7|上":"md","康軒|數學|8|上":"md","翰林|英文|8|上":"md","康軒|數學|9|上":"md","康軒|地理|9|上":"md","康軒|歷史|9|上":"md","康軒|公民|9|上":"md","南一|數學|7|上":"zx","南一|國文|8|上":"zx","康軒|理化|8|上":"zx","南一|國文|9|上":"zx","翰林|國文|8|上":"dg","翰林|數學|9|上":"dg","翰林|理化|9|上":"dg","翰林|地科|9|上":"dg"};var rvP='翰林',rvSb='國文',rvG='7',rvT='上';
+function rvFind(){return PM[rvP+'|'+rvSb+'|'+rvG+'|'+rvT]||''}
+function openPv(page){var isHz=page.indexOf('hz/')===0,sc=rvFind();if(!isHz&&!sc)return alert(rvP+'版沒有「'+rvSb+'」'+rvG+'年級'+rvT+'學期的內容，請換一個組合。');var w=null;try{w=window.open('about:blank','_blank')}catch(e){}
  function bad(m){if(w)try{w.close()}catch(e){}alert(m)}
  rpc('staff_preview_start').then(function(r){
   if(!r||!r.ok)return bad('開啟預覽失敗：'+((r&&r.err)||'請重新登入'));
-  try{localStorage.setItem('fc_st',r.token);localStorage.setItem('fc_pv','1');localStorage.setItem('fc_pvk',String(Date.now()));localStorage.removeItem('fc_pvhome');if(page.indexOf('hz/')!==0)localStorage.setItem('fc_rvsel',JSON.stringify({sc:sc,g:rvG,t:'上',sub:rvSb}));else localStorage.removeItem('fc_rvsel')}catch(e){return bad('這個瀏覽器不能儲存登入資料，無法開啟預覽。')}
+  try{localStorage.setItem('fc_st',r.token);localStorage.setItem('fc_pv','1');localStorage.setItem('fc_pvk',String(Date.now()));localStorage.removeItem('fc_pvhome');if(page.indexOf('hz/')!==0)localStorage.setItem('fc_rvsel',JSON.stringify({sc:sc,g:rvG,t:rvT,sub:rvSb}));else localStorage.removeItem('fc_rvsel')}catch(e){return bad('這個瀏覽器不能儲存登入資料，無法開啟預覽。')}
   if(w)w.location.href=page;else location.href=page}).catch(function(){bad('開啟預覽失敗，請重新整理頁面。')})}
 function vRv(box){
  var SUBJ=['國文','英文','數學','生物','理化','地科','地理','歷史','公民'],GN={'7':'七年級','8':'八年級','9':'九年級'};
- function has(p,s,g){return !!PM[p+'|'+s+'|'+g+'|上']}
+ function has(p,s,g){return !!PM[p+'|'+s+'|'+g+'|'+rvT]}
  function seg(items,cur,onPick){var w=h('div',{cls:'seg'});items.forEach(function(it){var b=h('button',{type:'button'},it[1]);if(it[0]===cur)b.className='on';b.addEventListener('click',function(){[].forEach.call(w.children,function(x){x.className=''});b.className='on';onPick(it[0])});w.appendChild(b)});return w}
  var subBox=h('div',{cls:'rvsubs'}),hint=h('div',{cls:'rvhint'});
- function paintSubs(){subBox.textContent='';SUBJ.forEach(function(s){var ok=has(rvP,s,rvG),b=h('button',{type:'button'},s);b.className=(s===rvSb?'on':'')+(ok?'':' off');if(!ok){b.disabled=true;b.title=rvP+'版沒有'+GN[rvG]+s}b.addEventListener('click',function(){rvSb=s;paintSubs()});subBox.appendChild(b)});upH()}
+ function paintSubs(){subBox.textContent='';SUBJ.forEach(function(s){var ok=has(rvP,s,rvG),b=h('button',{type:'button'},s);b.className=(s===rvSb?'on':'')+(ok?'':' off');if(!ok){b.disabled=true;b.title=rvP+'版沒有'+GN[rvG]+rvT+'學期'+s}b.addEventListener('click',function(){rvSb=s;paintSubs()});subBox.appendChild(b)});upH()}
  function upH(){var s=rvFind();hint.className='rvhint'+(s?'':' warn');hint.textContent='';
-  if(s){var nm=(SCP().filter(function(x){return x[0]===s})[0]||[0,s])[1];hint.appendChild(h('b',null,rvP+'版・'+GN[rvG]+'・'+rvSb));hint.appendChild(h('span',null,'學生端用這個版本的是「'+nm+'」'))}
-  else{hint.appendChild(h('b',null,rvP+'版沒有'+GN[rvG]+rvSb));hint.appendChild(h('span',null,'淡色的科目表示這個出版社、年級沒有內容，請換一個。'))}}
+  if(s){var nm=(SCP().filter(function(x){return x[0]===s})[0]||[0,s])[1];hint.appendChild(h('b',null,rvP+'版・'+GN[rvG]+rvT+'學期・'+rvSb));hint.appendChild(h('span',null,rvT==='下'?'審查中，學生端還看不到，只有老師預覽看得到':'學生端用這個版本的是「'+nm+'」'))}
+  else{hint.appendChild(h('b',null,rvP+'版沒有'+GN[rvG]+rvT+'學期'+rvSb));hint.appendChild(h('span',null,'淡色的科目表示這個出版社、年級沒有內容，請換一個。'))}}
  function fx(lab,el){return h('div',{cls:'rvf'},[h('div',{cls:'rvl'},lab),el])}
- var pSeg=seg([['翰林','翰林'],['康軒','康軒'],['南一','南一']],rvP,function(v){rvP=v;paintSubs()}),gSeg=seg([['7','七年級'],['8','八年級'],['9','九年級']],rvG,function(v){rvG=v;paintSubs()});
+ var pSeg=seg([['翰林','翰林'],['康軒','康軒'],['南一','南一']],rvP,function(v){rvP=v;paintSubs()}),gSeg=seg([['7','七年級'],['8','八年級'],['9','九年級']],rvG,function(v){rvG=v;paintSubs()}),tSeg=seg([['上','上學期'],['下','下學期']],rvT,function(v){rvT=v;paintSubs()});
  paintSubs();
  var how=h('details',{cls:'rvhow'},[h('summary',null,'怎麼審？'),h('p',{cls:'sub'},'開預覽後，按畫面左下角的「審查」。重點整理以單元為單位標記；題目可以展開單元，一題一題看題幹、選項、答案和解析，再標記「已審」或「有問題」。會考專區的重點整理、題目和總覽頁也都能審。在預覽頁上方也能換出版社。預覽不會留下成績，也不會出現在學生名單。')]);
  box.appendChild(h('div',{cls:'card rvcard'},[h('h3',null,'審查內容'),
-  h('p',{cls:'sub'},'選好出版社、年級和科目，再開啟預覽。'),
-  fx('出版社',pSeg),fx('年級',gSeg),fx('科目',subBox),hint,
+  h('p',{cls:'sub'},'選好出版社、年級、學期和科目，再開啟預覽。下學期目前只有康軒七年級數學（審查中）。'),
+  fx('出版社',pSeg),fx('年級',gSeg),fx('學期',tSeg),fx('科目',subBox),hint,
   h('div',{cls:'rvgo'},[h('button',{cls:'pri',type:'button',on:{click:function(){openPv('notes.html')}}},'開啟重點整理'),h('button',{cls:'pri',type:'button',on:{click:function(){openPv('quiz.html')}}},'開啟題目')]),
   h('button',{cls:'rvhz',type:'button',on:{click:function(){openPv('hz/index.html')}}},[h('span',null,'開啟會考專區'),h('small',null,'不分出版社')]),
   how,
