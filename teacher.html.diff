@@ -1,0 +1,11 @@
+--- orig/teacher.html	2026-12-11 19:29:17.724384566 +0800
++++ proposal/teacher.html	2026-12-11 20:36:52.971167766 +0800
+@@ -239,7 +239,7 @@
+ var rvSt='',rvSub='',KN={notes:'重點整理',quiz:'題目（逐題）'};
+ var PM={"康軒|數學|7|下":"hj","翰林|國文|7|上":"hj","康軒|數學|7|上":"hj","康軒|英文|7|上":"hj","康軒|生物|7|上":"hj","翰林|地理|7|上":"hj","翰林|歷史|7|上":"hj","翰林|公民|7|上":"hj","康軒|國文|8|上":"hj","翰林|數學|8|上":"hj","康軒|英文|8|上":"hj","翰林|理化|8|上":"hj","翰林|地理|8|上":"hj","翰林|歷史|8|上":"hj","翰林|公民|8|上":"hj","翰林|國文|9|上":"hj","南一|數學|9|上":"hj","康軒|英文|9|上":"hj","康軒|理化|9|上":"hj","康軒|地科|9|上":"hj","翰林|地理|9|上":"hj","翰林|歷史|9|上":"hj","翰林|公民|9|上":"hj","翰林|數學|7|上":"md","翰林|英文|7|上":"md","翰林|生物|7|上":"md","康軒|地理|7|上":"md","康軒|歷史|7|上":"md","康軒|公民|7|上":"md","康軒|數學|8|上":"md","翰林|英文|8|上":"md","康軒|數學|9|上":"md","康軒|地理|9|上":"md","康軒|歷史|9|上":"md","康軒|公民|9|上":"md","南一|數學|7|上":"zx","南一|國文|8|上":"zx","康軒|理化|8|上":"zx","南一|國文|9|上":"zx","翰林|國文|8|上":"dg","翰林|數學|9|上":"dg","翰林|理化|9|上":"dg","翰林|地科|9|上":"dg"};var rvP='翰林',rvSb='國文',rvG='7',rvT='上';
+ function rvFind(){return PM[rvP+'|'+rvSb+'|'+rvG+'|'+rvT]||''}
+-function openPv(page){var isHz=page.indexOf('hz/')===0,sc=rvFind();if(!isHz&&!sc)return alert(rvP+'版沒有「'+rvSb+'」'+rvG+'年級'+rvT+'學期的內容，請換一個組合。');var w=null;try{w=window.open('about:blank','_blank')}catch(e){}
++function openPv(page){var isHz=page.indexOf('hz/')===0,sc=rvFind();if(!isHz&&!sc)return alert(rvP+'版沒有「'+rvSb+'」'+rvG+'年級'+rvT+'學期的內容，請換一個組合。');var w=null;if(!APP){try{w=window.open('about:blank','_blank')}catch(e){}}
+  function bad(m){if(w)try{w.close()}catch(e){}alert(m)}
+  rpc('staff_preview_start').then(function(r){
+   if(!r||!r.ok)return bad('開啟預覽失敗：'+((r&&r.err)||'請重新登入'));
