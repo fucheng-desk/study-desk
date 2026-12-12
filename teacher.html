@@ -242,8 +242,8 @@ function rvFind(){return PM[rvP+'|'+rvSb+'|'+rvG+'|'+rvT]||''}
 function openPv(page){var isHz=page.indexOf('hz/')===0,sc=rvFind();if(!isHz&&!sc)return alert(rvP+'版沒有「'+rvSb+'」'+rvG+'年級'+rvT+'學期的內容，請換一個組合。');var w=null;if(!APP){try{w=window.open('about:blank','_blank')}catch(e){}}
  function bad(m){if(w)try{w.close()}catch(e){}alert(m)}
  rpc('staff_preview_start').then(function(r){
-  if(!r||!r.ok)return bad('開啟預覽失敗：'+((r&&r.err)||'請重新登入'));
-  try{localStorage.setItem('fc_st',r.token);localStorage.setItem('fc_pv','1');localStorage.setItem('fc_pvk',String(Date.now()));localStorage.removeItem('fc_pvhome');if(page.indexOf('hz/')!==0)localStorage.setItem('fc_rvsel',JSON.stringify({sc:sc,g:rvG,t:rvT,sub:rvSb,pub:rvP}));else localStorage.removeItem('fc_rvsel')}catch(e){return bad('這個瀏覽器不能儲存登入資料，無法開啟預覽。')}
+  if(!r||!r.ok||typeof r.token!=='string'||!(/^[0-9a-f]{48}$/).test(r.token))return bad('開啟預覽失敗：'+((r&&r.err)||'請重新登入'));
+  try{localStorage.setItem('fc_st',r.token);localStorage.setItem('fc_pv','1');localStorage.setItem('fc_pvk',String(Date.now()));localStorage.removeItem('fc_pvhome');if(page.indexOf('hz/')!==0)localStorage.setItem('fc_rvsel',JSON.stringify({sc:sc,g:rvG,t:rvT,sub:rvSb,pub:rvP}));else localStorage.removeItem('fc_rvsel');sessionStorage.removeItem('fc_out')}catch(e){return bad('這個瀏覽器不能儲存登入資料，無法開啟預覽。')}
   if(w)w.location.href=page;else location.href=page}).catch(function(){bad('開啟預覽失敗，請重新整理頁面。')})}
 function vRv(box){
  var SUBJ=['國文','英文','數學','生物','理化','地科','地理','歷史','公民'],GN={'7':'七年級','8':'八年級','9':'九年級'};
